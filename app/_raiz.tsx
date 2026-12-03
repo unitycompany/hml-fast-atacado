@@ -1,0 +1,60 @@
+import type { Metadata } from 'next'
+import { DM_Sans, Manrope, Urbanist } from 'next/font/google'
+import './globals.css'
+import type { Idioma } from '@/i18n'
+
+/* As mesmas fontes do www.fastsistemasconstrutivos.com.br, servidas pelo próprio site.
+   O globals.css lê --font-display / --font-body; aqui as variáveis apontam para elas. */
+const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist', display: 'swap' })
+const dmSans = DM_Sans({ subsets: ['latin'], axes: ['opsz'], variable: '--font-dm-sans', display: 'swap' })
+/* Manrope: títulos das colunas e linha final do rodapé, como no institucional */
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
+
+/* Domínio principal. É daqui que o Next monta as URLs absolutas de canonical e
+   Open Graph: sem isso, um link colado no WhatsApp aponta para localhost.
+   Ao ligar um domínio próprio, troque esta linha e só ela. */
+const SITE = 'https://lp-atacado-fast.vercel.app'
+
+const TITULO = 'Drywall e Steel Frame no Atacado | Fast Sistemas Construtivos'
+const DESCRICAO =
+  'Distribuidora de drywall e steel frame no atacado: placas de drywall Placo, guia e montante Max Steel, massa, fita telada, lã de vidro e lã de rocha em 4 Centros de Distribuição.'
+
+export const metadataPt: Metadata = {
+  metadataBase: new URL(SITE),
+  title: TITULO,
+  description: DESCRICAO,
+  icons: { icon: '/icon-fast.svg' },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    url: '/',
+    siteName: 'Fast Sistemas Construtivos',
+    title: TITULO,
+    description: DESCRICAO,
+    images: [{ url: '/img/hero-cena.webp', width: 1400, height: 777, alt: 'Placas de drywall Placo e perfis Max Steel para drywall e steel frame' }],
+  },
+  twitter: { card: 'summary_large_image', title: TITULO, description: DESCRICAO },
+}
+
+const TITULO_ES = 'Drywall y Steel Frame al por mayor | Fast Sistemas Construtivos'
+const DESCRICAO_ES =
+  'Distribuidora de drywall y steel frame al por mayor: placas de drywall Placo, soleras y montantes Max Steel, masilla, cinta, lana de vidrio y lana de roca en 4 Centros de Distribución.'
+
+export const metadataEs: Metadata = {
+  ...metadataPt,
+  title: TITULO_ES,
+  description: DESCRICAO_ES,
+  alternates: { canonical: '/es', languages: { 'pt-BR': '/', es: '/es' } },
+  openGraph: { ...metadataPt.openGraph, locale: 'es_PY', url: '/es', title: TITULO_ES, description: DESCRICAO_ES },
+  twitter: { card: 'summary_large_image', title: TITULO_ES, description: DESCRICAO_ES },
+}
+metadataPt.alternates = { canonical: '/', languages: { 'pt-BR': '/', es: '/es' } }
+
+/** <html> das duas rotas (cada idioma tem o próprio layout raiz, para o lang sair certo no HTML) */
+export function Raiz({ idioma, children }: { idioma: Idioma; children: React.ReactNode }) {
+  return (
+    <html lang={idioma === 'es' ? 'es' : 'pt-BR'} className={`${urbanist.variable} ${dmSans.variable} ${manrope.variable}`}>
+      <body>{children}</body>
+    </html>
+  )
+}

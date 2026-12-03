@@ -1,0 +1,37 @@
+const es: Record<string, string> = {
+  'Sobre a Fast': 'Sobre Fast',
+  'Quem está por trás do seu fornecimento': 'Quién está detrás de tu abastecimiento',
+  'No atacado, sua empresa compra de quem vive a obra seca todos os dias: marca forte, fábrica própria, estoque no país todo e suporte técnico.':
+    'Al por mayor, tu empresa le compra a quien vive la construcción en seco todos los días: marca sólida, fábrica propia, stock en todo Brasil y soporte técnico.',
+  'Fachada de uma loja Fast Sistemas Construtivos': 'Fachada de una tienda Fast Sistemas Construtivos',
+  'Pioneira em sistemas construtivos a seco no Brasil.': 'Pionera en sistemas constructivos en seco en Brasil.',
+  'Maior rede de franquias do setor, certificada pela ABF': 'La mayor red de franquicias del sector, certificada por la ABF',
+  'Verificado': 'Verificado',
+  'Alcance': 'Alcance',
+  'Clientes atendidos no Brasil': 'Clientes atendidos en Brasil',
+  'Cotação e atendimento pelo WhatsApp': 'Cotización y atención por WhatsApp',
+  'Logística nacional': 'Logística nacional',
+  'Centros de Distribuição': 'Centros de Distribución',
+  'Loja Fast com fachada de drywall, steel frame e ferramentas': 'Tienda Fast con fachada de drywall, steel frame y herramientas',
+  'De Norte a Sul': 'De Norte a Sur',
+  'unidades em 16 estados': 'unidades en 16 estados',
+  'Linha de perfiladeiras da fábrica de perfis Nova Metálica': 'Línea de perfiladoras de la fábrica de perfiles Nova Metálica',
+  'Qualidade de fábrica': 'Calidad de fábrica',
+  'Perfis de fábrica própria': 'Perfiles de fábrica propia',
+  'A Nova Metálica produz os perfis de drywall e steel frame com aço nacional, 100% normatizados.':
+    'Nova Metálica produce los perfiles de drywall y steel frame con acero brasileño, 100% normalizados.',
+  'Convenção da rede Fast com franqueados e equipe': 'Convención de la red Fast con franquiciados y equipo',
+  'Suporte técnico': 'Soporte técnico',
+  'Um time que entende de obra seca': 'Un equipo que entiende de construcción en seco',
+  'Orientação para especificar o material certo para cada projeto.': 'Asesoría para especificar el material correcto para cada proyecto.',
+  'Destaque anterior': 'Destacado anterior',
+  'Próximo destaque': 'Destacado siguiente',
+  'Compre direto de quem é referência em construção a seco.': 'Compra directo a quien es referencia en construcción en seco.',
+  'Mande a lista da obra e receba a cotação do atacado pelo WhatsApp.': 'Envía la lista de la obra y recibe la cotización mayorista por WhatsApp.',
+  'Cotar no atacado': 'Cotizar al por mayor',
+  'Ver produtos': 'Ver productos',
+  'Marcas parceiras': 'Marcas asociadas',
+  'Olá! Conheci a Fast pela página de atacado e quero uma cotação.': '¡Hola! Conocí Fast por la página de venta mayorista y quiero una cotización.',
+}
+
+export default es

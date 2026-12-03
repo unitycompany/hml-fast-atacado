@@ -1,0 +1,145 @@
+/**
+ * Textos de content/catalogo.ts exibidos pelos componentes de produtos
+ * (atalhos, grupos, cartões, ficha técnica). Marcas e siglas ficam iguais.
+ */
+const es: Record<string, string> = {
+  // ATALHOS
+  'Placo': 'Placo',
+  'Placas de gesso': 'Placas de yeso',
+  'Ver placas': 'Ver placas',
+  'Max Steel': 'Max Steel',
+  'Perfis de drywall e steel frame': 'Perfiles de drywall y steel frame',
+  'Ver perfis': 'Ver perfiles',
+  'Complementos': 'Complementos',
+  'Massas, fitas e isolamento': 'Masillas, cintas y aislamiento',
+  'Ver complementos': 'Ver complementos',
+  'Onde retirar': 'Dónde retirar',
+  'Centros de Distribuição': 'Centros de Distribución',
+  'Ver centros': 'Ver centros',
+
+  // PLACO_GRUPOS: grupos
+  'Placo Flex': 'Placo Flex',
+  'Paredes, forros e revestimentos: o uso mais comum da obra.': 'Paredes, cielorrasos y revestimientos: el uso más común de la obra.',
+  'Placo Antiumidade & Antifogo': 'Placo Antihumedad y Antifuego',
+  'Para áreas úmidas e para ambientes com exigência de resistência ao fogo.': 'Para áreas húmedas y para ambientes que exigen resistencia al fuego.',
+  'Placo Performance': 'Placo Performance',
+  'Mais leveza, acústica ou capacidade de fixação, conforme a exigência do projeto.': 'Más liviandad, acústica o capacidad de fijación, según lo que exija el proyecto.',
+  'Placo Clima': 'Placo Clima',
+  'Fachadas, beirais e áreas externas.': 'Fachadas, aleros y áreas externas.',
+
+  // PLACO_GRUPOS: produtos
+  'Placa ST': 'Placa ST',
+  'Placa de gesso standard para parede de drywall, forro e revestimento, com agilidade e adaptação a qualquer projeto.':
+    'Placa de yeso estándar para pared de drywall, cielorraso y revestimiento, con agilidad y adaptación a cualquier proyecto.',
+  'Placa de drywall Placo ST': 'Placa de drywall Placo ST',
+  'Placa LEV 600': 'Placa LEV 600',
+  'Borda rebaixada, desenvolvida para forros do tipo FHP, com acabamento uniforme e liso.': 'Borde rebajado, desarrollada para cielorrasos tipo FHP, con terminación uniforme y lisa.',
+  'Antiumidade': 'Antihumedad',
+  'Placa RU': 'Placa RU',
+  'Placa de drywall resistente à umidade, com aditivos que reduzem a absorção de água. Para banheiros, cozinhas e áreas com umidade intermitente.':
+    'Placa de drywall resistente a la humedad, con aditivos que reducen la absorción de agua. Para baños, cocinas y áreas con humedad intermitente.',
+  'Placa de drywall Placo RU resistente à umidade': 'Placa de drywall Placo RU resistente a la humedad',
+  'Antifogo': 'Antifuego',
+  'Placa RF': 'Placa RF',
+  'Fórmula com desempenho contra incêndio, com maior resistência para os ambientes (Classificação IIA).': 'Fórmula con desempeño contra incendios, con mayor resistencia para los ambientes (Clasificación IIA).',
+  'Placa de drywall Placo RF resistente ao fogo': 'Placa de drywall Placo RF resistente al fuego',
+  'LEV': 'LEV',
+  '15% mais leve que a ST, para forros de áreas internas e secas.': '15% más liviana que la ST, para cielorrasos de áreas internas y secas.',
+  'Placa LEV': 'Placa LEV',
+  'Performa': 'Performa',
+  'Conforto acústico e fixação de até 50 kg direto na placa.': 'Confort acústico y fijación de hasta 50 kg directo en la placa.',
+  'Placa Performa': 'Placa Performa',
+  'Performa RU': 'Performa RU',
+  'Alta densidade e resistência à umidade, com o mesmo desempenho acústico.': 'Alta densidad y resistencia a la humedad, con el mismo desempeño acústico.',
+  'Placa Performa RU': 'Placa Performa RU',
+  'Placa Glasroc X': 'Placa Glasroc X',
+  'Placa Glasroc X para fachadas: revestida nas duas faces com véu de vidro, resistente a umidade, mofo, raios UV, fogo e impactos.':
+    'Placa Glasroc X para fachadas: revestida en ambas caras con velo de vidrio, resistente a la humedad, el moho, los rayos UV, el fuego y los impactos.',
+  'Placa Glasroc X para fachada': 'Placa Glasroc X para fachada',
+
+  // ficha das placas: valores de cor (o rótulo é traduzido depois do parse)
+  'cinza': 'gris',
+  'verde': 'verde',
+  'rosa': 'rosa',
+  'azul e branca': 'azul y blanca',
+
+  // COMPLEMENTOS: massas e fitas
+  'Massas e tratamento de juntas': 'Masillas y tratamiento de juntas',
+  'Para rejuntar, nivelar e dar acabamento.': 'Para tomar juntas, nivelar y dar terminación.',
+  'Massa Placomix 15 kg': 'Masilla Placomix 15 kg',
+  'Massa para drywall em pó, para tratamento de juntas e acabamento.': 'Masilla en polvo para drywall, para tratamiento de juntas y terminación.',
+  'Massa Placomix em pó 15 kg': 'Masilla Placomix en polvo 15 kg',
+  'Massa Placomix 25 kg': 'Masilla Placomix 25 kg',
+  'Massa para drywall pronta para uso, em balde de 25 kg, para juntas e acabamento.': 'Masilla para drywall lista para usar, en balde de 25 kg, para juntas y terminación.',
+  'Basecoat Glasroc GRX 20 kg': 'Basecoat Glasroc GRX 20 kg',
+  'Basecoat para revestir a placa Glasroc X em fachadas e áreas externas.': 'Basecoat para revestir la placa Glasroc X en fachadas y áreas externas.',
+  'Massa Basecoat Glasroc GRX 20 kg': 'Masilla Basecoat Glasroc GRX 20 kg',
+  'Fita de papel para junta 150 m': 'Cinta de papel para juntas 150 m',
+  'Fita de papel microperfurado para o tratamento de juntas entre placas.': 'Cinta de papel microperforado para el tratamiento de juntas entre placas.',
+  'Fita de papel para junta drywall 150 m': 'Cinta de papel para juntas de drywall 150 m',
+  'ADFORS': 'ADFORS',
+  'Fita telada 90 m': 'Cinta de malla 90 m',
+  'Fita autoadesiva em malha de fibra de vidro, para juntas e reparos.': 'Cinta autoadhesiva de malla de fibra de vidrio, para juntas y reparaciones.',
+  'Fita telada drywall 90 m': 'Cinta de malla para drywall 90 m',
+  'Quartzolit': 'Quartzolit',
+  'Espuma expansiva': 'Espuma expansiva',
+  'Poliuretano expansivo para preencher vãos, fixar batentes e vedar frestas.': 'Poliuretano expansivo para rellenar huecos, fijar marcos y sellar rendijas.',
+
+  // COMPLEMENTOS: isolamento
+  'Isolamento térmico e acústico': 'Aislamiento térmico y acústico',
+  'Lã de vidro, lã de rocha e lã de PET para isolamento acústico e térmico de paredes e forros.': 'Lana de vidrio, lana de roca y lana de PET para aislamiento acústico y térmico de paredes y cielorrasos.',
+  'Isover': 'Isover',
+  'Lã de vidro 50 mm': 'Lana de vidrio 50 mm',
+  'Manta Wallfelt em rolo de 15 m², para isolamento acústico em paredes de drywall e forros.': 'Manta Wallfelt en rollo de 15 m², para aislamiento acústico en paredes de drywall y cielorrasos.',
+  'Manta de lã de vidro 50 mm': 'Manta de lana de vidrio 50 mm',
+  'Ecofiber': 'Ecofiber',
+  'Lã de PET M48': 'Lana de PET M48',
+  'Manta de poliéster reciclado, 1,20 x 25 m, para isolamento acústico.': 'Manta de poliéster reciclado, 1,20 x 25 m, para aislamiento acústico.',
+  'Manta de lã de PET M48 para isolamento acústico': 'Manta de lana de PET M48 para aislamiento acústico',
+  'LaRocha': 'LaRocha',
+  'Lã de rocha 50 mm': 'Lana de roca 50 mm',
+  'Placa de 32 kg/m³, 4,32 m² por pacote, para isolamento térmico e acústico.': 'Placa de 32 kg/m³, 4,32 m² por paquete, para aislamiento térmico y acústico.',
+  'Placa de lã de rocha 50 mm': 'Placa de lana de roca 50 mm',
+
+  // PERFIS_MAXSTEEL
+  'Perfis metálicos Max Steel': 'Perfiles metálicos Max Steel',
+  'Perfis para drywall e perfis para steel frame, com quantidade por palete para compra em volume.': 'Perfiles para drywall y perfiles para steel frame, con cantidad por pallet para compra en volumen.',
+  'Guia drywall': 'Solera drywall',
+  'Guia para drywall de 48, 70 e 90 mm, fixada no piso e no teto da parede.': 'Solera para drywall de 48, 70 y 90 mm, fijada en el piso y el techo de la pared.',
+  'Guia para drywall Max Steel': 'Solera para drywall Max Steel',
+  'Montante drywall': 'Montante drywall',
+  'Montante para drywall de 48, 70 e 90 mm: o perfil vertical que recebe a placa.': 'Montante para drywall de 48, 70 y 90 mm: el perfil vertical que recibe la placa.',
+  'Montante para drywall Max Steel': 'Montante para drywall Max Steel',
+
+  // VERTEX_ACESSORIOS
+  'Acessórios de acabamento e revestimento': 'Accesorios de terminación y revestimiento',
+  'O que resolve canto, junta, drenagem e borda.': 'Lo que resuelve esquinas, juntas, drenaje y bordes.',
+  'Acabamento': 'Terminación',
+  'Fachada': 'Fachada',
+  'Tratamento de juntas': 'Tratamiento de juntas',
+  'Cantoneira Vertex': 'Esquinero Vertex',
+  'Reforço e proteção de cantos, quinas, bordas de janelas e portas.': 'Refuerzo y protección de esquinas, aristas y bordes de ventanas y puertas.',
+  'Junta de dilatação Vertex': 'Junta de dilatación Vertex',
+  'Protege superfícies com junta de dilatação visível contra trincas e umidade.': 'Protege superficies con junta de dilatación visible contra fisuras y humedad.',
+  'Pingadeira piso / parede Vertex': 'Gotero piso / pared Vertex',
+  'Proteção e drenagem da água entre a fachada e o piso.': 'Protección y drenaje del agua entre la fachada y el piso.',
+  'Pingadeira piso/parede Vertex': 'Gotero piso/pared Vertex',
+  'Pingadeira platibandas Vertex': 'Gotero para parapetos Vertex',
+  'Proteção de cantos e drenagem em janelas, platibandas e marquises.': 'Protección de esquinas y drenaje en ventanas, parapetos y marquesinas.',
+  'Fita Vertex R131': 'Cinta Vertex R131',
+  'Para tratamento de juntas, disponível em 50, 100, 200 e 250 mm x 50 m.': 'Para tratamiento de juntas, disponible en 50, 100, 200 y 250 mm x 50 m.',
+  'Tabica lisa branca': 'Buña lisa blanca',
+  'Tabica para acabamento de bordas em forros de drywall e revestimentos em gesso.': 'Buña para terminación de bordes en cielorrasos de drywall y revestimientos de yeso.',
+  'Tabica lisa branca para forro de drywall': 'Buña lisa blanca para cielorraso de drywall',
+
+  // VERTEX_TECNICO (ficha técnica dos perfis): linhas e produtos agrupados
+  'Normatizado': 'Normalizado',
+  'Premium': 'Premium',
+  'Linha Leve': 'Línea Liviana',
+  'Perfil para forros': 'Perfil para cielorrasos',
+  'Perfil para forro': 'Perfil para cielorraso',
+  'Tabica lisa galvanizada': 'Buña lisa galvanizada',
+  'Cantoneira para forros': 'Esquinero para cielorrasos',
+}
+
+export default es

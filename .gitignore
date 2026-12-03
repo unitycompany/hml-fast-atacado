@@ -1,0 +1,21 @@
+# dependências e build — regeneráveis
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# ambiente
+.env
+.env.*
+!.env.example
+
+# artefatos do Next gerados no build
+next-env.d.ts
+*.tsbuildinfo
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log
+.vercel

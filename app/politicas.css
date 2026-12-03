@@ -1,0 +1,199 @@
+/* ============================================================
+   Páginas de política (/politicas/*, /es/politicas/*)
+   Equivalente ao layout do institucional (PoliticasLayoutCliente,
+   PolicySidebar e PolicyContent): índice das 5 políticas à
+   esquerda e o texto ao lado; no celular, uma coluna só.
+   Carregado só pelo layout das políticas (components/politicas).
+   ============================================================ */
+
+/* sem banner no topo: o header fica como barra branca sólida */
+body:has(.pol) .hdr::before {
+  bottom: 0; background: rgba(255, 255, 255, .96);
+  -webkit-mask-image: none; mask-image: none;
+}
+
+.pol {
+  display: grid;
+  grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+  column-gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+  padding-top: calc(var(--hdr) + clamp(40px, 6vw, 80px));
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+.pol__lado { align-self: stretch; }
+.pol__conteudo { min-width: 0; }
+
+/* ---------- índice das políticas ---------- */
+.pol-menu {
+  position: sticky; top: calc(var(--hdr) + 32px);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.pol-menu__titulo {
+  font: 500 22px/1 var(--font-display); letter-spacing: -1px; color: var(--ink);
+}
+.pol-menu__lista {
+  position: relative; isolation: isolate;
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+/* trilho vertical que liga os ícones */
+.pol-menu__lista::before {
+  content: ""; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 10px;
+  width: 1px; background: var(--ink);
+}
+.pol-menu__link {
+  display: flex; align-items: center; gap: 8px;
+  font: 400 16px/1.1 var(--font-body); letter-spacing: -.3px;
+  color: var(--muted); text-decoration: none;
+}
+.pol-menu__ic {
+  display: grid; place-items: center; flex: none;
+  padding: 2px; border-radius: 50%; background: var(--bg, #fff); color: var(--ink);
+}
+.pol-menu__ic svg { width: 16px; height: 16px; }
+.pol-menu__link:hover,
+.pol-menu__link.is-ativo { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pol-menu__link.is-ativo { font-weight: 500; }
+.pol-menu__link:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- texto jurídico (PolicyContent do institucional) ---------- */
+.legal-text { width: 100%; overflow-wrap: anywhere; color: var(--fg, #353535); font-family: var(--font-body); }
+.legal-text h1 {
+  font-family: var(--font-display); color: var(--ink);
+  font-size: clamp(28px, 2.6vw, 40px); font-weight: 500; letter-spacing: -1px; line-height: 1.05;
+}
+.legal-text a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.legal-text a:hover { color: var(--brand); }
+.legal-text strong { color: var(--ink); font-weight: 600; }
+
+.policy-updated { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.policy-lead { margin-top: 14px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 78ch; }
+.policy-note {
+  margin-top: 16px; padding: 12px 14px; max-width: 88ch;
+  border: 1px solid var(--line); border-radius: var(--r-md, 10px);
+  background: var(--tile, #f5f5f5);
+  font-size: 15px; line-height: 1.5;
+}
+
+.policy-section { margin-top: 32px; }
+.policy-section h2 {
+  font-family: var(--font-display); color: var(--ink);
+  font-size: 21px; font-weight: 600; letter-spacing: -.5px; line-height: 1.15;
+}
+.policy-section h3 {
+  margin-top: 16px; font-family: var(--font-body); color: var(--ink);
+  font-size: 16px; font-weight: 600; letter-spacing: -.2px; line-height: 1.25;
+}
+.policy-section p { margin-top: 10px; font-size: 16px; line-height: 1.6; max-width: 88ch; }
+.policy-section ul {
+  margin: 10px 0 0; padding-left: 18px; max-width: 88ch;
+  display: grid; gap: 8px; font-size: 16px; line-height: 1.6;
+}
+.policy-section code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em;
+  padding: 0 6px; border-radius: 6px;
+  background: var(--tile, #f5f5f5); border: 1px solid var(--line);
+}
+.policy-divider { margin: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
+
+/* ---------- formulário da Central LGPD ---------- */
+.policy-form { margin-top: 16px; display: grid; gap: 14px; max-width: 720px; }
+.policy-form .field { display: grid; gap: 6px; }
+.policy-form label { font: 600 14px/1.3 var(--font-body); letter-spacing: -.2px; color: var(--ink); }
+.policy-form input,
+.policy-form select,
+.policy-form textarea {
+  width: 100%; padding: 12px; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: var(--r-md, 10px);
+  background: #fff; color: var(--fg, #353535);
+  font: 400 16px/1.25 var(--font-body); outline: none;
+}
+.policy-form textarea { min-height: 120px; resize: vertical; }
+.policy-form input:focus,
+.policy-form select:focus,
+.policy-form textarea:focus { border-color: var(--acento); box-shadow: 0 0 0 3px rgba(46, 51, 55, .14); }
+.policy-form .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.policy-form .hint { flex: 1 1 280px; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 88ch; margin: 0; }
+.policy-form .policy-form__erro { margin: 0; color: #c0392b; font-size: 14px; }
+
+/* feedback (enviando / enviado) */
+.lgpd-fb {
+  margin-top: 16px; max-width: 720px; min-height: 260px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 36px 28px; text-align: center;
+  border: 1px solid var(--line); border-radius: var(--r-md, 10px); background: var(--tile, #f5f5f5);
+  animation: pol-surge .22s var(--ease, ease) both;
+}
+.lgpd-fb__icon {
+  width: 52px; height: 52px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(13, 13, 14, .08); color: var(--ink);
+}
+.lgpd-fb__icon svg { width: 28px; height: 28px; }
+.lgpd-fb__icon--ok { animation: pol-pop .4s cubic-bezier(.34, 1.56, .64, 1) both; }
+.lgpd-fb__spinner {
+  width: 26px; height: 26px; border-radius: 999px; box-sizing: border-box;
+  border: 5px solid #ddd; border-top-color: var(--ink);
+  animation: pol-gira .9s linear infinite;
+}
+.policy-section .lgpd-fb__title { margin: 0; font: 600 20px/1.15 var(--font-display); letter-spacing: -.6px; color: var(--ink); }
+.policy-section .lgpd-fb__text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 52ch; }
+
+.lgpd-fb__steps {
+  position: relative; margin-top: 12px; width: 100%; max-width: 480px; box-sizing: border-box;
+  padding-left: 42px; text-align: left;
+}
+.lgpd-fb__steps::before {
+  content: ""; position: absolute; left: 13px; top: 22px; bottom: 22px;
+  width: 2px; border-radius: 2px; background: #e8e8e8;
+}
+.lgpd-fb__step { position: relative; min-height: 44px; margin-top: 18px; animation: pol-entra .4s var(--ease, ease) both; }
+.lgpd-fb__dot {
+  position: absolute; left: -42px; top: 8px; z-index: 1;
+  width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 2px solid #e8e8e8; box-shadow: 0 0 0 4px var(--tile, #f5f5f5);
+}
+.lgpd-fb__dot.is-reached { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lgpd-fb__dot svg { width: 14px; height: 14px; }
+.lgpd-fb__dot-spinner {
+  width: 12px; height: 12px; box-sizing: border-box; border-radius: 999px;
+  border: 2px solid #e8e8e8; border-top-color: var(--muted);
+  animation: pol-gira 1.1s linear infinite;
+}
+.policy-section .lgpd-fb__step-title { margin: 0; font: 600 14px/1.3 var(--font-body); letter-spacing: -.2px; color: var(--ink); }
+.policy-section .lgpd-fb__step-desc { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.lgpd-fb__step.is-pending .lgpd-fb__step-title { color: var(--muted); font-weight: 500; }
+.lgpd-fb__step.is-pending .lgpd-fb__step-desc { opacity: .7; }
+.lgpd-fb__actions { margin-top: 12px; display: flex; gap: 12px; }
+
+@keyframes pol-gira { to { transform: rotate(360deg); } }
+@keyframes pol-surge { from { opacity: 0; transform: scale(.98); } }
+@keyframes pol-pop { from { transform: scale(0); } }
+@keyframes pol-entra { from { opacity: 0; transform: translateX(-12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lgpd-fb, .lgpd-fb__icon--ok, .lgpd-fb__step { animation: none; }
+  .lgpd-fb__spinner, .lgpd-fb__dot-spinner { animation-duration: 3s; }
+}
+
+/* ---------- celular / tablet: uma coluna ---------- */
+@media (max-width: 860px) {
+  .pol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding-top: calc(var(--hdr) + 28px);
+  }
+  .pol-menu { position: static; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .pol-menu__titulo { font-size: 19px; letter-spacing: -.5px; }
+  .pol-menu__lista { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .pol-menu__lista::before { display: none; }
+  .pol-menu__link {
+    padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 14.5px;
+  }
+  .pol-menu__link:hover, .pol-menu__link.is-ativo { text-decoration: none; }
+  .pol-menu__link.is-ativo { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .pol-menu__link.is-ativo .pol-menu__ic { background: transparent; color: #fff; }
+  .pol-menu__ic { padding: 0; background: transparent; }
+}
