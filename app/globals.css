@@ -150,10 +150,20 @@ body:has(.bn) .hdr::before { bottom: 0; background: rgba(255,255,255,.96); -webk
   padding: 8px 0; border: 0; background: none; color: #050505;
   font: 500 18px/1 var(--font-body); letter-spacing: -1px; cursor: pointer;
 }
-.menu-btn svg { width: 20px; height: 20px; flex: none; }
-.menu-btn .i-close { display: none; }
-.menu-btn[aria-expanded="true"] .i-open { display: none; }
-.menu-btn[aria-expanded="true"] .i-close { display: block; }
+.menu-btn__icon, .menu-btn__label { display: grid; place-items: center; }
+.menu-btn__icon > svg, .menu-btn__label > span { grid-area: 1 / 1; }
+.menu-btn__icon > svg { width: 20px; height: 20px; }
+.menu-btn .i-close { opacity: 0; transform: rotate(90deg) scale(.85); }
+.menu-btn .label-close { opacity: 0; transform: translateY(2px); }
+.menu-btn[aria-expanded="true"] .i-open { opacity: 0; transform: rotate(-90deg) scale(.85); }
+.menu-btn[aria-expanded="true"] .label-menu { opacity: 0; transform: translateY(-2px); }
+.menu-btn[aria-expanded="true"] .i-close,
+.menu-btn[aria-expanded="true"] .label-close { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-btn__icon > svg, .menu-btn__label > span {
+    transition: opacity 200ms var(--ease), transform 320ms var(--ease);
+  }
+}
 
 .brand { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { height: 40px; width: auto; }
