@@ -96,6 +96,22 @@ export default function Header() {
     return () => document.removeEventListener('keydown', aoTeclar)
   }, [aberto])
 
+  const BandeiraAtual = idioma === 'pt' ? BandeiraBrasil : BandeiraParaguai
+  const BandeiraOutro = outro === 'pt' ? BandeiraBrasil : BandeiraParaguai
+  const idiomaDestino = outro === 'pt' ? 'pt-BR' : 'es'
+  const seletorIdioma = (
+    <a
+      className="idioma"
+      href={rotaOutroIdioma}
+      hrefLang={idiomaDestino}
+      lang={idiomaDestino}
+      aria-label={outro === 'es' ? 'Ver el sitio en español' : 'Ver o site em português'}
+    >
+      <span className="idioma__atual"><BandeiraAtual />{idioma === 'pt' ? 'BR' : 'ES'}</span>
+      <span className="idioma__outro"><BandeiraOutro />{outro === 'pt' ? 'BR' : 'ES'}</span>
+    </a>
+  )
+
   return (
     <>
       <header className={rolou ? 'hdr is-scrolled' : 'hdr'} id="hdr">
@@ -117,25 +133,7 @@ export default function Header() {
 
           {/* direita, como no institucional: idioma + Cotar no atacado */}
           <div className="hdr__acoes">
-            <a
-              className="idioma"
-              href={rotaOutroIdioma}
-              hrefLang={outro}
-              lang={outro}
-              aria-label={outro === 'es' ? 'Ver el sitio en español' : 'Ver o site em português'}
-            >
-              {idioma === 'pt' ? (
-                <>
-                  <span className="idioma__atual"><BandeiraBrasil />BR</span>
-                  <span className="idioma__outro"><BandeiraParaguai />ES</span>
-                </>
-              ) : (
-                <>
-                  <span className="idioma__atual"><BandeiraParaguai />ES</span>
-                  <span className="idioma__outro"><BandeiraBrasil />BR</span>
-                </>
-              )}
-            </a>
+            {seletorIdioma}
             <a className="hdr__link" href={wa('Olá! Vim pela página de atacado e quero uma cotação.')} target="_blank" rel="noopener" aria-label={t('Cotar no atacado pelo WhatsApp (abre em nova aba)')}>
               <span>{t('Cotar no atacado')}</span>
               <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z" /></svg>
@@ -161,6 +159,10 @@ export default function Header() {
         <div className="menu__scrim" data-fechar-menu onClick={() => setAberto(false)} />
         <nav className="menu__panel" aria-label={t('Menu principal')} onClick={() => setAberto(false)}>
           <div className="wrap menu__grid">
+            <div className="menu__idioma">
+              <span>Idioma</span>
+              {seletorIdioma}
+            </div>
             <div className="menu__group">
               <p className="menu__title">{t('Materiais')}</p>
               <ul>

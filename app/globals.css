@@ -227,6 +227,8 @@ body:has(.bn) .hdr::before { bottom: 0; background: rgba(255,255,255,.96); -webk
 .menu__scrim { position: absolute; inset: 0; background: rgba(5,5,5,.32); }
 .menu__panel { position: relative; background: #fff; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .menu__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 32px 48px; padding: 28px 24px 40px; }
+.menu__idioma { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.menu__idioma > span { font: 600 18px/1 var(--font-display); letter-spacing: -.4px; color: #050505; }
 .menu__title { margin-bottom: 16px; font: 600 18px/1.2 var(--font-display); letter-spacing: -.4px; color: #050505; }
 .menu__group ul { display: grid; gap: 14px; }
 .menu__item { position: relative; display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 14px; text-decoration: none; }
