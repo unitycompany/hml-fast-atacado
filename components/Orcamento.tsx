@@ -186,20 +186,27 @@ export default function Orcamento() {
               <stop offset=".45" stopColor="#fff" stopOpacity=".35" />
               <stop offset=".6" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
+            <mask id="mt-furo" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="64">
+              <rect width="240" height="64" fill="#fff" />
+              <ellipse cx="207" cy="32" rx="8" ry="7.5" fill="#000" />
+            </mask>
           </defs>
           {/* aba de cima, com a dobra (lábio) na borda */}
           <path d="M6 3h228l-8 12H14z" fill="#eef0f2" />
           <path d="M6 3h228v3H6z" fill="#fbfcfc" />
-          {/* alma */}
-          <path d="M14 15h212v34H14z" fill="url(#mt-alma)" />
-          <path d="M14 15h212v34H14z" fill="url(#mt-brilho)" />
+          {/* alma, com o furo vazado (a máscara deixa o fundo da página aparecer) */}
+          <g mask="url(#mt-furo)">
+            <path d="M14 15h212v34H14z" fill="url(#mt-alma)" />
+            <path d="M14 15h212v34H14z" fill="url(#mt-brilho)" />
+          </g>
           {/* aba de baixo, mais escura */}
           <path d="M14 49h212l8 12H6z" fill="#6f767c" />
           <path d="M6 58h228v3H6z" fill="#8d9399" />
           {/* corte da ponta esquerda: a seção em U */}
           <path d="M6 3l8 12v34l-8 12" fill="none" stroke="#ffffff" strokeOpacity=".7" strokeWidth="1.2" />
           {/* furo da alma */}
-          <ellipse cx="207" cy="32" rx="8" ry="7.5" fill="#3b4045" />
+          {/* borda do furo: sombra em cima, brilho embaixo */}
+          <path d="M199 32a8 7.5 0 0 1 16 0" fill="none" stroke="#5c6369" strokeOpacity=".7" strokeWidth="1.2" />
           <path d="M199.2 33.5a8 7.5 0 0 0 15.6 0" fill="none" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1.2" />
         </svg>
         <span>{t('Pedir cotação')}</span>
