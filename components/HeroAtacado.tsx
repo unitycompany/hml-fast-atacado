@@ -5,6 +5,7 @@ import { PARCEIRAS, slugProduto, VITRINE } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
 import LogoMarca from './LogoMarca'
 import { IconeOrcamento } from './ui'
+import { Seta } from './icones'
 
 const PASSO = 360 / VITRINE.length // graus entre um cartão e o próximo
 const AUTO = -7 // giro automático, graus por segundo
@@ -296,11 +297,4 @@ function voar(origem: HTMLElement, destino: HTMLElement | null, fim: () => void)
   window.setTimeout(() => { clone.remove(); html.style.scrollBehavior = antes; fim() }, DUR + 50)
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}
 

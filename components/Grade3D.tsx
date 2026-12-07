@@ -6,6 +6,7 @@ import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import Modelo3D from './Modelo3D'
 import Objeto3D from './Objeto3D'
+import { Seta } from './icones'
 
 /**
  * Grade de produtos em 3D — mesmo cartão e mesmo carrossel da seção Placo
@@ -179,10 +180,3 @@ export function Foto3D({ src }: { src: string }) {
   )
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}

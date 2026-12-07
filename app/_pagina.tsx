@@ -2,6 +2,7 @@ import { IdiomaProvider } from '@/i18n/contexto'
 import { traduzir, type Idioma } from '@/i18n'
 import Header from '@/components/Header'
 import Orcamento from '@/components/Orcamento'
+import Toque from '@/components/Toque'
 import {
   CentrosDistribuicao,
   Contato,
@@ -29,6 +30,7 @@ export default function Pagina({ idioma }: { idioma: Idioma }) {
       </main>
       <Footer />
       <Orcamento />
+      <Toque />
     </IdiomaProvider>
   )
 }

@@ -9,6 +9,7 @@ import { useIdioma } from '@/i18n/contexto'
 import BannerAtacado from './BannerAtacado'
 import ProdutosSecao from './ProdutosSecao'
 import FichaPerfis from './FichaPerfis'
+import Marcas from './Marcas'
 import { IconeSeta } from './ui'
 
 export function Hero() {
@@ -42,6 +43,7 @@ export function Hero() {
             )
           })}
         </nav>
+        <Marcas />
       </div>
     </section>
   )

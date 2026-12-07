@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import { NAV } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
-import { IconeOrcamento, IconePin } from './ui'
+import { IconePin } from './ui'
+import { Fabrica, Fechar, Menu, Placas, Seta } from './icones'
 import { useNavegacao } from './navegacao'
 
 /**
@@ -135,8 +136,7 @@ export default function Header() {
           <div className="hdr__acoes">
             {seletorIdioma}
             <a className="hdr__link" href={orc('Header')} aria-label={t('Pedir cotação no atacado')}>
-              <span>{t('Cotar no atacado')}</span>
-              <IconeOrcamento />
+              <span className="hdr__cotar"><span className="hdr__txt">{t('Cotar no atacado')}</span><Seta /></span>
             </a>
           </div>
 
@@ -150,8 +150,8 @@ export default function Header() {
             onClick={() => setAberto((v) => !v)}
           >
             <span className="menu-btn__icon" aria-hidden="true">
-              <svg className="i-open" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z" /></svg>
-              <svg className="i-close" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
+              <Menu className="i-open" />
+              <Fechar className="i-close" />
             </span>
             <span className="menu-btn__label" aria-hidden="true">
               <span className="label-menu">{t('Menu')}</span>
@@ -174,13 +174,13 @@ export default function Header() {
               <ul>
                 <li>
                   <a className="menu__item" href={ancora('#placo')}>
-                    <svg className="menu__ic" viewBox="0 0 256 256" fill="#2e3337" aria-hidden="true"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM40,54H216a2,2,0,0,1,2,2V90H38V56A2,2,0,0,1,40,54ZM216,202H40a2,2,0,0,1-2-2V102H218v98A2,2,0,0,1,216,202Z" /></svg>
+                    <span className="menu__ic"><Placas cor="#2e3337" /></span>
                     <span><b>Placo</b><small>{t('Placas de gesso: Flex, Antiumidade, Antifogo, Performance e Clima')}</small></span>
                   </a>
                 </li>
                 <li>
                   <a className="menu__item" href={ancora('#perfis')}>
-                    <svg className="menu__ic" viewBox="0 0 256 256" fill="#353535" aria-hidden="true"><path d="M13,109.21l112,64a6,6,0,0,0,6,0l112-64a6,6,0,0,0,0-10.42l-112-64a6,6,0,0,0-6,0l-112,64a6,6,0,0,0,0,10.42Zm115-62.3L227.91,104,128,161.09,28.09,104ZM245.21,141a6,6,0,0,1-2.23,8.19l-112,64a6,6,0,0,1-6,0l-112-64a6,6,0,0,1,6-10.42l109,62.3,109-62.3A6,6,0,0,1,245.21,141Z" /></svg>
+                    <span className="menu__ic"><Fabrica cor="#353535" /></span>
                     <span><b>{t('Perfis e acabamento')}</b><small>{t('Perfis Max Steel e acabamento Vertex')}</small></span>
                   </a>
                 </li>

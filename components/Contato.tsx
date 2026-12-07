@@ -4,6 +4,7 @@ import { CDS, LOJAS_URL } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
 import { IconeOrcamento, IconePin, IconeSeta } from './ui'
 import Perguntas from './Perguntas'
+import { Deposito } from './icones'
 
 /**
  * Fale com a Fast + perguntas frequentes.
@@ -80,9 +81,7 @@ export default function Contato() {
             <li>
               <a href="#cds">
                 <span className="ct__ic">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M3 21V9l9-5 9 5v12" /><path d="M7 21v-7h10v7M7 17h10" />
-                  </svg>
+                  <Deposito />
                 </span>
                 <span className="ct__txt"><small>{CDS.length} {t('Centros de Distribuição')}</small><strong>{t('Achar o mais perto da obra')}</strong></span>
                 <IconeSeta />

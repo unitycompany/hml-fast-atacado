@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { Idioma } from '@/i18n'
+import { Certo } from '../icones'
 
 /**
  * Formulário da Central LGPD, portado do institucional
@@ -104,11 +105,7 @@ function nowBrazil(): { iso: string; br: string } {
   return { iso, br }
 }
 
-const Check = () => (
-  <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-    <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z" />
-  </svg>
-)
+const Check = Certo
 
 export default function FormLgpd({ idioma }: { idioma: Idioma }) {
   const tx = TEXTOS[idioma]

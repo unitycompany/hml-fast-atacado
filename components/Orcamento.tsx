@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ANCORA_ORCAMENTO, MOTIVOS } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
+import { Certo, Fechar } from './icones'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -28,7 +29,7 @@ type Erros = { nome?: string; telefone?: string; motivo?: string; materiais?: st
 type Etapa = 'form' | 'enviando' | 'ok' | 'falha'
 
 /**
- * Botão flutuante + formulário de pedido de cotação do atacado.
+ * Formulário de pedido de cotação do atacado.
  * Não abre WhatsApp: o pedido vai para /api/lead → n8n → card no CRM, e o
  * time de atacado entra em contato. Qualquer <a href="#orcamento..."> da
  * página abre este formulário (ver content/orcamento.ts).
@@ -51,7 +52,6 @@ export default function Orcamento() {
   const campoTelefone = useRef<HTMLInputElement>(null)
   const campoMotivo = useRef<HTMLInputElement>(null)
   const campoMateriais = useRef<HTMLTextAreaElement>(null)
-
   const fechar = useCallback(() => {
     setAberto(false)
     setErros({})
@@ -170,65 +170,16 @@ export default function Orcamento() {
 
   return (
     <>
-      {/* o botão é um montante de drywall (aço galvanizado) visto pelo lado aberto: abas em cima e
-          embaixo, a alma no meio com o texto e o furo perto da ponta */}
-      <a className="orc-float" href={ANCORA_ORCAMENTO} aria-label={t('Pedir cotação no atacado')}>
-        <svg className="orc-float__perfil" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="mt-alma" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#7f868c" />
-              <stop offset=".2" stopColor="#b9bfc4" />
-              <stop offset=".55" stopColor="#dfe3e6" />
-              <stop offset="1" stopColor="#a3a9ae" />
-            </linearGradient>
-            <linearGradient id="mt-brilho" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset=".45" stopColor="#fff" stopOpacity=".35" />
-              <stop offset=".6" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="mt-reflexo" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset=".5" stopColor="#fff" stopOpacity=".85" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <mask id="mt-furo" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="64">
-              <rect width="240" height="64" fill="#fff" />
-              <ellipse cx="207" cy="32" rx="8" ry="7.5" fill="#000" />
-            </mask>
-          </defs>
-          {/* aba de cima, com a dobra (lábio) na borda */}
-          <path d="M6 3h228l-8 12H14z" fill="#eef0f2" />
-          <path d="M6 3h228v3H6z" fill="#fbfcfc" />
-          {/* alma, com o furo vazado (a máscara deixa o fundo da página aparecer) */}
-          <g mask="url(#mt-furo)">
-            <path d="M14 15h212v34H14z" fill="url(#mt-alma)" />
-            <path d="M14 15h212v34H14z" fill="url(#mt-brilho)" />
-            {/* reflexo que corre pela chapa de tempos em tempos (CSS: .orc-float__reflexo) */}
-            <path className="orc-float__reflexo" d="M-40 15h26l-14 34h-26z" fill="url(#mt-reflexo)" />
-          </g>
-          {/* aba de baixo, mais escura */}
-          <path d="M14 49h212l8 12H6z" fill="#6f767c" />
-          <path d="M6 58h228v3H6z" fill="#8d9399" />
-          {/* corte da ponta esquerda: a seção em U */}
-          <path d="M6 3l8 12v34l-8 12" fill="none" stroke="#ffffff" strokeOpacity=".7" strokeWidth="1.2" />
-          {/* furo da alma */}
-          {/* borda do furo: sombra em cima, brilho embaixo */}
-          <path d="M199 32a8 7.5 0 0 1 16 0" fill="none" stroke="#5c6369" strokeOpacity=".7" strokeWidth="1.2" />
-          <path d="M199.2 33.5a8 7.5 0 0 0 15.6 0" fill="none" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1.2" />
-        </svg>
-        <span>{t('Pedir cotação')}</span>
-      </a>
-
       <div className="orc" id="orcamento" hidden={!aberto} onClick={(e) => e.target === e.currentTarget && fechar()}>
         <div className="orc__card" role="dialog" aria-modal="true" aria-labelledby="orc-titulo">
           <button type="button" className="orc__x" id="orc-fechar" aria-label={t('Fechar')} onClick={fechar}>
-            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
+            <Fechar />
           </button>
 
           {etapa === 'ok' ? (
             <div className="orc__ok" role="status">
               <span className="orc__ok-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <Certo />
               </span>
               <h2 id="orc-titulo">{t('Pedido recebido!')}</h2>
               <p>{t('O nosso time de atacado vai analisar a sua lista e entrar em contato pelo telefone informado. Não é preciso enviar de novo: é só aguardar o nosso retorno.')}</p>

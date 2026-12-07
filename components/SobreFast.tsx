@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ALCANCE, CDS, PARCEIRAS } from '@/content/catalogo'
+import { ALCANCE, CDS } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
+import { Deposito, Pessoas, Seta } from './icones'
 
 /**
  * Sobre a Fast em grade de destaques com fotos reais do site institucional
@@ -91,7 +92,6 @@ export default function SobreFast() {
           <article className="sb-slide sb-bloco sb-foto sb-bloco--hero" style={st(0)}>
             <img src="/img/sobre-fachada.webp" alt={t('Fachada de uma loja Fast Sistemas Construtivos')} width={1080} height={979} loading="lazy" />
             <div className="sb-foto__txt">
-              <span className="sb-rot">Fast Sistemas Construtivos</span>
               <h3>{t('Pioneira em sistemas construtivos a seco no Brasil.')}</h3>
               {/* volume médio mensal de 2026 (varejo + atacado, dez/2026 parcial):
                   13,8 mi m² de placas e 4,54 mi perfis no ano ÷ 12 meses */}
@@ -107,9 +107,7 @@ export default function SobreFast() {
             <article className="sb-bloco sb-bloco--num" style={st(1)}>
               <div className="sb-num__topo">
                 <span className="sb-num__ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6" />
-                  </svg>
+                  <Pessoas />
                 </span>
                 <span className="sb-rot">{t('Alcance')}</span>
               </div>
@@ -121,9 +119,7 @@ export default function SobreFast() {
             <article className="sb-bloco sb-bloco--num sb-bloco--escuro" style={st(2)}>
               <div className="sb-num__topo">
                 <span className="sb-num__ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM8 20v-6h8v6M8 14h8" />
-                  </svg>
+                  <Deposito />
                 </span>
                 <span className="sb-rot">{t('Logística nacional')}</span>
               </div>
@@ -141,7 +137,6 @@ export default function SobreFast() {
           <article className="sb-slide sb-bloco sb-foto sb-bloco--loja" style={st(3)}>
             <img src="/img/sobre-loja.webp" alt={t('Loja Fast com fachada de drywall, steel frame e ferramentas')} width={1360} height={752} loading="lazy" />
             <div className="sb-foto__txt">
-              <span className="sb-rot">{t('De Norte a Sul')}</span>
               <h3><strong className="sb-num sb-num--claro" data-fim={45} data-pre="+">+45</strong> {t('unidades em 16 estados')}</h3>
             </div>
           </article>
@@ -151,7 +146,6 @@ export default function SobreFast() {
             <img src="/img/sobre-fabrica.webp" alt={t('Linha de perfiladeiras da fábrica de perfis Max Steel')} width={1400} height={1050} loading="lazy" />
             <div className="sb-foto__txt">
               <span className="sb-logo"><img src="/marcas/max-steel.png" alt="Max Steel" width={896} height={293} loading="lazy" /></span>
-              <span className="sb-rot">{t('Qualidade de fábrica')}</span>
               <h3>{t('Perfis de fábrica própria')}</h3>
               <p>{t('A Max Steel produz os perfis de drywall e steel frame com aço nacional, 100% normatizados.')}</p>
             </div>
@@ -161,7 +155,6 @@ export default function SobreFast() {
           <article className="sb-slide sb-bloco sb-foto sb-bloco--rede" style={st(5)}>
             <img src="/img/sobre-rede.webp" alt={t('Convenção da rede Fast com franqueados e equipe')} width={1400} height={1053} loading="lazy" />
             <div className="sb-foto__txt">
-              <span className="sb-rot">{t('Suporte técnico')}</span>
               <h3>{t('Um time que entende de obra seca')}</h3>
               <p>{t('Orientação para especificar o material certo para cada projeto.')}</p>
             </div>
@@ -179,9 +172,6 @@ export default function SobreFast() {
           </span>
         </div>
 
-        {/* marcas */}
-        {/* desktop: uma linha só, logos soltos com divisórias finas;
-            celular: faixa que desliza sozinha (a 2ª volta é só visual) */}
         <div className="sb-cta">
           <div>
             <h3>{t('Compre direto de quem é referência em construção a seco.')}</h3>
@@ -193,29 +183,8 @@ export default function SobreFast() {
           </div>
         </div>
 
-        <div className="sb-marcas">
-          <p className="sb-marcas__tit"><span>{t('Marcas parceiras')}</span></p>
-          <div className="sb-marcas__trilho">
-            <ul className="sb-marcas__fila">
-              {[0, 1].flatMap((volta) =>
-                PARCEIRAS.map((m) => (
-                  <li key={`${volta}-${m.nome}`} className={volta ? 'is-copia' : undefined} aria-hidden={volta ? true : undefined} title={m.nome}>
-                    <img src={m.logo} alt={volta ? '' : m.nome} width={m.l} height={m.a} loading="lazy" />
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   )
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}

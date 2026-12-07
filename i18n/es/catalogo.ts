@@ -62,6 +62,8 @@ const es: Record<string, string> = {
   'verde': 'verde',
   'rosa': 'rosa',
   'azul e branca': 'azul y blanca',
+  'amarela': 'amarilla',
+  'azul-clara': 'azul claro',
 
   // COMPLEMENTOS: massas e fitas
   'Massas e tratamento de juntas': 'Masillas y tratamiento de juntas',

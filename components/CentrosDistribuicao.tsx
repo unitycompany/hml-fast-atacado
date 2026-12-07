@@ -6,6 +6,7 @@ import type * as Leaflet from 'leaflet'
 import { CDS } from '@/content/catalogo'
 import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
+import { Chevron, Local, Seta } from './icones'
 
 /**
  * Centros de Distribuição: mapa com todos os CDs marcados + busca por CEP.
@@ -240,9 +241,7 @@ export default function CentrosDistribuicao() {
             <form className="cdx__busca" onSubmit={enviar} noValidate>
               <label htmlFor="cdx-cep">{t('Onde é a sua obra?')}</label>
               <div className="cdx__campo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" />
-                </svg>
+                <Local />
                 <input
                   id="cdx-cep" inputMode="numeric" autoComplete="postal-code" placeholder={t('Digite o CEP')}
                   value={cep} onChange={(e) => { setCep(fmtCep(e.target.value)); if (estado === 'erro') setEstado('livre') }}
@@ -274,7 +273,7 @@ export default function CentrosDistribuicao() {
                         {cd.cidade}
                         <small>{cd.municipio !== cd.cidade && cd.municipio !== cd.uf ? `${cd.municipio} · ` : ''}{cd.uf}</small>
                       </span>
-                      <span className="cdx__km">{perto && <small>{t('Mais próximo')}</small>}{dist !== null ? fmtKm(dist, t) : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>}</span>
+                      <span className="cdx__km">{perto && <small>{t('Mais próximo')}</small>}{dist !== null ? fmtKm(dist, t) : <Chevron />}</span>
                     </button>
                     <div className="cdx__cd-mais">
                       <div>
@@ -314,10 +313,3 @@ export default function CentrosDistribuicao() {
   )
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}

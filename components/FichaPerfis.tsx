@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { VERTEX_PALETE, VERTEX_TECNICO } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
+import { Seta } from './icones'
 
 /**
  * Ficha técnica dos perfis: uma tabela só, com abas por linha (Normatizado,
@@ -162,10 +163,3 @@ export default function FichaPerfis() {
   )
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}

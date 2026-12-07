@@ -5,6 +5,7 @@ import { PLACO_GRUPOS, slugProduto, type Produto } from '@/content/catalogo'
 import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Foto3D, SO_FOTO } from './Grade3D'
+import { Seta } from './icones'
 
 /**
  * Placas Placo: filtro por linha + grade (desktop) / carrossel (celular),
@@ -182,10 +183,3 @@ export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: nu
   )
 }
 
-function Seta() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}

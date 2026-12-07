@@ -3,43 +3,25 @@
 import { slugProduto, type Grupo, type Produto } from '@/content/catalogo'
 import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
+import { Chevron, Local, Orcamento, Seta } from './icones'
 
 /* ============ Ícones ============ */
 
 /** Prancheta com lista: pedido de cotação. */
 export function IconeOrcamento() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" />
-      <path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2" />
-      <path d="M9 11h6M9 15h4" />
-    </svg>
-  )
+  return <Orcamento />
 }
 
 export function IconeSeta() {
-  return (
-    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-      <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z" />
-    </svg>
-  )
+  return <Chevron />
 }
 
 export function IconeSetaLonga() {
-  return (
-    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-    </svg>
-  )
+  return <Seta />
 }
 
 export function IconePin() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
-  )
+  return <Local />
 }
 
 /* ============ Blocos ============ */
