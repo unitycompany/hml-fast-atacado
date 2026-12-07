@@ -347,20 +347,9 @@ As funcionalidades principais da landing page estão implementadas. Entretanto, 
 
 Status: a página já envia os pedidos ao webhook do n8n. Falta montar no n8n o fluxo que cria o card no CRM a partir dos campos descritos na seção 9.
 
-13.2. Endereços exatos dos Centros de Distribuição
+13.2. Endereços dos Centros de Distribuição
 
-Status: aguardando confirmação.
-
-Atualmente, os cartões direcionam para pesquisas no Google Maps utilizando o nome do Centro de Distribuição e sua cidade.
-
-Para tornar os links mais precisos, é necessário receber o endereço completo ou o link compartilhável de cada unidade no Google Maps.
-
-Após o recebimento, será necessário atualizar:
-
-O campo mapa dos respectivos centros em content/catalogo.ts.
-Os links href utilizados nos quatro cartões.
-
-O objetivo é direcionar o visitante diretamente para o ponto correto, evitando resultados de pesquisa ambíguos.
+Status: concluído em 07/12/2026. Os quatro CDs (Mogi das Cruzes/SP, Feira de Santana/BA, Tijucas/SC e Olaria, Rio de Janeiro/RJ, que substituiu Japeri) têm endereço completo e coordenadas exatas em content/catalogo.ts. O pino fica na porta do CD, e o "Como chegar" usa o endereço escrito.
 
 13.3. WhatsApp
 
@@ -459,6 +448,6 @@ SEO com domínio centralizado.
 Estrutura semântica e responsiva.
 Organização do conteúdo separada dos componentes visuais.
 
-O que falta para a próxima etapa: montar no n8n a criação do card no CRM, confirmar os endereços dos quatro Centros de Distribuição e definir a Política de Privacidade.
+O que falta para a próxima etapa: montar no n8n a criação do card no CRM, definir a Política de Privacidade.
 
 Importante: a criação do card no CRM e as validações comerciais pendentes não devem ser consideradas concluídas. A aplicação está estruturada para recebê-las, mas dependem das informações e configurações externas correspondentes.

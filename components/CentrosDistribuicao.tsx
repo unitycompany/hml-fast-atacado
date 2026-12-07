@@ -64,7 +64,7 @@ async function buscarCep(cep: string): Promise<Origem> {
 
 const fmtCep = (v: string) => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2')
 const fmtKm = (n: number, t: (s: string) => string) => (n < 15 ? t('Na sua região') : `≈ ${Math.round(n / 5) * 5} km`)
-const destino = (cd: Cd) => (cd.exato ? `${cd.lat},${cd.lng}` : `${cd.municipio}, ${cd.sigla}`)
+const destino = (cd: Cd) => cd.endereco || (cd.exato ? `${cd.lat},${cd.lng}` : `${cd.municipio}, ${cd.sigla}`)
 
 // Brasil inteiro (sudoeste, nordeste)
 const BRASIL: [[number, number], [number, number]] = [[-33.8, -74], [5.3, -34.8]]
@@ -272,7 +272,7 @@ export default function CentrosDistribuicao() {
                       <span className="cdx__nome">
                         <span className="cdx__selo">{t('Centro de Distribuição')}</span>
                         {cd.cidade}
-                        <small>{cd.municipio !== cd.cidade ? `${cd.municipio} · ` : ''}{cd.uf}</small>
+                        <small>{cd.municipio !== cd.cidade && cd.municipio !== cd.uf ? `${cd.municipio} · ` : ''}{cd.uf}</small>
                       </span>
                       <span className="cdx__km">{perto && <small>{t('Mais próximo')}</small>}{dist !== null ? fmtKm(dist, t) : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>}</span>
                     </button>

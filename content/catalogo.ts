@@ -367,20 +367,19 @@ export const ALCANCE = { numero: '+820', rotulo: 'clientes atendidos no Brasil' 
 
 /**
  * Centros de Distribuição. lat/lng = ponto do pino no mapa e base do cálculo de distância.
- * ATENÇÃO: hoje são o centro do município (aprox.). Quando tiver o endereço do galpão,
- * troque lat/lng pelas coordenadas exatas (Google Maps > clique com botão direito no
- * galpão > copie os números), preencha `endereco` e mude `exato` para true —
- * aí o pino e o "Como chegar" passam a apontar para a porta do CD.
+ * Endereços passados pelo cliente em 07/12/2026 (o CD de Japeri mudou para Olaria, RJ);
+ * coordenadas conferidas no Google Maps pelo endereço com número.
+ * "Como chegar" e o link do mapa usam o endereço escrito, que o Google resolve na porta.
  */
 export const CDS: {
   cidade: string; uf: string; sigla: string; municipio: string
   lat: number; lng: number; endereco: string; exato: boolean; mapa: string
 }[] = [
-  { cidade: 'Mogi', uf: 'São Paulo', sigla: 'SP', municipio: 'Mogi das Cruzes', lat: -23.5229, lng: -46.1880, endereco: '', exato: false, mapa: mapa('Mogi das Cruzes, SP') },
-  { cidade: 'Feira de Santana', uf: 'Bahia', sigla: 'BA', municipio: 'Feira de Santana', lat: -12.2664, lng: -38.9663, endereco: '', exato: false, mapa: mapa('Feira de Santana, BA') },
-  { cidade: 'Tijucas', uf: 'Santa Catarina', sigla: 'SC', municipio: 'Tijucas', lat: -27.2414, lng: -48.6336, endereco: '', exato: false, mapa: mapa('Tijucas, SC') },
-  { cidade: 'Japeri', uf: 'Rio de Janeiro', sigla: 'RJ', municipio: 'Japeri', lat: -22.6432, lng: -43.6533, endereco: '', exato: false, mapa: mapa('Japeri, RJ') },
-]
+  { cidade: 'Mogi', uf: 'São Paulo', sigla: 'SP', municipio: 'Mogi das Cruzes', lat: -23.5438238, lng: -46.2652609, endereco: 'Av. Luiz Antônio de Oliveira, 190 - Jundiapeba, Mogi das Cruzes - SP, 08752-070', exato: true, mapa: '' },
+  { cidade: 'Feira de Santana', uf: 'Bahia', sigla: 'BA', municipio: 'Feira de Santana', lat: -12.2470311, lng: -38.9305203, endereco: 'R. Francolino de Souza Matos Filho, 16 - Santo Antônio dos Prazeres, Feira de Santana - BA, 44071-090', exato: true, mapa: '' },
+  { cidade: 'Tijucas', uf: 'Santa Catarina', sigla: 'SC', municipio: 'Tijucas', lat: -27.2520107, lng: -48.6476013, endereco: 'R. Tenente Carvalho, 123 - XV de Novembro, Tijucas - SC, 88203-102', exato: true, mapa: '' },
+  { cidade: 'Olaria', uf: 'Rio de Janeiro', sigla: 'RJ', municipio: 'Rio de Janeiro', lat: -22.838981, lng: -43.2561553, endereco: 'Av. Brasil, 8685 - Olaria, Rio de Janeiro - RJ, 21012-351', exato: true, mapa: '' },
+].map((cd) => ({ ...cd, mapa: mapa(cd.endereco) }))
 
 export const LOJAS_URL = 'https://www.fastsistemasconstrutivos.com.br/lojas/'
 export const SITE_URL = 'https://www.fastsistemasconstrutivos.com.br/'
