@@ -881,8 +881,10 @@ body.menu-open .orc-float, body.modal-open .orc-float { display: none; }
 }
 .g3d-tag { font: 700 10.5px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
-/* --- perfil metálico (CSS 3D) --- */
-.pf { --W: 22cqh; --H: 17cqh; --lip: 4.5cqh; position: relative; width: 70cqw; height: 0; }
+/* --- perfil metálico (CSS 3D) ---
+   Faces com a textura real do aço galvanizado (recorte da foto da cantoneira
+   Max Steel, public/img/aco-galvanizado-tex.webp) e, por cima, a luz da peça. */
+.pf { --aco: url(/img/aco-galvanizado-tex.webp) center / auto 100% repeat-x; --W: 22cqh; --H: 17cqh; --lip: 4.5cqh; position: relative; width: 70cqw; height: 0; }
 .pf__corpo {
   position: absolute; left: 0; top: 0; width: 100%; height: 0;
   transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-32deg);
@@ -891,16 +893,16 @@ body.menu-open .orc-float, body.modal-open .orc-float { display: none; }
 .pf__alma {
   height: var(--W); top: calc(var(--W) / -2);
   transform: translateY(calc(var(--H) / 2)) rotateX(90deg);
-  background: linear-gradient(90deg, #8e979f, #dde2e6 22%, #a7afb6 48%, #eef1f3 74%, #98a0a7);
+  background: linear-gradient(90deg, rgba(40,46,52,.38), rgba(255,255,255,.28) 22%, rgba(40,46,52,.12) 48%, rgba(255,255,255,.34) 74%, rgba(40,46,52,.32)), var(--aco);
 }
 .pf__aba {
   height: var(--H); top: calc(var(--H) / -2);
-  background: linear-gradient(180deg, #bcc3c9, #f3f5f6 38%, #c9cfd4 62%, #99a1a8);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+  background: linear-gradient(180deg, rgba(40,46,52,.12), rgba(255,255,255,.32) 38%, rgba(40,46,52,.06) 62%, rgba(40,46,52,.3)), var(--aco);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
 }
 .pf__aba--a { transform: translateZ(calc(var(--W) / 2)); }
 .pf__aba--b { transform: translateZ(calc(var(--W) / -2)); filter: brightness(.86); }
-.pf__lip { height: var(--lip); top: calc(var(--lip) / -2); background: linear-gradient(90deg, #a3abb2, #e9ecef 50%, #a3abb2); }
+.pf__lip { height: var(--lip); top: calc(var(--lip) / -2); background: linear-gradient(90deg, rgba(40,46,52,.25), rgba(255,255,255,.35) 50%, rgba(40,46,52,.25)), var(--aco); }
 .pf__lip--a { transform: translateY(calc(var(--H) / -2)) translateZ(calc(var(--W) / 2 - var(--lip) / 2)) rotateX(90deg); }
 .pf__lip--b { transform: translateY(calc(var(--H) / -2)) translateZ(calc(var(--W) / -2 + var(--lip) / 2)) rotateX(90deg); }
 /* montante: furos na alma e nervuras nas abas */
@@ -910,8 +912,9 @@ body.menu-open .orc-float, body.modal-open .orc-float { display: none; }
 }
 .pf--montante .pf__aba {
   background:
-    repeating-linear-gradient(180deg, transparent 0 22%, rgba(0,0,0,.08) 22% 26%, transparent 26% 48%),
-    linear-gradient(180deg, #bcc3c9, #f3f5f6 38%, #c9cfd4 62%, #99a1a8);
+    repeating-linear-gradient(180deg, transparent 0 22%, rgba(0,0,0,.1) 22% 26%, transparent 26% 48%),
+    linear-gradient(180deg, rgba(40,46,52,.12), rgba(255,255,255,.32) 38%, rgba(40,46,52,.06) 62%, rgba(40,46,52,.3)),
+    var(--aco);
 }
 .pf__sombra {
   position: absolute; left: 10%; right: 10%; top: calc(var(--H) + 10cqh); height: 9cqh; border-radius: 50%;
