@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ANCORA_ORCAMENTO, MOTIVOS } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
-import { IconeOrcamento } from './ui'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -171,8 +170,38 @@ export default function Orcamento() {
 
   return (
     <>
+      {/* o botão é um montante de drywall (aço galvanizado) visto pelo lado aberto: abas em cima e
+          embaixo, a alma no meio com o texto e o furo perto da ponta */}
       <a className="orc-float" href={ANCORA_ORCAMENTO} aria-label={t('Pedir cotação no atacado')}>
-        <IconeOrcamento />
+        <svg className="orc-float__perfil" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mt-alma" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#7f868c" />
+              <stop offset=".2" stopColor="#b9bfc4" />
+              <stop offset=".55" stopColor="#dfe3e6" />
+              <stop offset="1" stopColor="#a3a9ae" />
+            </linearGradient>
+            <linearGradient id="mt-brilho" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset=".45" stopColor="#fff" stopOpacity=".35" />
+              <stop offset=".6" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {/* aba de cima, com a dobra (lábio) na borda */}
+          <path d="M6 3h228l-8 12H14z" fill="#eef0f2" />
+          <path d="M6 3h228v3H6z" fill="#fbfcfc" />
+          {/* alma */}
+          <path d="M14 15h212v34H14z" fill="url(#mt-alma)" />
+          <path d="M14 15h212v34H14z" fill="url(#mt-brilho)" />
+          {/* aba de baixo, mais escura */}
+          <path d="M14 49h212l8 12H6z" fill="#6f767c" />
+          <path d="M6 58h228v3H6z" fill="#8d9399" />
+          {/* corte da ponta esquerda: a seção em U */}
+          <path d="M6 3l8 12v34l-8 12" fill="none" stroke="#ffffff" strokeOpacity=".7" strokeWidth="1.2" />
+          {/* furo da alma */}
+          <ellipse cx="207" cy="32" rx="8" ry="7.5" fill="#3b4045" />
+          <path d="M199.2 33.5a8 7.5 0 0 0 15.6 0" fill="none" stroke="#ffffff" strokeOpacity=".6" strokeWidth="1.2" />
+        </svg>
         <span>{t('Pedir cotação')}</span>
       </a>
 
