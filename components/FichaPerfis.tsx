@@ -32,6 +32,13 @@ function agrupar(linhas: [string, string, string][]): Linha[] {
   return out
 }
 
+/** Foto do produto. Só guia e montante têm foto própria; os demais mostram a
+    seção do perfil desenhada até chegarem as fotos (ver Secao). */
+const FOTOS: Record<string, string> = {
+  'guia drywall': '/img/guia-drywall.webp',
+  'montante drywall': '/img/montante-drywall.webp',
+}
+
 const LINHAS = VERTEX_TECNICO.map((l) => ({ titulo: l.titulo, grupos: agrupar(l.linhas), itens: l.linhas.length }))
 
 export default function FichaPerfis() {
@@ -103,6 +110,13 @@ export default function FichaPerfis() {
       <ul className="ficha__lista" ref={trilho} onScroll={aoRolar} id="ficha-painel" role="tabpanel" aria-labelledby={`ficha-aba-${aba}`} key={linha.titulo}>
         {linha.grupos.map((g, i) => (
           <li className="ficha__card" key={g.produto + g.galv + g.esp} style={{ ['--i' as string]: i }}>
+            <div className="ficha__img">
+              {FOTOS[g.produto.toLowerCase()] ? (
+                <img src={FOTOS[g.produto.toLowerCase()]} alt={t(g.produto)} width={1000} height={625} loading="lazy" />
+              ) : (
+                <Secao produto={g.produto} />
+              )}
+            </div>
             <div className="ficha__cab">
               <strong>{t(g.produto)}</strong>
             </div>
@@ -144,6 +158,21 @@ export default function FichaPerfis() {
         </div>
       )}
     </div>
+  )
+}
+
+/** Seção transversal do perfil, para os itens sem foto. */
+function Secao({ produto }: { produto: string }) {
+  const p = produto.toLowerCase()
+  const d = p.includes('forro') && p.startsWith('perfil')
+    ? 'M14 50h18V22h36v28h18' // perfil F530: chapéu (ômega)
+    : p.startsWith('cantoneira')
+      ? 'M34 14v40h36' // cantoneira: L
+      : 'M22 18h30v32h26v-14' // tabica: degrau
+  return (
+    <svg className="ficha__secao" viewBox="0 0 100 68" aria-hidden="true">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 

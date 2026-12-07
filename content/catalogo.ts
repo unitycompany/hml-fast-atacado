@@ -87,8 +87,8 @@ export type Parceira = {
 
    ⚠ A lista chegou como "Saint-Gobain - Placo, Quartzolit, Tekbond, Brasilit,
    Adfors, Norton, Max Steel, Ecophon". Aqui elas ficam lado a lado, sem
-   subordinar umas às outras: a Max Steel é da Nova Metálica, não do grupo
-   Saint-Gobain, e agrupar todas sob um dono afirmaria vínculo que não existe.
+   subordinar umas às outras: a Max Steel é a fábrica de perfis da Fast (antiga
+   Nova Metálica), não do grupo Saint-Gobain, e agrupar todas sob um dono afirmaria vínculo que não existe.
    A Saint-Gobain aparece como uma das marcas, que é o que ela é nesta grade. */
 export const PARCEIRAS: Parceira[] = [
   { nome: 'Saint-Gobain', logo: '/marcas/saint-gobain.png', l: 738, a: 313,

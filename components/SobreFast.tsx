@@ -11,10 +11,10 @@ import { useIdioma } from '@/i18n/contexto'
  * No celular a grade vira carrossel (um destaque por vez, setas e contador);
  * os dois números ficam juntos num mesmo slide.
  *
- * Fatos usados: pioneira na construção a seco e maior rede de franquias do
- * setor com certificação ABF; +45 unidades em 16 estados e fábrica própria de
- * perfis (Nova Metálica, aço nacional, 100% normatizados) — textos da página
- * /sobre do institucional; +820 clientes e 4 CDs — dados do cliente.
+ * Fatos usados: pioneira na construção a seco; +45 unidades em 16 estados e
+ * fábrica própria de perfis (Max Steel, aço nacional, 100% normatizados) —
+ * textos da página /sobre do institucional; +820 clientes, 4 CDs e o volume
+ * mensal de placas (m²) e perfis vendidos em 2026 — dados do cliente.
  */
 const UF: Record<string, string> = { 'São Paulo': 'SP', Bahia: 'BA', 'Santa Catarina': 'SC', 'Rio de Janeiro': 'RJ' }
 
@@ -87,19 +87,18 @@ export default function SobreFast() {
         </div>
 
         <div className="sb-bento" ref={trilho} onScroll={aoRolar}>
-          {/* fachada: apresentação + selo ABF */}
+          {/* fachada: apresentação + volume vendido por mês */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--hero" style={st(0)}>
             <img src="/img/sobre-fachada.webp" alt={t('Fachada de uma loja Fast Sistemas Construtivos')} width={1080} height={979} loading="lazy" />
             <div className="sb-foto__txt">
               <span className="sb-rot">Fast Sistemas Construtivos</span>
               <h3>{t('Pioneira em sistemas construtivos a seco no Brasil.')}</h3>
-              <p className="sb-abf">
-                {t('Maior rede de franquias do setor, certificada pela ABF')}
-                <svg className="sb-abf__ok" viewBox="0 0 24 24" role="img" aria-label={t('Verificado')}>
-                  <path fill="#0095f6" d="M12 1.5l2.4 1.7 2.9-.2 1 2.8 2.5 1.5-.6 2.9 1.2 2.7-2 2.1-.3 2.9-2.8.7-1.6 2.5-2.8-.9-2.6 1.3-2.2-1.9-2.9-.1-.7-2.8-2.4-1.7.7-2.8L1.6 12l1.6-2.5-.1-2.9 2.7-1.2 1.2-2.7 2.9.3z" />
-                  <path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </p>
+              {/* volume médio mensal de 2026 (varejo + atacado, dez/2026 parcial):
+                  13,8 mi m² de placas e 4,54 mi perfis no ano ÷ 12 meses */}
+              <ul className="sb-vol">
+                <li><b>{t('+1,1 mi m²')}</b><span>{t('de placas vendidas por mês')}</span></li>
+                <li><b>{t('+370 mil')}</b><span>{t('perfis vendidos por mês')}</span></li>
+              </ul>
             </div>
           </article>
 
@@ -149,11 +148,12 @@ export default function SobreFast() {
 
           {/* fábrica */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--fabrica" style={st(4)}>
-            <img src="/img/sobre-fabrica.webp" alt={t('Linha de perfiladeiras da fábrica de perfis Nova Metálica')} width={1400} height={1050} loading="lazy" />
+            <img src="/img/sobre-fabrica.webp" alt={t('Linha de perfiladeiras da fábrica de perfis Max Steel')} width={1400} height={1050} loading="lazy" />
             <div className="sb-foto__txt">
+              <span className="sb-logo"><img src="/marcas/max-steel.png" alt="Max Steel" width={896} height={293} loading="lazy" /></span>
               <span className="sb-rot">{t('Qualidade de fábrica')}</span>
               <h3>{t('Perfis de fábrica própria')}</h3>
-              <p>{t('A Nova Metálica produz os perfis de drywall e steel frame com aço nacional, 100% normatizados.')}</p>
+              <p>{t('A Max Steel produz os perfis de drywall e steel frame com aço nacional, 100% normatizados.')}</p>
             </div>
           </article>
 
