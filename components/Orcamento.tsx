@@ -1,11 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MENSAGEM_PADRAO, WHATSAPP } from '@/content/whatsapp'
+import { ANCORA_ORCAMENTO, MOTIVOS } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
-import { IconeWhatsApp } from './ui'
-
-const PREFIXO = `https://wa.me/${WHATSAPP}`
+import { IconeOrcamento } from './ui'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -27,69 +25,79 @@ function campanha(): Record<string, string> {
   return dados
 }
 
-/* PENDENTE — integração do n8n.
-   O Pedro sobe o webhook depois. Quando subir, é só dar corpo a esta função:
-
-     fetch(URL_DO_WEBHOOK, {
-       method: 'POST',
-       headers: { 'Content-Type': 'application/json' },
-       keepalive: true,
-       body: JSON.stringify(lead),
-     }).catch(() => {})
-
-   A conversa do WhatsApp abre ANTES daqui: o lead nunca fica preso esperando a
-   rede, e falha de webhook não trava o visitante. */
-function enviarLead(lead: Record<string, unknown>) {
-  console.debug('[lead] pronto para o n8n:', lead)
-}
+type Erros = { nome?: string; telefone?: string; motivo?: string; materiais?: string }
+type Etapa = 'form' | 'enviando' | 'ok' | 'falha'
 
 /**
- * Botão flutuante do WhatsApp + formulário de lead.
- * O modal fica sempre na árvore com `hidden`, igual à versão estática, para os
- * dois lados renderizarem o mesmo DOM.
+ * Botão flutuante + formulário de pedido de cotação do atacado.
+ * Não abre WhatsApp: o pedido vai para /api/lead → n8n → card no CRM, e o
+ * time de atacado entra em contato. Qualquer <a href="#orcamento..."> da
+ * página abre este formulário (ver content/orcamento.ts).
  */
 export default function Orcamento() {
-  const { t, wa } = useIdioma()
+  const { idioma, t } = useIdioma()
   const [aberto, setAberto] = useState(false)
+  const [etapa, setEtapa] = useState<Etapa>('form')
   const [nome, setNome] = useState('')
   const [telefone, setTelefone] = useState('')
-  const [erros, setErros] = useState<{ nome?: string; telefone?: string }>({})
-  const [link, setLink] = useState<string | null>(null)
+  const [motivo, setMotivo] = useState('')
+  const [materiais, setMateriais] = useState('')
+  const [isca, setIsca] = useState('')
+  const [erros, setErros] = useState<Erros>({})
 
-  const mensagem = useRef(t(MENSAGEM_PADRAO))
+  const contexto = useRef('')
   const origem = useRef('')
   const voltarPara = useRef<HTMLElement | null>(null)
   const campoNome = useRef<HTMLInputElement>(null)
   const campoTelefone = useRef<HTMLInputElement>(null)
+  const campoMotivo = useRef<HTMLInputElement>(null)
+  const campoMateriais = useRef<HTMLTextAreaElement>(null)
 
   const fechar = useCallback(() => {
     setAberto(false)
     setErros({})
-    setLink(null)
+    setEtapa((e) => (e === 'ok' ? 'form' : e === 'enviando' ? e : 'form'))
     voltarPara.current?.focus()
   }, [])
 
-  // Intercepta todo link do WhatsApp: CTA, menu e botão flutuante passam pelo formulário.
-  // Sem JS o href continua indo direto para a conversa — por isso a captura fica aqui.
+  // Todo link para #orcamento (CTAs, menu, cartões de produto) abre o formulário.
   useEffect(() => {
+    function abrir(href: string, alvo: HTMLElement | null) {
+      const q = new URLSearchParams(href.split('?')[1] ?? '')
+      contexto.current = q.get('c') ?? ''
+      const produto = q.get('p')
+      if (produto) {
+        // acrescenta o produto à lista, sem repetir nem apagar o que já foi escrito
+        setMateriais((m) => (m.toLowerCase().includes(produto.toLowerCase()) ? m : (m.trim() ? `${m.trim()}\n` : '') + `${produto}: `))
+      }
+      origem.current = alvo?.getAttribute('aria-label') || alvo?.textContent?.trim() || 'Link direto'
+      voltarPara.current = alvo
+      setErros({})
+      setEtapa((x) => (x === 'enviando' ? x : 'form'))
+      setAberto(true)
+    }
     function aoClicar(e: MouseEvent) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const alvo = (e.target as HTMLElement | null)?.closest?.('a')
-      if (!alvo || !alvo.href.startsWith(PREFIXO)) return
+      const href = alvo?.getAttribute('href') ?? ''
+      if (!alvo || !href.startsWith(ANCORA_ORCAMENTO)) return
       e.preventDefault()
-      try {
-        mensagem.current = new URL(alvo.href).searchParams.get('text') || mensagem.current
-      } catch {
-        /* href malformado: segue a mensagem padrão */
-      }
-      origem.current = alvo.getAttribute('aria-label') || alvo.textContent?.trim() || ''
-      voltarPara.current = alvo
-      setErros({})
-      setLink(null)
-      setAberto(true)
+      abrir(href, alvo)
     }
+    // Clique antes de a página terminar de carregar (ou link compartilhado com
+    // #orcamento): o endereço já tem a âncora, então o formulário abre ao montar.
+    function pelaAncora() {
+      if (!location.hash.startsWith(ANCORA_ORCAMENTO)) return
+      abrir(location.hash, null)
+      history.replaceState(null, '', location.pathname + location.search)
+    }
+    pelaAncora()
     document.addEventListener('click', aoClicar)
-    return () => document.removeEventListener('click', aoClicar)
+    window.addEventListener('hashchange', pelaAncora)
+    return () => {
+      document.removeEventListener('click', aoClicar)
+      window.removeEventListener('hashchange', pelaAncora)
+    }
   }, [])
 
   useEffect(() => {
@@ -107,106 +115,159 @@ export default function Orcamento() {
     return () => document.removeEventListener('keydown', aoTeclar)
   }, [aberto, fechar])
 
-  function enviar(e: React.FormEvent<HTMLFormElement>) {
+  async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (etapa === 'enviando') return
     const limpo = nome.trim()
     const digitos = telefone.replace(/\D/g, '')
-    const achados: { nome?: string; telefone?: string } = {}
+    const lista = materiais.trim()
+    const achados: Erros = {}
     if (limpo.length < 2) achados.nome = t('Preencha o seu nome.')
     if (!digitos) achados.telefone = t('Preencha o seu telefone.')
     else if (digitos.length < 10) achados.telefone = t('Telefone incompleto: escreva com o DDD.')
-    if (achados.nome || achados.telefone) {
+    if (!motivo) achados.motivo = t('Escolha o motivo da compra.')
+    if (lista.length < 3) achados.materiais = t('Conte quais materiais e quantidades você precisa.')
+    if (Object.keys(achados).length) {
       setErros(achados)
-      ;(achados.nome ? campoNome.current : campoTelefone.current)?.focus()
+      const primeiro = achados.nome ? campoNome : achados.telefone ? campoTelefone : achados.motivo ? campoMotivo : campoMateriais
+      primeiro.current?.focus()
       return
     }
     setErros({})
+    setEtapa('enviando')
 
-    // o telefone vai só para o CRM: na conversa o WhatsApp já mostra o número de quem escreve
-    const texto = `${mensagem.current}\n\n${t('Meu nome é {nome}.').replace('{nome}', limpo)}`
-    const url = `${PREFIXO}?text=${encodeURIComponent(texto)}`
-    // abre antes de qualquer trabalho assíncrono: depois o navegador já não trata como clique
-    const aba = window.open(url, '_blank', 'noopener')
-
-    enviarLead({
-      nome: limpo,
-      telefone,
-      telefoneDigitos: digitos,
-      mensagem: mensagem.current,
-      origem: origem.current,
-      pagina: window.location.href,
-      referrer: document.referrer || null,
-      ...campanha(),
-    })
-
-    if (!aba) {
-      setLink(url) // pop-up bloqueado: o visitante usa o link que aparece na tela
-      return
+    try {
+      const r = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: limpo,
+          telefone,
+          motivo, // sempre em português, para o CRM receber o mesmo valor nos dois idiomas
+          materiais: lista,
+          contexto: contexto.current,
+          origem: origem.current,
+          idioma,
+          pagina: window.location.href,
+          referrer: document.referrer || '',
+          site: isca,
+          ...campanha(),
+        }),
+      })
+      if (!r.ok) throw new Error(String(r.status))
+      setEtapa('ok')
+      setNome('')
+      setTelefone('')
+      setMotivo('')
+      setMateriais('')
+      // evento para o GTM medir a conversão
+      ;(window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'lead_atacado', motivo })
+    } catch {
+      setEtapa('falha')
     }
-    fechar()
-    setNome('')
-    setTelefone('')
   }
+
+  const limpaErro = (campo: keyof Erros) => { if (erros[campo]) setErros((a) => ({ ...a, [campo]: undefined })) }
 
   return (
     <>
-      <a
-        className="wa-float"
-        href={wa()}
-        target="_blank"
-        rel="noopener"
-        aria-label={t('Falar com a Fast no WhatsApp')}
-      >
-        <IconeWhatsApp />
+      <a className="orc-float" href={ANCORA_ORCAMENTO} aria-label={t('Pedir cotação no atacado')}>
+        <IconeOrcamento />
+        <span>{t('Pedir cotação')}</span>
       </a>
 
-      <div className="orc" id="orc" hidden={!aberto} onClick={(e) => e.target === e.currentTarget && fechar()}>
+      <div className="orc" id="orcamento" hidden={!aberto} onClick={(e) => e.target === e.currentTarget && fechar()}>
         <div className="orc__card" role="dialog" aria-modal="true" aria-labelledby="orc-titulo">
           <button type="button" className="orc__x" id="orc-fechar" aria-label={t('Fechar')} onClick={fechar}>
             <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
           </button>
-          <h2 id="orc-titulo">{t('Pedir orçamento')}</h2>
-          <p className="orc__sub">{t('Deixe o seu nome e telefone para falar com a equipe da Fast no WhatsApp.')}</p>
 
-          {/* id fixo: é por ele que o GTM e o n8n identificam este formulário */}
-          <form id="contactForm" name="contactForm" onSubmit={enviar} noValidate>
-            <div className={`orc__campo${erros.nome ? ' is-erro' : ''}`} id="campo-nome">
-              <label htmlFor="orc-nome">
-                {t('Nome')} <span className="orc__req" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="orc-nome" name="nome" ref={campoNome} value={nome}
-                onChange={(e) => { setNome(e.target.value); if (erros.nome) setErros((a) => ({ ...a, nome: undefined })) }}
-                type="text" autoComplete="name" placeholder={t('Como podemos te chamar?')} required
-                aria-invalid={erros.nome ? true : undefined}
-                aria-describedby={erros.nome ? 'orc-nome-erro' : undefined}
-              />
-              <p className="orc__erro" id="orc-nome-erro" role="alert" hidden={!erros.nome}>{erros.nome}</p>
+          {etapa === 'ok' ? (
+            <div className="orc__ok" role="status">
+              <span className="orc__ok-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              </span>
+              <h2 id="orc-titulo">{t('Pedido recebido!')}</h2>
+              <p>{t('O nosso time de atacado vai analisar a sua lista e entrar em contato pelo telefone informado. Não é preciso enviar de novo: é só aguardar o nosso retorno.')}</p>
+              <button type="button" className="btn orc__enviar" onClick={fechar}>{t('Fechar')}</button>
             </div>
-            <div className={`orc__campo${erros.telefone ? ' is-erro' : ''}`} id="campo-tel">
-              <label htmlFor="orc-tel">
-                {t('Telefone com DDD')} <span className="orc__req" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="orc-tel" name="telefone" ref={campoTelefone} value={telefone}
-                onChange={(e) => { setTelefone(mascara(e.target.value)); if (erros.telefone) setErros((a) => ({ ...a, telefone: undefined })) }}
-                type="tel" inputMode="numeric" autoComplete="tel" placeholder={t('(21) 99288-2282')} required
-                aria-invalid={erros.telefone ? true : undefined}
-                aria-describedby={erros.telefone ? 'orc-tel-erro' : undefined}
-              />
-              <p className="orc__erro" id="orc-tel-erro" role="alert" hidden={!erros.telefone}>{erros.telefone}</p>
-            </div>
+          ) : (
+            <>
+              <span className="orc__selo">{t('Somente compras em grande volume')}</span>
+              <h2 id="orc-titulo">{t('Pedir cotação no atacado')}</h2>
+              <p className="orc__sub">{t('Envie a sua lista de materiais. O nosso time de atacado analisa o pedido e entra em contato com você pelo telefone informado.')}</p>
 
-            <button type="submit" className="btn orc__enviar" id="orc-enviar">
-              <IconeWhatsApp />
-              <span>{t('Continuar no WhatsApp')}</span>
-            </button>
+              {/* id fixo: é por ele que o GTM identifica este formulário */}
+              <form id="contactForm" name="contactForm" onSubmit={enviar} noValidate>
+                <div className="orc__duplo">
+                  <div className={`orc__campo${erros.nome ? ' is-erro' : ''}`}>
+                    <label htmlFor="orc-nome">{t('Nome')} <span className="orc__req" aria-hidden="true">*</span></label>
+                    <input
+                      id="orc-nome" name="nome" ref={campoNome} value={nome}
+                      onChange={(e) => { setNome(e.target.value); limpaErro('nome') }}
+                      type="text" autoComplete="name" placeholder={t('Como podemos te chamar?')} required
+                      aria-invalid={erros.nome ? true : undefined} aria-describedby={erros.nome ? 'orc-nome-erro' : undefined}
+                    />
+                    <p className="orc__erro" id="orc-nome-erro" role="alert" hidden={!erros.nome}>{erros.nome}</p>
+                  </div>
+                  <div className={`orc__campo${erros.telefone ? ' is-erro' : ''}`}>
+                    <label htmlFor="orc-tel">{t('Telefone com DDD')} <span className="orc__req" aria-hidden="true">*</span></label>
+                    <input
+                      id="orc-tel" name="telefone" ref={campoTelefone} value={telefone}
+                      onChange={(e) => { setTelefone(mascara(e.target.value)); limpaErro('telefone') }}
+                      type="tel" inputMode="numeric" autoComplete="tel" placeholder={t('(11) 99999-9999')} required
+                      aria-invalid={erros.telefone ? true : undefined} aria-describedby={erros.telefone ? 'orc-tel-erro' : undefined}
+                    />
+                    <p className="orc__erro" id="orc-tel-erro" role="alert" hidden={!erros.telefone}>{erros.telefone}</p>
+                  </div>
+                </div>
 
-            <p className="orc__ajuda" id="orc-ajuda" hidden={!link}>
-              {t('O WhatsApp não abriu?')}{' '}
-              <a id="orc-link" href={link ?? '#'} target="_blank" rel="noopener">{t('Abrir a conversa')}</a>.
-            </p>
-          </form>
+                <fieldset className={`orc__campo orc__motivos${erros.motivo ? ' is-erro' : ''}`} aria-describedby={erros.motivo ? 'orc-motivo-erro' : undefined}>
+                  <legend>{t('Para que é a compra?')} <span className="orc__req" aria-hidden="true">*</span></legend>
+                  <div className="orc__opcoes">
+                    {MOTIVOS.map((m, i) => (
+                      <label key={m} className="orc__opcao">
+                        <input
+                          type="radio" name="motivo" value={m} checked={motivo === m} ref={i === 0 ? campoMotivo : undefined}
+                          onChange={() => { setMotivo(m); limpaErro('motivo') }}
+                        />
+                        <span>{t(m)}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <p className="orc__erro" id="orc-motivo-erro" role="alert" hidden={!erros.motivo}>{erros.motivo}</p>
+                </fieldset>
+
+                <div className={`orc__campo${erros.materiais ? ' is-erro' : ''}`}>
+                  <label htmlFor="orc-materiais">{t('Materiais e quantidades')} <span className="orc__req" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="orc-materiais" name="materiais" ref={campoMateriais} value={materiais} rows={4}
+                    onChange={(e) => { setMateriais(e.target.value); limpaErro('materiais') }}
+                    placeholder={t('Ex.: 300 placas ST 12,5 mm, 200 montantes 70 mm, 100 guias 70 mm. Pode colar a lista da obra.')}
+                    required aria-invalid={erros.materiais ? true : undefined}
+                    aria-describedby={erros.materiais ? 'orc-materiais-erro' : 'orc-materiais-dica'}
+                  />
+                  <p className="orc__dica" id="orc-materiais-dica" hidden={!!erros.materiais}>{t('Quanto mais completa a lista, mais rápida e precisa a cotação.')}</p>
+                  <p className="orc__erro" id="orc-materiais-erro" role="alert" hidden={!erros.materiais}>{erros.materiais}</p>
+                </div>
+
+                {/* campo-isca contra robôs: escondido de quem usa a página */}
+                <div className="orc__isca" aria-hidden="true">
+                  <label htmlFor="orc-site">Site</label>
+                  <input id="orc-site" name="site" type="text" tabIndex={-1} autoComplete="off" value={isca} onChange={(e) => setIsca(e.target.value)} />
+                </div>
+
+                <button type="submit" className="btn orc__enviar" id="orc-enviar" disabled={etapa === 'enviando'}>
+                  {etapa === 'enviando' ? t('Enviando…') : t('Enviar pedido de cotação')}
+                </button>
+
+                <p className="orc__erro orc__falha" role="alert" hidden={etapa !== 'falha'}>
+                  {t('Não conseguimos enviar o seu pedido agora. Tente de novo em instantes.')}
+                </p>
+                <p className="orc__nota">{t('Não é preciso nos chamar: o retorno é feito pelo nosso time de atacado.')}</p>
+              </form>
+            </>
+          )}
         </div>
       </div>
     </>

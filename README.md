@@ -16,6 +16,7 @@ text
 hml-fast-atacado/
 │
 ├── app/
+│   ├── api/lead/route.ts
 │   ├── page.tsx
 │   ├── layout.tsx
 │   └── globals.css
@@ -27,7 +28,7 @@ hml-fast-atacado/
 │
 ├── content/
 │   ├── catalogo.ts
-│   └── whatsapp.ts
+│   └── orcamento.ts
 │
 ├── public/
 │   ├── img/
@@ -47,9 +48,10 @@ app/page.tsx	Composição principal da landing page e organização das seções
 app/layout.tsx	Layout global, metadados, fontes e configuração do domínio principal.
 app/globals.css	Fonte única dos estilos visuais, tokens, componentes e regras responsivas.
 components/Header.tsx	Cabeçalho, navegação e gaveta lateral do menu mobile.
-components/Orcamento.tsx	Botão flutuante do WhatsApp, formulário de contato e fluxo de captação de leads.
+components/Orcamento.tsx	Botão flutuante "Pedir cotação" e formulário de pedido de cotação do atacado.
+app/api/lead/route.ts	Recebe o formulário, valida e repassa o lead ao webhook do n8n (card no CRM).
 content/catalogo.ts	Fonte de dados do catálogo: produtos, especificações, marcas, imagens e centros de distribuição.
-content/whatsapp.ts	Número de atendimento e montagem do link de direcionamento para o WhatsApp.
+content/orcamento.ts	Link dos botões de cotação (#orcamento) e lista de motivos da compra.
 public/img/	Fotografias dos produtos e imagens utilizadas na composição visual da página.
 public/marcas/	Logotipos das marcas presentes no catálogo.
 public/logo-fast.svg	Logotipo original utilizado na navegação.
@@ -267,55 +269,27 @@ A substituição por links diretos e endereços exatos está registrada na seç�
 
 Os dados de localização estão organizados em content/catalogo.ts, no campo mapa de cada centro.
 
-9. Formulário de orçamento e integração com WhatsApp
+9. Formulário de cotação do atacado (sem WhatsApp)
 
-O fluxo de contato foi adaptado para seguir o mesmo padrão utilizado na LP de produtos da Fast.
-
-Em vez de direcionar imediatamente o visitante para uma conversa no WhatsApp, a aplicação apresenta primeiro um formulário de captação de lead.
+O atacado não tem um número fixo de WhatsApp: o pedido vira um card no CRM e o time de atacado é quem entra em contato com o cliente. Por isso a página não abre conversa no WhatsApp em nenhum ponto.
 
 Funcionamento do fluxo
-O visitante clica em um CTA de orçamento ou contato.
-É aberto o formulário de identificação.
-O visitante informa nome e telefone.
-Após o preenchimento, o sistema prepara os dados do contato.
-A conversa é aberta no WhatsApp com uma mensagem que inclui o nome do visitante.
+Todo botão de cotação (hero, banner, header, menu, cartões de produto, CDs, FAQ, rodapé e o botão flutuante) aponta para #orcamento.
+O componente Orcamento abre o formulário. Nos cartões de produto, o nome do produto já entra na lista de materiais.
+O formulário deixa claro que é só para compras em grande volume e que o retorno é feito pelo time de atacado.
+Campos obrigatórios: nome, telefone com DDD, motivo da compra (obra própria, obra de cliente, revenda, outro) e materiais e quantidades.
+O envio vai para /api/lead (app/api/lead/route.ts), que valida os campos e repassa ao n8n.
+Depois do envio, o visitante vê a confirmação de que o time vai entrar em contato.
 
-O telefone não é inserido no texto enviado ao WhatsApp, pois o próprio aplicativo já identifica o número de quem está iniciando a conversa.
+Webhook do n8n
 
-Ele permanece disponível no payload do lead para uma futura integração com o CRM.
+URL padrão: https://n8n.unitycompany.com.br/webhook/fastsistemas-produtosematacado
+Pode ser trocada sem mexer no código pela variável de ambiente LEAD_WEBHOOK_URL no Vercel.
+O envio passa pelo servidor (e não direto do navegador) para não depender de CORS no n8n nem expor a URL no JS.
 
-Comportamento sem JavaScript
+Campos enviados ao n8n (JSON): formulario ("atacado"), nome, telefone, telefoneDigitos (com 55), motivo (sempre em português), materiais, contexto (de qual botão veio, ex.: "Cartão de produto: Placa ST"), origem, idioma, pagina, referrer, utm_* / gclid / fbclid quando houver, enviadoEm.
 
-O link do WhatsApp continua funcionando diretamente caso o JavaScript não esteja disponível.
-
-A interceptação do link para exibição do formulário acontece quando a aplicação está executando normalmente no navegador.
-
-Botão flutuante
-
-Também foi implementado um botão flutuante de WhatsApp para facilitar o contato em qualquer ponto da navegação.
-
-Esse botão desaparece temporariamente quando:
-
-O menu mobile está aberto.
-O modal de orçamento está aberto.
-
-Essa regra evita sobreposição de elementos e mantém a interface organizada.
-
-Integração com n8n
-
-A integração com o n8n ainda não está ativa.
-
-Conforme combinado com o Pedro, a configuração do webhook será realizada posteriormente.
-
-Atualmente, o fluxo de envio passa pela função enviarLead(), localizada em:
-
-components/Orcamento.tsx
-
-A função recebe os dados do formulário e executa apenas um console.debug.
-
-O código de exemplo para a futura chamada fetch ao webhook já está documentado em comentário no componente.
-
-Assim, o ponto de integração já está preparado, faltando apenas configurar o endereço definitivo do webhook e ativar o envio.
+Proteções: campo-isca contra robôs (site) e validação no servidor. O GTM recebe o evento lead_atacado no dataLayer quando o envio dá certo.
 
 10. Responsividade e adaptação para dispositivos móveis
 
@@ -369,22 +343,9 @@ A implementação atual deve ser considerada a versão de referência para novas
 
 As funcionalidades principais da landing page estão implementadas. Entretanto, alguns pontos dependem de informações externas ou de decisões do cliente antes da publicação definitiva.
 
-13.1. Integração com webhook do n8n
+13.1. Criação do card no CRM
 
-Status: aguardando configuração.
-
-O fluxo de captação de leads já está estruturado, mas ainda não envia os dados para uma ferramenta externa.
-
-O próximo passo é:
-
-Receber do Pedro o endereço definitivo do webhook.
-Configurar a chamada fetch em enviarLead().
-Validar o envio dos dados do formulário.
-Confirmar o recebimento das informações no n8n ou CRM.
-
-Arquivo responsável:
-
-components/Orcamento.tsx
+Status: a página já envia os pedidos ao webhook do n8n. Falta montar no n8n o fluxo que cria o card no CRM a partir dos campos descritos na seção 9.
 
 13.2. Endereços exatos dos Centros de Distribuição
 
@@ -401,21 +362,9 @@ Os links href utilizados nos quatro cartões.
 
 O objetivo é direcionar o visitante diretamente para o ponto correto, evitando resultados de pesquisa ambíguos.
 
-13.3. Confirmação do número de WhatsApp
+13.3. WhatsApp
 
-Status: número configurado, aguardando validação comercial.
-
-O número atualmente utilizado é:
-
-5521992882282
-
-Esse é o mesmo número utilizado na LP de produtos da Fast e identificado nas referências do site institucional, incluindo JSON-LD e /llms.txt.
-
-Caso o atacado utilize um canal de atendimento diferente, basta alterar o número em:
-
-content/whatsapp.ts
-
-A centralização evita a necessidade de modificar individualmente os links de WhatsApp espalhados pela aplicação.
+Removido da página: o atacado não tem número fixo, e o contato é feito pelo time a partir do card no CRM.
 
 13.4. Política de Privacidade
 
@@ -485,7 +434,7 @@ Não utilizar a imagem como está.
 Para preservar a organização do projeto e evitar alterações desnecessárias, seguir estas recomendações:
 
 Alterações no catálogo: editar content/catalogo.ts, sem inserir dados diretamente nos componentes.
-Alterações no WhatsApp: editar content/whatsapp.ts.
+Alterações no fluxo de cotação: components/Orcamento.tsx (formulário) e app/api/lead/route.ts (envio ao n8n).
 Alterações visuais: centralizar os ajustes em app/globals.css.
 Alterações na navegação: trabalhar em components/Header.tsx.
 Alterações no formulário e captação de leads: trabalhar em components/Orcamento.tsx.
@@ -504,13 +453,12 @@ Seção de marcas com Placo e Vertex.
 Identidade visual alinhada à LP de produtos da Fast.
 Navegação responsiva com menu lateral mobile.
 Centros de Distribuição com links para o Google Maps.
-Formulário de identificação antes do direcionamento ao WhatsApp.
-Botão flutuante de contato.
-Estrutura preparada para futura integração com n8n.
+Formulário de cotação do atacado enviando ao webhook do n8n.
+Botão flutuante "Pedir cotação".
 SEO com domínio centralizado.
 Estrutura semântica e responsiva.
 Organização do conteúdo separada dos componentes visuais.
 
-O que falta para a próxima etapa: conectar o webhook do n8n, confirmar os endereços dos quatro Centros de Distribuição, validar o número de atendimento e definir a Política de Privacidade.
+O que falta para a próxima etapa: montar no n8n a criação do card no CRM, confirmar os endereços dos quatro Centros de Distribuição e definir a Política de Privacidade.
 
-Importante: a integração com o n8n e as validações comerciais pendentes não devem ser consideradas concluídas. A aplicação está estruturada para recebê-las, mas dependem das informações e configurações externas correspondentes.
+Importante: a criação do card no CRM e as validações comerciais pendentes não devem ser consideradas concluídas. A aplicação está estruturada para recebê-las, mas dependem das informações e configurações externas correspondentes.

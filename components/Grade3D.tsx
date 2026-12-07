@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { slugProduto, type Produto } from '@/content/catalogo'
-import { wa as waLink } from '@/content/whatsapp'
+import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import Modelo3D from './Modelo3D'
 import Objeto3D from './Objeto3D'
@@ -102,12 +102,11 @@ function ficha(medidas?: string) {
 export function Cartao({ p, i, oculto }: { p: Produto; i: number; oculto?: boolean }) {
   const { t } = useIdioma()
   const nome = t(p.nome)
-  // mensagem com marcador: traduz o modelo e o nome, sem traduzir de novo no link
-  const pedido = waLink(t('Quero um orçamento de {p}.').replace('{p}', nome))
+  const pedido = orcamento(`Cartão de produto: ${p.nome}`, nome)
   const linhas = ficha(p.medidas)
   return (
     <article className="dw-card pl-card" id={slugProduto(p.nome)} hidden={oculto} style={{ "--i": i } as CSSProperties}>
-      <a className="dw-card__img g3d" href={pedido} target="_blank" rel="noopener" aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+      <a className="dw-card__img g3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
         {SO_FOTO && p.img ? <Foto3D src={p.img} /> : p.perfil ? <Perfil3D tipo={p.perfil} /> : p.modelo ? <Modelo3D modelo={p.modelo} /> : p.objeto ? <Objeto3D o={p.objeto} /> : p.img ? <Foto3D src={p.img} /> : null}
       </a>
       <div className="pl-card__corpo">
@@ -123,7 +122,7 @@ export function Cartao({ p, i, oculto }: { p: Produto; i: number; oculto?: boole
             ))}
           </dl>
         )}
-        <a className="pl-card__cta" href={pedido} target="_blank" rel="noopener">{t('Pedir orçamento')}</a>
+        <a className="pl-card__cta" href={pedido}>{t('Pedir orçamento')}</a>
       </div>
     </article>
   )

@@ -9,7 +9,7 @@ import { useIdioma } from '@/i18n/contexto'
  * Celular (≤759px): arte vertical própria, com o link no botão dela.
  */
 export default function BannerAtacado() {
-  const { idioma, t, wa } = useIdioma()
+  const { idioma, t, orc } = useIdioma()
   const sufixo = idioma === 'es' ? '-es' : ''
   return (
     <div className="bn">
@@ -29,10 +29,8 @@ export default function BannerAtacado() {
         </picture>
         <a
           className="bn__cta"
-          href={wa('Olá! Vim pela página de atacado e quero uma cotação.')}
-          target="_blank"
-          rel="noopener"
-          aria-label={t('Solicitar cotação no atacado pelo WhatsApp')}
+          href={orc('Banner principal')}
+          aria-label={t('Pedir cotação no atacado')}
         />
       </div>
     </div>

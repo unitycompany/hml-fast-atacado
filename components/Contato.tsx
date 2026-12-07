@@ -2,7 +2,7 @@
 
 import { CDS, LOJAS_URL } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
-import { IconePin, IconeSeta, IconeWhatsApp } from './ui'
+import { IconeOrcamento, IconePin, IconeSeta } from './ui'
 import Perguntas from './Perguntas'
 
 /**
@@ -36,18 +36,18 @@ const PERGUNTAS: { p: string; r: string }[] = [
   },
   {
     p: 'Como funciona o preço da placa de drywall no atacado?',
-    r: 'O preço depende do volume, da linha da placa e do Centro de Distribuição de onde o material sai. Envie a lista da obra pelo WhatsApp e receba a cotação.',
+    r: 'O preço depende do volume, da linha da placa e do Centro de Distribuição de onde o material sai. Envie a lista da obra pelo formulário e o time de atacado retorna com a cotação.',
   },
   {
     p: 'Onde comprar drywall no atacado?',
-    r: 'Direto com a Fast, pelo WhatsApp do atacado. Informe o CEP da obra e a lista de materiais: a cotação sai do Centro de Distribuição mais próximo ({cds}).',
+    r: 'Direto com a Fast, pelo formulário de cotação desta página. Envie a lista de materiais e o time de atacado entra em contato: a cotação sai do Centro de Distribuição mais próximo ({cds}).',
   },
 ]
 
 const LISTA_CDS = CDS.map((c) => `${c.municipio}/${c.sigla}`).join(', ')
 
 export default function Contato() {
-  const { idioma, t, wa } = useIdioma()
+  const { idioma, t, orc } = useIdioma()
   const perguntas = PERGUNTAS.map(({ p, r }) => ({ p: t(p), r: t(r).replace('{cds}', LISTA_CDS) }))
   const faqJson = JSON.stringify({
     '@context': 'https://schema.org',
@@ -71,9 +71,9 @@ export default function Contato() {
 
           <ul className="ct__canais">
             <li>
-              <a href={wa('Olá! Vim pela página de atacado e quero falar com o time Fast.')} target="_blank" rel="noopener">
-                <span className="ct__ic"><IconeWhatsApp /></span>
-                <span className="ct__txt"><small>{t('WhatsApp do atacado')}</small><strong>{t('Falar com o time Fast')}</strong></span>
+              <a href={orc('Fale com a Fast')}>
+                <span className="ct__ic"><IconeOrcamento /></span>
+                <span className="ct__txt"><small>{t('Cotação no atacado')}</small><strong>{t('Enviar minha lista')}</strong></span>
                 <IconeSeta />
               </a>
             </li>

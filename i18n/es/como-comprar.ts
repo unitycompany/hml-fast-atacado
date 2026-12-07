@@ -13,8 +13,8 @@ const es: Record<string, string> = {
 
   // PROCESSO (content/catalogo.ts)
   'Envie sua lista ou projeto': 'Envía tu lista o proyecto',
-  'Mande pelo WhatsApp a lista de materiais, as quantidades ou o projeto da obra.':
-    'Envía por WhatsApp la lista de materiales, las cantidades o el proyecto de la obra.',
+  'Preencha o formulário com a lista de materiais e as quantidades da obra.':
+    'Completa el formulario con la lista de materiales y las cantidades de la obra.',
   'Receba a cotação': 'Recibe la cotización',
   'O time do atacado monta a proposta com condições comerciais para o seu volume.':
     'El equipo mayorista arma la propuesta con condiciones comerciales para tu volumen.',

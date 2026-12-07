@@ -639,23 +639,27 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
   .ftr__fim { flex-direction: column; align-items: flex-start; padding: 24px 0 88px; }
 }
 
-/* ============ WhatsApp flutuante ============ */
+/* ============ Botão flutuante: pedir cotação ============ */
 
-.wa-float {
+.orc-float {
   position: fixed; right: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); z-index: 40;
-  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--wa); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.2);
-  transition: transform .2s var(--ease);
+  display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px 0 18px; border-radius: 999px;
+  background: var(--brand); color: #fff; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  font: 600 14px/1 var(--font-body); letter-spacing: .04em; text-transform: uppercase;
+  transition: transform .2s var(--ease), background .2s;
 }
-.wa-float:hover { transform: scale(1.06); }
-.wa-float svg { width: 28px; height: 28px; }
-body.menu-open .wa-float, body.modal-open .wa-float { display: none; }
+.orc-float:hover { transform: translateY(-2px); background: #b30f14; }
+.orc-float svg { width: 22px; height: 22px; flex: none; }
+body.menu-open .orc-float, body.modal-open .orc-float { display: none; }
+@media (max-width: 759px) {
+  .orc-float { height: 50px; padding: 0 18px 0 14px; font-size: 13px; }
+}
 
 /* ============ Formulário de lead ============ */
 
 .orc[hidden] { display: none; }
 .orc { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: var(--gutter); background: rgba(5,5,5,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.orc__card { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; padding: clamp(24px, 4vw, 32px); border-radius: var(--r-xl); background: var(--bg); box-shadow: var(--shadow-md); }
+.orc__card { position: relative; width: min(560px, 100%); max-height: 100%; overflow: auto; padding: clamp(24px, 4vw, 32px); border-radius: var(--r-xl); background: var(--bg); box-shadow: var(--shadow-md); }
 .orc__x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
 .orc__x:hover { background: var(--tile); color: var(--ink); }
 .orc__x svg { width: 20px; height: 20px; }
@@ -664,6 +668,10 @@ body.menu-open .wa-float, body.modal-open .wa-float { display: none; }
 .orc__card form { margin-top: 20px; display: grid; gap: 14px; }
 .orc__campo { display: grid; gap: 6px; }
 .orc__campo label { font: 500 14px/1 var(--font-body); color: var(--ink); }
+.orc__campo textarea { width: 100%; min-height: 112px; padding: 12px 14px; resize: vertical; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 400 16px/1.45 var(--font-body); color: var(--fg); outline: none; transition: border-color .2s, box-shadow .2s; }
+.orc__campo textarea::placeholder { color: #9a9a9a; }
+.orc__campo textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(5,5,5,.08); }
+.orc__campo.is-erro textarea { border-color: var(--brand); }
 .orc__campo input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 400 16px/1 var(--font-body); color: var(--fg); outline: none; transition: border-color .2s, box-shadow .2s; }
 .orc__campo input::placeholder { color: #9a9a9a; }
 .orc__campo input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(5,5,5,.08); }
@@ -672,16 +680,42 @@ body.menu-open .wa-float, body.modal-open .wa-float { display: none; }
 .orc__campo.is-erro input { border-color: var(--brand); color: var(--brand); }
 .orc__campo.is-erro input:focus { box-shadow: 0 0 0 3px rgba(208,18,24,.12); }
 .orc__erro { font: 400 13.5px/1.4 var(--font-body); color: var(--brand); }
-.orc__enviar { --bg: var(--wa); width: 100%; }
-.orc__enviar:hover { --bg: #178f45; }
+.orc__enviar { width: 100%; }
+/* aviso de volume, acima do título */
+.orc__selo { display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 40px); margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(208,18,24,.08); color: var(--brand); font: 600 12px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.orc__selo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.orc__duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 519px) { .orc__duplo { grid-template-columns: 1fr; }  .orc__selo { font-size: 11px; letter-spacing: .04em; } }
+/* motivo da compra: opções em pílula */
+.orc__motivos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.orc__motivos legend { margin-bottom: 8px; padding: 0; font: 500 14px/1 var(--font-body); color: var(--ink); }
+.orc__motivos.is-erro legend { color: var(--brand); }
+.orc__opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.orc__opcao { position: relative; cursor: pointer; }
+.orc__opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.orc__opcao span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 500 14px/1.2 var(--font-body); color: var(--fg); transition: border-color .2s, background .2s, color .2s; }
+.orc__opcao:hover span { border-color: #c9c9c9; }
+.orc__opcao input:checked + span { border-color: var(--grafite); background: var(--grafite); color: #fff; }
+.orc__opcao input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+.orc__motivos.is-erro .orc__opcao span { border-color: rgba(208,18,24,.45); }
+.orc__dica { font: 400 13px/1.4 var(--font-body); color: var(--muted); }
+.orc__nota { font: 400 13px/1.45 var(--font-body); color: var(--muted); text-align: center; }
+.orc__falha { text-align: center; }
+.orc__isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* confirmação depois do envio */
+.orc__ok { display: grid; justify-items: center; gap: 12px; padding: 8px 0 4px; text-align: center; }
+.orc__ok-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #e7f6ec; color: #1a8a45; }
+.orc__ok-ic svg { width: 28px; height: 28px; }
+.orc__ok p { max-width: 40ch; font: 400 15px/1.5 var(--font-body); color: var(--muted); }
+.orc__ok .orc__enviar { margin-top: 8px; }
 .orc__enviar:disabled { opacity: .65; pointer-events: none; }
 .orc__enviar svg { width: 20px; height: 20px; }
 .orc__ajuda { font: 400 14px/1.4 var(--font-body); color: var(--fg); }
 .orc__ajuda a { color: var(--brand); }
 
 @media (prefers-reduced-motion: reduce) {
-  .dw-card, .cat, .cd, .parceira, .wa-float, .btn { transition: none; }
-  .dw-card:hover, .cat:hover, .cd:hover, a.brand:hover, .wa-float:hover { transform: none; }
+  .dw-card, .cat, .cd, .parceira, .orc-float, .btn { transition: none; }
+  .dw-card:hover, .cat:hover, .cd:hover, a.brand:hover, .orc-float:hover { transform: none; }
   .dw-card:hover .dw-card__img img { transform: none; }
 }
 
@@ -1514,7 +1548,6 @@ body.menu-open .wa-float, body.modal-open .wa-float { display: none; }
 }
 .cdx__bt:hover { background: var(--tile); }
 .cdx__bt svg { width: 16px; height: 16px; flex: none; }
-.cdx__bt--wa svg { color: #1faa53; }
 
 .cdx__nav { display: none; }
 

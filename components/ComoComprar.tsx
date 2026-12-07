@@ -13,7 +13,7 @@ import { useIdioma } from '@/i18n/contexto'
  * Cada passo tem uma ilustração (no lugar da foto do institucional).
  */
 export default function ComoComprar() {
-  const { t, wa } = useIdioma()
+  const { t, orc } = useIdioma()
   const raiz = useRef<HTMLOListElement>(null)
   const [atual, setAtual] = useState(0)
   const total = PROCESSO.length
@@ -114,7 +114,7 @@ export default function ComoComprar() {
 
         <div className="cc__fim">
           <p>{t('Comece agora: envie sua lista e receba a cotação do atacado.')}</p>
-          <a className="btn btn--light" href={wa('Olá! Quero cotar no atacado. Segue minha lista de materiais:')} target="_blank" rel="noopener">
+          <a className="btn btn--light" href={orc('Como comprar: enviar lista')}>
             {t('Enviar minha lista')}
           </a>
         </div>

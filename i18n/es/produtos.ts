@@ -8,8 +8,8 @@ const es: Record<string, string> = {
   // Produtos
   'Produtos do atacado': 'Productos al por mayor',
   'Placas de drywall, perfis e complementos no atacado': 'Placas de drywall, perfiles y complementos al por mayor',
-  'Placas de gesso acartonado, guia e montante para drywall, perfis para steel frame, massa, fita telada, lã de vidro e lã de rocha. Escolha a categoria e peça a cotação pelo WhatsApp.':
-    'Placas de yeso laminado, solera y montante para drywall, perfiles para steel frame, masilla, cinta de malla, lana de vidrio y lana de roca. Elige la categoría y pide tu cotización por WhatsApp.',
+  'Placas de gesso acartonado, guia e montante para drywall, perfis para steel frame, massa, fita telada, lã de vidro e lã de rocha. Escolha a categoria e peça a sua cotação.':
+    'Placas de yeso laminado, solera y montante para drywall, perfiles para steel frame, masilla, cinta de malla, lana de vidrio y lana de roca. Elige la categoría y pide tu cotización.',
   'Atacado Fast': 'Fast Mayorista',
   'Precisa de volume para a obra inteira?': '¿Necesitas volumen para toda la obra?',
   'Fale com o time do atacado e receba condições comerciais para o seu projeto.': 'Habla con el equipo de venta mayorista y recibe condiciones comerciales para tu proyecto.',

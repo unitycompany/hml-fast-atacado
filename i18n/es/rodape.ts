@@ -45,7 +45,7 @@ const es: Record<string, string> = {
   'Perguntas frequentes': 'Preguntas frecuentes',
   'Site institucional': 'Sitio institucional',
   'Atendimento': 'Atención',
-  'WhatsApp do atacado': 'WhatsApp de venta mayorista',
+  'Pedir cotação no atacado': 'Pedir cotización mayorista',
   'Olá! Vi o contato no rodapé da página de atacado e quero uma cotação.': '¡Hola! Vi el contacto en el pie de la página de venta mayorista y quiero una cotización.',
   'E-mail': 'Correo electrónico',
   'Nossas lojas': 'Nuestras tiendas',

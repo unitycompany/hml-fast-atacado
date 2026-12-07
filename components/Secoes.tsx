@@ -48,7 +48,7 @@ export function Hero() {
 }
 
 export function Produtos() {
-  const { t, wa } = useIdioma()
+  const { t, orc } = useIdioma()
   return (
     <>
       <section className="section section--tint" id="produtos">
@@ -58,7 +58,7 @@ export function Produtos() {
               <span className="eyebrow">{t('Produtos do atacado')}</span>
               <h2 className="h2">{t('Placas de drywall, perfis e complementos no atacado')}</h2>
             </div>
-            <p className="lead">{t('Placas de gesso acartonado, guia e montante para drywall, perfis para steel frame, massa, fita telada, lã de vidro e lã de rocha. Escolha a categoria e peça a cotação pelo WhatsApp.')}</p>
+            <p className="lead">{t('Placas de gesso acartonado, guia e montante para drywall, perfis para steel frame, massa, fita telada, lã de vidro e lã de rocha. Escolha a categoria e peça a sua cotação.')}</p>
           </div>
 
           <ProdutosSecao />
@@ -74,9 +74,7 @@ export function Produtos() {
             </div>
             <a
               className="btn btn--light"
-              href={wa('Quero condições de atacado para a minha obra.')}
-              target="_blank"
-              rel="noopener"
+              href={orc('Faixa: volume para a obra inteira')}
             >
               {t('Falar com o atacado')}
             </a>

@@ -10,7 +10,7 @@ const es: Record<string, string> = {
   // ações
   'Abrir loja online em nova aba': 'Abrir la tienda en línea en una pestaña nueva',
   'Loja online': 'Tienda en línea',
-  'Cotar no atacado pelo WhatsApp (abre em nova aba)': 'Cotizar al por mayor por WhatsApp (se abre en una pestaña nueva)',
+  'Pedir cotação no atacado': 'Pedir cotización mayorista',
   'Cotar no atacado': 'Cotizar al por mayor',
   'Olá! Vim pela página de atacado e quero uma cotação.': '¡Hola! Vengo de la página de venta mayorista y quiero una cotización.',
   'Menu': 'Menú',

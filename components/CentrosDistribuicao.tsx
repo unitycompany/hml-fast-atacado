@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import type * as Leaflet from 'leaflet'
 import { CDS } from '@/content/catalogo'
-import { wa } from '@/content/whatsapp'
+import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 
 /**
@@ -280,12 +280,11 @@ export default function CentrosDistribuicao() {
                       <div>
                         {cd.endereco && <p className="cdx__end">{cd.endereco}</p>}
                         <div className="cdx__acoes">
-                          <a className="cdx__bt cdx__bt--wa" target="_blank" rel="noopener" href={wa(
+                          <a className="cdx__bt" href={orcamento(
                             origem
-                              ? t('Olá! Minha obra é no CEP {cep} ({cidade}/{uf}). Quero cotar no atacado com o Centro de Distribuição de {cd}.')
-                                .replace('{cep}', fmtCep(origem.cep)).replace('{cidade}', origem.cidade).replace('{uf}', origem.uf).replace('{cd}', cd.cidade)
-                              : t('Olá! Quero cotar no atacado com o Centro de Distribuição de {cd}.').replace('{cd}', cd.cidade),
-                          )}>{t('Cotar pelo WhatsApp')}</a>
+                              ? `CD ${cd.cidade} — obra no CEP ${fmtCep(origem.cep)} (${origem.cidade}/${origem.uf})`
+                              : `CD ${cd.cidade}`,
+                          )}>{t('Pedir cotação')}</a>
                           <a className="cdx__bt" target="_blank" rel="noopener" href={origem
                             ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origem.cep)}&destination=${encodeURIComponent(destino(cd))}`
                             : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destino(cd))}`}>

@@ -19,7 +19,7 @@ import { useIdioma } from '@/i18n/contexto'
 const UF: Record<string, string> = { 'São Paulo': 'SP', Bahia: 'BA', 'Santa Catarina': 'SC', 'Rio de Janeiro': 'RJ' }
 
 export default function SobreFast() {
-  const { t, wa } = useIdioma()
+  const { t, orc } = useIdioma()
   const raiz = useRef<HTMLElement>(null)
   const trilho = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(0)
@@ -115,7 +115,7 @@ export default function SobreFast() {
               </div>
               <strong className="sb-num" data-fim={clientes} data-pre={pre}>{ALCANCE.numero}</strong>
               <p className="sb-num__rot">{t('Clientes atendidos no Brasil')}</p>
-              <p className="sb-num__pe"><i aria-hidden="true" />{t('Cotação e atendimento pelo WhatsApp')}</p>
+              <p className="sb-num__pe"><i aria-hidden="true" />{t('Cotação feita pelo nosso time de atacado')}</p>
             </article>
 
             <article className="sb-bloco sb-bloco--num sb-bloco--escuro" style={st(2)}>
@@ -185,10 +185,10 @@ export default function SobreFast() {
         <div className="sb-cta">
           <div>
             <h3>{t('Compre direto de quem é referência em construção a seco.')}</h3>
-            <p>{t('Mande a lista da obra e receba a cotação do atacado pelo WhatsApp.')}</p>
+            <p>{t('Mande a lista da obra e o nosso time de atacado entra em contato com a cotação.')}</p>
           </div>
           <div className="sb-cta__bts">
-            <a className="btn" href={wa('Olá! Conheci a Fast pela página de atacado e quero uma cotação.')} target="_blank" rel="noopener">{t('Cotar no atacado')}</a>
+            <a className="btn" href={orc('Sobre a Fast')}>{t('Cotar no atacado')}</a>
             <a className="btn btn--ghost" href="#produtos">{t('Ver produtos')}</a>
           </div>
         </div>

@@ -22,7 +22,7 @@ const es: Record<string, string> = {
     '¡Hola! Mi obra está en el CEP {cep} ({cidade}/{uf}). Quiero cotizar al por mayor con el Centro de Distribución de {cd}.',
   'Olá! Quero cotar no atacado com o Centro de Distribuição de {cd}.':
     '¡Hola! Quiero cotizar al por mayor con el Centro de Distribución de {cd}.',
-  'Cotar pelo WhatsApp': 'Cotizar por WhatsApp',
+  'Pedir cotação': 'Pedir cotización',
   'Como chegar': 'Cómo llegar',
   'Centro de Distribuição anterior': 'Centro de Distribución anterior',
   'Próximo Centro de Distribuição': 'Centro de Distribución siguiente',

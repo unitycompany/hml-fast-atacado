@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { PLACO_GRUPOS, slugProduto, type Produto } from '@/content/catalogo'
-import { wa as waLink } from '@/content/whatsapp'
+import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Foto3D, SO_FOTO } from './Grade3D'
 
@@ -129,8 +129,7 @@ function ficha(medidas?: string) {
 export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: number }) {
   const { t } = useIdioma()
   const nome = t(p.nome)
-  // mensagem com marcador: traduz o modelo e o nome, sem traduzir de novo no link
-  const pedido = waLink(t('Quero um orçamento de {p}.').replace('{p}', nome))
+  const pedido = orcamento(`Cartão de produto: ${p.nome}`, nome)
   const linhas = ficha(p.medidas)
   const pl = p.placa ?? { cor: '#ddd' }
   const estilo = {
@@ -143,11 +142,11 @@ export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: nu
   return (
     <article className="dw-card pl-card" id={slugProduto(p.nome)} hidden={oculto} style={estilo}>
       {SO_FOTO && p.img ? (
-        <a className="dw-card__img g3d" href={pedido} target="_blank" rel="noopener" aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+        <a className="dw-card__img g3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
           <Foto3D src={p.img} />
         </a>
       ) : (
-      <a className="dw-card__img pl3d" href={pedido} target="_blank" rel="noopener" aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+      <a className="dw-card__img pl3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
         <span className="pl3d__sombra" aria-hidden="true" />
         <span className="pl3d__placa" aria-hidden="true">
           <span className="pl3d__f pl3d__f--frente" />
@@ -175,7 +174,7 @@ export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: nu
             ))}
           </dl>
         )}
-        <a className="pl-card__cta" href={pedido} target="_blank" rel="noopener">
+        <a className="pl-card__cta" href={pedido}>
           {t('Pedir orçamento')}
         </a>
       </div>

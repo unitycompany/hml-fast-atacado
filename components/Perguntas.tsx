@@ -12,7 +12,7 @@ import { useIdioma } from '@/i18n/contexto'
  * Celular (≤699px): carrossel com uma pergunta por vez, resposta aberta.
  */
 export default function Perguntas({ itens }: { itens: { p: string; r: string }[] }) {
-  const { t, wa } = useIdioma()
+  const { t, orc } = useIdioma()
   const lista = useRef<HTMLDivElement>(null)
   const [aberta, setAberta] = useState(-1)
   const compensar = useRef(0)
@@ -54,9 +54,9 @@ export default function Perguntas({ itens }: { itens: { p: string; r: string }[]
       <div className="fq__lado">
         <span className="eyebrow">{t('Dúvidas comuns')}</span>
         <h3>{t('Perguntas frequentes sobre')} <em>drywall</em> {t('e')} <em>steel frame</em>.</h3>
-        <p>{t('Não achou a sua dúvida? O time técnico do atacado responde pelo WhatsApp.')}</p>
-        <a className="btn fq__cta" href={wa('Olá! Tenho uma dúvida técnica sobre drywall / steel frame.')} target="_blank" rel="noopener">
-          {t('Tirar uma dúvida')}
+        <p>{t('Não achou a sua dúvida? Envie o seu pedido e o time do atacado retorna o contato.')}</p>
+        <a className="btn fq__cta" href={orc('Perguntas frequentes')}>
+          {t('Falar com o atacado')}
         </a>
       </div>
 

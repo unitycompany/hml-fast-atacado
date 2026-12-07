@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, type CSSProperties } from 'react'
 import { PARCEIRAS, slugProduto, VITRINE } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
 import LogoMarca from './LogoMarca'
-import { IconeWhatsApp } from './ui'
+import { IconeOrcamento } from './ui'
 
 const PASSO = 360 / VITRINE.length // graus entre um cartão e o próximo
 const AUTO = -7 // giro automático, graus por segundo
@@ -22,7 +22,7 @@ const INCLINACAO = -9 // anel visto levemente de cima
  * - Com "reduzir movimento": sem giro automático e sem voo (só rola).
  */
 export default function HeroAtacado() {
-  const { t, wa } = useIdioma()
+  const { t, orc } = useIdioma()
   const vitrine = useRef<HTMLDivElement>(null)
   const anel = useRef<HTMLDivElement>(null)
   const estado = useRef({
@@ -165,8 +165,8 @@ export default function HeroAtacado() {
           {t('Placas de drywall Placo, perfis Max Steel para drywall e steel frame e acabamento em volume, direto dos nossos Centros de Distribuição.')}
         </p>
         <div className="fa__ctas">
-          <a className="fa__cta" href={wa('Olá! Vim pela página de atacado e quero uma cotação.')} target="_blank" rel="noopener">
-            <span className="fa__cta-ic"><IconeWhatsApp /></span>
+          <a className="fa__cta" href={orc('Hero')}>
+            <span className="fa__cta-ic"><IconeOrcamento /></span>
             <span className="fa__cta-txt">{t('Cotar no atacado')}</span>
           </a>
           <a className="fa__cta fa__cta--2" href="#produtos">

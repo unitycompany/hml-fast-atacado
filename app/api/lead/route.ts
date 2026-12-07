@@ -1,0 +1,67 @@
+import { NextResponse } from 'next/server'
+
+/**
+ * Recebe o pedido de cotação do formulário e repassa ao n8n, que cria o card
+ * no CRM. Passa pelo servidor (e não direto do navegador) para não depender de
+ * CORS no n8n e para não expor a URL do webhook no JS da página.
+ *
+ * A URL pode ser trocada sem mexer no código: variável LEAD_WEBHOOK_URL no Vercel.
+ */
+const WEBHOOK = process.env.LEAD_WEBHOOK_URL || 'https://n8n.unitycompany.com.br/webhook/fastsistemas-produtosematacado'
+
+const texto = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+
+export async function POST(req: Request) {
+  let corpo: Record<string, unknown>
+  try {
+    corpo = await req.json()
+  } catch {
+    return NextResponse.json({ ok: false, erro: 'json' }, { status: 400 })
+  }
+
+  // campo-isca: robôs preenchem, gente não vê
+  if (texto(corpo.site, 200)) return NextResponse.json({ ok: true })
+
+  const nome = texto(corpo.nome, 120)
+  const telefone = texto(corpo.telefone, 30)
+  const digitos = telefone.replace(/\D/g, '')
+  const motivo = texto(corpo.motivo, 80)
+  const materiais = texto(corpo.materiais, 4000)
+  if (nome.length < 2 || digitos.length < 10 || !motivo || materiais.length < 3) {
+    return NextResponse.json({ ok: false, erro: 'campos' }, { status: 422 })
+  }
+
+  const extras: Record<string, string> = {}
+  for (const chave of ['contexto', 'origem', 'idioma', 'pagina', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid']) {
+    const v = texto(corpo[chave], 500)
+    if (v) extras[chave] = v
+  }
+
+  const lead = {
+    formulario: 'atacado',
+    nome,
+    telefone,
+    telefoneDigitos: digitos.startsWith('55') && digitos.length > 11 ? digitos : `55${digitos}`,
+    motivo,
+    materiais,
+    ...extras,
+    enviadoEm: new Date().toISOString(),
+  }
+
+  try {
+    const r = await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(10000),
+    })
+    if (!r.ok) {
+      console.error('[lead] n8n respondeu', r.status)
+      return NextResponse.json({ ok: false, erro: 'webhook' }, { status: 502 })
+    }
+  } catch (e) {
+    console.error('[lead] falha ao chamar o n8n', e)
+    return NextResponse.json({ ok: false, erro: 'webhook' }, { status: 502 })
+  }
+  return NextResponse.json({ ok: true })
+}

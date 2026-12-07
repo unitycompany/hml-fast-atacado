@@ -426,7 +426,7 @@ export const SOBRE_DIFERENCIAIS = [
 ] as const
 
 export const PROCESSO = [
-  { titulo: 'Envie sua lista ou projeto', texto: 'Mande pelo WhatsApp a lista de materiais, as quantidades ou o projeto da obra.', icone: 'lista' },
+  { titulo: 'Envie sua lista ou projeto', texto: 'Preencha o formulário com a lista de materiais e as quantidades da obra.', icone: 'lista' },
   { titulo: 'Receba a cotação', texto: 'O time do atacado monta a proposta com condições comerciais para o seu volume.', icone: 'cotacao' },
   { titulo: 'Feche o pedido', texto: 'Você aprova os itens, a forma de pagamento e o cronograma de fornecimento.', icone: 'pedido' },
   { titulo: 'Retire ou receba', texto: 'O material sai do Centro de Distribuição mais próximo, com a logística combinada com você.', icone: 'entrega' },

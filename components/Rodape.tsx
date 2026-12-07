@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { LOJAS_URL, SITE_URL } from '@/content/catalogo'
-import { WHATSAPP } from '@/content/whatsapp'
 import { useIdioma } from '@/i18n/contexto'
 import type { Idioma } from '@/i18n'
 import { POLITICAS, rotaPolitica } from '@/content/politicas'
@@ -53,7 +52,6 @@ const P = {
   caminhao: 'M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z',
   coracao: 'M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z',
   casa: 'M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z',
-  whatsapp: 'M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.870,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z',
   telefone: 'M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z',
   email: 'M228.44,89.34l-96-64a8,8,0,0,0-8.88,0l-96,64A8,8,0,0,0,24,96V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V96A8,8,0,0,0,228.44,89.34ZM96.72,152,40,192V111.53Zm16.37,8h29.82l56.63,40H56.46Zm46.19-8L216,111.53V192ZM128,41.61l81.91,54.61-67,47.78H113.11l-67-47.78Z',
   envelope: 'M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z',
@@ -78,7 +76,7 @@ const IcDuvida = () => <Ic><g {...traco}><circle cx="128" cy="128" r="96" /><pat
 type Link = { rotulo: string; href: string; icone: ReactNode; fora?: boolean }
 
 /* textos em português (chaves do dicionário); traduzidos na renderização */
-const colunas = (wa: (msg: string) => string, siteUrl: string, lojasUrl: string): { titulo: string; links: Link[] }[] => [
+const colunas = (orc: (contexto?: string) => string, siteUrl: string, lojasUrl: string): { titulo: string; links: Link[] }[] => [
   {
     titulo: 'Materiais',
     links: [
@@ -102,8 +100,7 @@ const colunas = (wa: (msg: string) => string, siteUrl: string, lojasUrl: string)
   {
     titulo: 'Atendimento',
     links: [
-      { rotulo: 'WhatsApp do atacado', href: wa('Olá! Vi o contato no rodapé da página de atacado e quero uma cotação.'), icone: <Ic d={P.whatsapp} />, fora: true },
-      { rotulo: '+55 (21) 99288-2282', href: `tel:+${WHATSAPP}`, icone: <Ic d={P.telefone} /> },
+      { rotulo: 'Pedir cotação no atacado', href: orc('Rodapé'), icone: <IcFicha /> },
       { rotulo: 'E-mail', href: `mailto:${EMAIL}`, icone: <Ic d={P.email} /> },
       { rotulo: 'Nossas lojas', href: lojasUrl, icone: <Ic d={P.loja} />, fora: true },
       { rotulo: 'Loja online', href: LOJA_ONLINE, icone: <Ic d={P.carrinho} />, fora: true },
@@ -122,9 +119,9 @@ const REDES = [
 const politica = rotaPolitica
 
 export default function Rodape() {
-  const { idioma, t, wa } = useIdioma()
+  const { idioma, t, orc } = useIdioma()
   const { ancora } = useNavegacao()
-  const COLUNAS = colunas(wa, idioma === 'es' ? site('es/') : SITE_URL, idioma === 'es' ? site('es/tiendas/') : LOJAS_URL)
+  const COLUNAS = colunas(orc, idioma === 'es' ? site('es/') : SITE_URL, idioma === 'es' ? site('es/tiendas/') : LOJAS_URL)
   const [email, setEmail] = useState('')
   const [etapa, setEtapa] = useState<Etapa>('fechado')
 

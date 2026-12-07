@@ -6,7 +6,7 @@ const es: Record<string, string> = {
   'Orientação técnica para especificar e condições de atacado para comprar placas, perfis, massas e isolamento.':
     'Orientación técnica para especificar y condiciones de venta mayorista para comprar placas, perfiles, masillas y aislamiento.',
   'Olá! Vim pela página de atacado e quero falar com o time Fast.': '¡Hola! Vengo de la página de venta mayorista y quiero hablar con el equipo Fast.',
-  'WhatsApp do atacado': 'WhatsApp de venta mayorista',
+  'Cotação no atacado': 'Cotización mayorista',
   'Falar com o time Fast': 'Hablar con el equipo Fast',
   'Centros de Distribuição': 'Centros de Distribución',
   'Achar o mais perto da obra': 'Encontrar el más cercano a la obra',
@@ -30,17 +30,17 @@ const es: Record<string, string> = {
   'Os perfis para drywall formam paredes e forros internos, sem função estrutural. Os perfis para steel frame (light steel frame) têm aço mais espesso e formam a estrutura da edificação.':
     'Los perfiles para drywall forman paredes y cielorrasos internos, sin función estructural. Los perfiles para steel frame (light steel frame) tienen acero más espeso y forman la estructura de la edificación.',
   'Como funciona o preço da placa de drywall no atacado?': '¿Cómo funciona el precio de la placa de drywall al por mayor?',
-  'O preço depende do volume, da linha da placa e do Centro de Distribuição de onde o material sai. Envie a lista da obra pelo WhatsApp e receba a cotação.':
-    'El precio depende del volumen, de la línea de la placa y del Centro de Distribución de donde sale el material. Envía la lista de la obra por WhatsApp y recibe la cotización.',
+  'O preço depende do volume, da linha da placa e do Centro de Distribuição de onde o material sai. Envie a lista da obra pelo formulário e o time de atacado retorna com a cotação.':
+    'El precio depende del volumen, de la línea de la placa y del Centro de Distribución de donde sale el material. Envía la lista de la obra por el formulario y el equipo de venta mayorista te responde con la cotización.',
   'Onde comprar drywall no atacado?': '¿Dónde comprar drywall al por mayor?',
-  'Direto com a Fast, pelo WhatsApp do atacado. Informe o CEP da obra e a lista de materiais: a cotação sai do Centro de Distribuição mais próximo ({cds}).':
-    'Directo con Fast, por el WhatsApp de venta mayorista. Indica el CEP (código postal) de la obra y la lista de materiales: la cotización sale del Centro de Distribución más cercano ({cds}).',
+  'Direto com a Fast, pelo formulário de cotação desta página. Envie a lista de materiais e o time de atacado entra em contato: a cotação sai do Centro de Distribuição mais próximo ({cds}).':
+    'Directo con Fast, por el formulario de cotización de esta página. Envía la lista de materiales y el equipo de venta mayorista se pone en contacto: la cotización sale del Centro de Distribución más cercano ({cds}).',
 
   // Perguntas.tsx
   'Dúvidas comuns': 'Dudas comunes',
   'Perguntas frequentes sobre': 'Preguntas frecuentes sobre',
   'e': 'y',
-  'Não achou a sua dúvida? O time técnico do atacado responde pelo WhatsApp.': '¿No encontraste tu duda? El equipo técnico de venta mayorista responde por WhatsApp.',
+  'Não achou a sua dúvida? Envie o seu pedido e o time do atacado retorna o contato.': '¿No encontraste tu duda? Envía tu pedido y el equipo de venta mayorista se pondrá en contacto.',
   'Olá! Tenho uma dúvida técnica sobre drywall / steel frame.': '¡Hola! Tengo una duda técnica sobre drywall / steel frame.',
   'Tirar uma dúvida': 'Consultar una duda',
   'Pergunta anterior': 'Pregunta anterior',
