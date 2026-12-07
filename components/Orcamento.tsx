@@ -186,6 +186,11 @@ export default function Orcamento() {
               <stop offset=".45" stopColor="#fff" stopOpacity=".35" />
               <stop offset=".6" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
+            <linearGradient id="mt-reflexo" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset=".5" stopColor="#fff" stopOpacity=".85" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
             <mask id="mt-furo" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="64">
               <rect width="240" height="64" fill="#fff" />
               <ellipse cx="207" cy="32" rx="8" ry="7.5" fill="#000" />
@@ -198,6 +203,8 @@ export default function Orcamento() {
           <g mask="url(#mt-furo)">
             <path d="M14 15h212v34H14z" fill="url(#mt-alma)" />
             <path d="M14 15h212v34H14z" fill="url(#mt-brilho)" />
+            {/* reflexo que corre pela chapa de tempos em tempos (CSS: .orc-float__reflexo) */}
+            <path className="orc-float__reflexo" d="M-40 15h26l-14 34h-26z" fill="url(#mt-reflexo)" />
           </g>
           {/* aba de baixo, mais escura */}
           <path d="M14 49h212l8 12H6z" fill="#6f767c" />
