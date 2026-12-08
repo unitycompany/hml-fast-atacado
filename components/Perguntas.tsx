@@ -51,7 +51,7 @@ export default function Perguntas({ itens }: { itens: { p: string; r: string }[]
   }
 
   return (
-    <div className="fq">
+    <div className="fq" data-cta-local="perguntas">
       <div className="fq__lado">
         <span className="eyebrow">{t('Dúvidas comuns')}</span>
         <h3>{t('Perguntas frequentes sobre')} <em>drywall</em> {t('e')} <em>steel frame</em>.</h3>

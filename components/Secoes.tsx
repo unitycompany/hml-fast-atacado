@@ -19,7 +19,7 @@ export function Hero() {
       <BannerAtacado />
 
       <div className="wrap">
-        <nav className="cats" aria-label={t('Índice do catálogo')}>
+        <nav className="cats" data-cta-local="indice_catalogo" aria-label={t('Índice do catálogo')}>
           {ATALHOS.map((a) => {
             // contagens tiradas do próprio catálogo
             const apoio =

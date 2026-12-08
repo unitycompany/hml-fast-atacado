@@ -289,7 +289,7 @@ O envio passa pelo servidor (e não direto do navegador) para não depender de C
 
 Campos enviados ao n8n (JSON): formulario ("atacado"), nome, telefone, telefoneDigitos (com 55), motivo (sempre em português), materiais, contexto (de qual botão veio, ex.: "Cartão de produto: Placa ST"), origem, idioma, pagina, referrer, utm_* / gclid / fbclid quando houver, enviadoEm.
 
-Proteções: campo-isca contra robôs (site) e validação no servidor. O GTM recebe o evento lead_atacado no dataLayer quando o envio dá certo.
+Proteções: campo-isca contra robôs (site) e validação no servidor. O GTM (GTM-M2BPC3G) recebe o evento generate_lead (form_name = atacado) no dataLayer quando o envio dá certo. Padrão de rastreamento e nomes: RASTREAMENTO.md.
 
 10. Responsividade e adaptação para dispositivos móveis
 

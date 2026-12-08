@@ -12,7 +12,8 @@ import sobre from './sobre'
 import cds from './cds'
 import contato from './contato'
 import rodape from './rodape'
+import cookies from './cookies'
 
 export const ES: Record<string, string> = {
-  ...comum, ...header, ...hero, ...produtos, ...catalogo, ...comoComprar, ...sobre, ...cds, ...contato, ...rodape,
+  ...comum, ...header, ...hero, ...produtos, ...catalogo, ...comoComprar, ...sobre, ...cds, ...contato, ...rodape, ...cookies,
 }

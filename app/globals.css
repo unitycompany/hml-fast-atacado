@@ -1705,3 +1705,13 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
   .is-toque { animation: toque .32s cubic-bezier(.2,.8,.2,1); }
 }
 @keyframes toque { 0% { scale: 1; } 35% { scale: .96; } 100% { scale: 1; } }
+
+/* ============ Aviso de cookies (components/AvisoCookies.tsx) ============ */
+.ck {
+  position: fixed; left: 16px; bottom: 16px; z-index: 80; width: min(440px, calc(100vw - 32px));
+  padding: 20px; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--bg); box-shadow: var(--shadow-md);
+}
+.ck h2 { font: 500 18px/1.2 var(--font-display); letter-spacing: -.3px; color: var(--ink); }
+.ck p { margin-top: 8px; font: 400 14px/1.5 var(--font-body); color: var(--muted); }
+.ck p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.ck__acoes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }

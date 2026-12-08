@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ANCORA_ORCAMENTO, MOTIVOS } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Certo, Fechar } from './icones'
+import { dadosOrcamento, idCta, localCta, slugRastreio, trackLead } from '@/lib/rastreamento'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -47,6 +48,8 @@ export default function Orcamento() {
 
   const contexto = useRef('')
   const origem = useRef('')
+  // botão que abriu o formulário, para o generate_lead (mesmos nomes do cta_click)
+  const cta = useRef({ id: '', local: '', produto: '' })
   const voltarPara = useRef<HTMLElement | null>(null)
   const campoNome = useRef<HTMLInputElement>(null)
   const campoTelefone = useRef<HTMLInputElement>(null)
@@ -70,6 +73,9 @@ export default function Orcamento() {
         setMateriais((m) => (m.toLowerCase().includes(produto.toLowerCase()) ? m : (m.trim() ? `${m.trim()}\n` : '') + `${produto}: `))
       }
       origem.current = alvo?.getAttribute('aria-label') || alvo?.textContent?.trim() || 'Link direto'
+      cta.current = alvo
+        ? { id: idCta(href, alvo), local: localCta(alvo), produto: slugRastreio(dadosOrcamento(href).produto) }
+        : { id: 'orcamento_link_direto', local: 'conteudo', produto: slugRastreio(produto ?? '') }
       voltarPara.current = alvo
       setErros({})
       setEtapa((x) => (x === 'enviando' ? x : 'form'))
@@ -159,8 +165,15 @@ export default function Orcamento() {
       setTelefone('')
       setMotivo('')
       setMateriais('')
-      // evento para o GTM medir a conversão
-      ;(window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'lead_atacado', motivo })
+      // conversão para o GTM (lib/rastreamento.ts) — sem nome, telefone nem lista de materiais
+      trackLead({
+        form_name: 'atacado',
+        form_id: 'contactForm',
+        button_id: cta.current.id,
+        button_section: cta.current.local,
+        product_id: cta.current.produto,
+        extra: { motivo: slugRastreio(motivo) },
+      })
     } catch {
       setEtapa('falha')
     }

@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { DM_Sans, Manrope, Urbanist } from 'next/font/google'
 import './globals.css'
 import type { Idioma } from '@/i18n'
+import { GTM_HEAD_SCRIPT } from '@/lib/gtm'
+import Rastreamento from '@/components/Rastreamento'
+import AvisoCookies from '@/components/AvisoCookies'
 
 /* As mesmas fontes do www.fastsistemasconstrutivos.com.br, servidas pelo próprio site.
    O globals.css lê --font-display / --font-body; aqui as variáveis apontam para elas. */
@@ -54,7 +57,15 @@ metadataPt.alternates = { canonical: '/', languages: { 'pt-BR': '/', es: '/es' }
 export function Raiz({ idioma, children }: { idioma: Idioma; children: React.ReactNode }) {
   return (
     <html lang={idioma === 'es' ? 'es' : 'pt-BR'} className={`${urbanist.variable} ${dmSans.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <head>
+        {/* Google Tag Manager — instalado só aqui, vale para todas as páginas (ver lib/gtm.ts) */}
+        <script id="gtm-head" dangerouslySetInnerHTML={{ __html: GTM_HEAD_SCRIPT }} />
+      </head>
+      <body>
+        {children}
+        <Rastreamento />
+        <AvisoCookies idioma={idioma} />
+      </body>
     </html>
   )
 }

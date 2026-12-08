@@ -134,7 +134,7 @@ export default function HeroAtacado() {
   }
 
   return (
-    <div className="fa">
+    <div className="fa" data-cta-local="hero">
       <div className="fa__fundo" aria-hidden="true">
         <span className="fa__grade" />
         <span className="fa__halo" />

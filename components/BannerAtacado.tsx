@@ -12,7 +12,7 @@ export default function BannerAtacado() {
   const { idioma, t, orc } = useIdioma()
   const sufixo = idioma === 'es' ? '-es' : ''
   return (
-    <div className="bn">
+    <div className="bn" data-cta-local="banner">
       <h1 className="sr-only">{t('Fast Atacado')}: {t('atacado de construção a seco')}</h1>
       <div className="bn__arte">
         <picture>
