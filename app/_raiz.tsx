@@ -19,13 +19,15 @@ const SITE = 'https://atacado.fastsistemasconstrutivos.com.br'
 const TITULO = 'Drywall e Steel Frame no Atacado | Fast Sistemas Construtivos'
 const DESCRICAO =
   'Distribuidora de drywall e steel frame no atacado: placas de drywall Placo, guia e montante Max Steel, massa, fita telada, lã de vidro e lã de rocha em 4 Centros de Distribuição.'
-const IMAGEM_PT = {
-  url: '/img/compartilhar-fast-atacado.jpg',
-  width: 1200,
-  height: 630,
-  type: 'image/jpeg',
-  alt: 'Fast Atacado: soluções no atacado para construção a seco, drywall, steel frame e acústica.',
+function imagemCompartilhamento(arquivo: string, alt: string) {
+  const url = new URL(`/img/${arquivo}`, SITE)
+  return { url, secureUrl: url, width: 1200, height: 630, type: 'image/jpeg', alt }
 }
+
+const IMAGEM_PT = imagemCompartilhamento(
+  'compartilhar-fast-atacado-v2.jpg',
+  'Fast Atacado: soluções no atacado para construção a seco, drywall, steel frame e acústica.',
+)
 
 export const metadataPt: Metadata = {
   metadataBase: new URL(SITE),
@@ -47,13 +49,10 @@ export const metadataPt: Metadata = {
 const TITULO_ES = 'Drywall y Steel Frame al por mayor | Fast Sistemas Construtivos'
 const DESCRICAO_ES =
   'Distribuidora de drywall y steel frame al por mayor: placas de drywall Placo, soleras y montantes Max Steel, masilla, cinta, lana de vidrio y lana de roca en 4 Centros de Distribución.'
-const IMAGEM_ES = {
-  url: '/img/compartilhar-fast-mayorista.jpg',
-  width: 1200,
-  height: 630,
-  type: 'image/jpeg',
-  alt: 'Fast Mayorista: soluciones al por mayor para construcción en seco, drywall, steel frame y acústica.',
-}
+const IMAGEM_ES = imagemCompartilhamento(
+  'compartilhar-fast-mayorista-v2.jpg',
+  'Fast Mayorista: soluciones al por mayor para construcción en seco, drywall, steel frame y acústica.',
+)
 
 export const metadataEs: Metadata = {
   ...metadataPt,
