@@ -13,14 +13,19 @@ const dmSans = DM_Sans({ subsets: ['latin'], axes: ['opsz'], variable: '--font-d
 /* Manrope: títulos das colunas e linha final do rodapé, como no institucional */
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
 
-/* Domínio principal. É daqui que o Next monta as URLs absolutas de canonical e
-   Open Graph: sem isso, um link colado no WhatsApp aponta para localhost.
-   Ao ligar um domínio próprio, troque esta linha e só ela. */
-const SITE = 'https://lp-atacado-fast.vercel.app'
+// Domínio público usado nas URLs canônicas e nas imagens de compartilhamento.
+const SITE = 'https://atacado.fastsistemasconstrutivos.com.br'
 
 const TITULO = 'Drywall e Steel Frame no Atacado | Fast Sistemas Construtivos'
 const DESCRICAO =
   'Distribuidora de drywall e steel frame no atacado: placas de drywall Placo, guia e montante Max Steel, massa, fita telada, lã de vidro e lã de rocha em 4 Centros de Distribuição.'
+const IMAGEM_PT = {
+  url: '/img/compartilhar-fast-atacado.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Fast Atacado: soluções no atacado para construção a seco, drywall, steel frame e acústica.',
+}
 
 export const metadataPt: Metadata = {
   metadataBase: new URL(SITE),
@@ -34,22 +39,29 @@ export const metadataPt: Metadata = {
     siteName: 'Fast Sistemas Construtivos',
     title: TITULO,
     description: DESCRICAO,
-    images: [{ url: '/img/hero-cena.webp', width: 1400, height: 777, alt: 'Placas de drywall Placo e perfis Max Steel para drywall e steel frame' }],
+    images: [IMAGEM_PT],
   },
-  twitter: { card: 'summary_large_image', title: TITULO, description: DESCRICAO },
+  twitter: { card: 'summary_large_image', title: TITULO, description: DESCRICAO, images: [IMAGEM_PT] },
 }
 
 const TITULO_ES = 'Drywall y Steel Frame al por mayor | Fast Sistemas Construtivos'
 const DESCRICAO_ES =
   'Distribuidora de drywall y steel frame al por mayor: placas de drywall Placo, soleras y montantes Max Steel, masilla, cinta, lana de vidrio y lana de roca en 4 Centros de Distribución.'
+const IMAGEM_ES = {
+  url: '/img/compartilhar-fast-mayorista.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Fast Mayorista: soluciones al por mayor para construcción en seco, drywall, steel frame y acústica.',
+}
 
 export const metadataEs: Metadata = {
   ...metadataPt,
   title: TITULO_ES,
   description: DESCRICAO_ES,
   alternates: { canonical: '/es', languages: { 'pt-BR': '/', es: '/es' } },
-  openGraph: { ...metadataPt.openGraph, locale: 'es_PY', url: '/es', title: TITULO_ES, description: DESCRICAO_ES },
-  twitter: { card: 'summary_large_image', title: TITULO_ES, description: DESCRICAO_ES },
+  openGraph: { ...metadataPt.openGraph, locale: 'es_PY', url: '/es', title: TITULO_ES, description: DESCRICAO_ES, images: [IMAGEM_ES] },
+  twitter: { card: 'summary_large_image', title: TITULO_ES, description: DESCRICAO_ES, images: [IMAGEM_ES] },
 }
 metadataPt.alternates = { canonical: '/', languages: { 'pt-BR': '/', es: '/es' } }
 
