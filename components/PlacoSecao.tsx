@@ -143,11 +143,11 @@ export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: nu
   return (
     <article className="dw-card pl-card" id={slugProduto(p.nome)} hidden={oculto} style={estilo}>
       {SO_FOTO && p.img ? (
-        <a className="dw-card__img g3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+        <a className="dw-card__img g3d" href={pedido} aria-label={t('Adicionar {p} ao pedido').replace('{p}', nome)}>
           <Foto3D src={p.img} />
         </a>
       ) : (
-      <a className="dw-card__img pl3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+      <a className="dw-card__img pl3d" href={pedido} aria-label={t('Adicionar {p} ao pedido').replace('{p}', nome)}>
         <span className="pl3d__sombra" aria-hidden="true" />
         <span className="pl3d__placa" aria-hidden="true">
           <span className="pl3d__f pl3d__f--frente" />
@@ -176,7 +176,7 @@ export function CardPlaca({ p, oculto, i }: { p: Produto; oculto: boolean; i: nu
           </dl>
         )}
         <a className="pl-card__cta" href={pedido}>
-          {t('Pedir orçamento')}
+          {t('Adicionar ao pedido')}
         </a>
       </div>
     </article>

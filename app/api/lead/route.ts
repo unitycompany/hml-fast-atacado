@@ -25,9 +25,19 @@ export async function POST(req: Request) {
   const nome = texto(corpo.nome, 120)
   const telefone = texto(corpo.telefone, 30)
   const digitos = telefone.replace(/\D/g, '')
-  const motivo = texto(corpo.motivo, 80)
+  // o site atende só revendedores: sem motivo no corpo, vale "Revenda"
+  const motivo = texto(corpo.motivo, 80) || 'Revenda'
   const materiais = texto(corpo.materiais, 4000)
-  if (nome.length < 2 || digitos.length < 10 || !motivo || materiais.length < 3) {
+  const observacoes = texto(corpo.observacoes, 2000)
+  // carrinho: itens em pallet fechado ou caixa fechada (components/Orcamento.tsx)
+  const itens = (Array.isArray(corpo.itens) ? corpo.itens : []).slice(0, 60).flatMap((i) => {
+    const o = (i ?? {}) as Record<string, unknown>
+    const produto = texto(o.produto, 120)
+    const unidade = texto(o.unidade, 40)
+    const quantidade = Math.max(1, Math.min(999, Math.floor(Number(o.quantidade)) || 1))
+    return produto && (unidade === 'Pallet fechado' || unidade === 'Caixa fechada') ? [{ produto, quantidade, unidade }] : []
+  })
+  if (nome.length < 2 || digitos.length < 10 || materiais.length < 3) {
     return NextResponse.json({ ok: false, erro: 'campos' }, { status: 422 })
   }
 
@@ -44,6 +54,8 @@ export async function POST(req: Request) {
     telefoneDigitos: digitos.startsWith('55') && digitos.length > 11 ? digitos : `55${digitos}`,
     motivo,
     materiais,
+    itens,
+    observacoes,
     ...extras,
     enviadoEm: new Date().toISOString(),
   }

@@ -6,6 +6,7 @@ import { useIdioma } from '@/i18n/contexto'
 import { IconePin } from './ui'
 import { Fabrica, Fechar, Menu, Placas, Seta } from './icones'
 import { useNavegacao } from './navegacao'
+import { aoMudarPedido, lerPedido } from '@/lib/pedido'
 
 /**
  * Header e painel do menu — réplica do www, portada da LP de produtos.
@@ -42,6 +43,12 @@ export default function Header() {
   const outro = idioma === 'pt' ? 'es' : 'pt'
   const { emHome, ancora, rotaOutroIdioma } = useNavegacao()
   const [aberto, setAberto] = useState(false)
+  // itens no carrinho do pedido de revenda (lib/pedido.ts)
+  const [noPedido, setNoPedido] = useState(0)
+  useEffect(() => {
+    setNoPedido(lerPedido().length)
+    return aoMudarPedido((itens) => setNoPedido(itens.length))
+  }, [])
   const [ativo, setAtivo] = useState('')
   // fora da home (políticas) não há banner: o header já nasce como barra branca
   const [rolou, setRolou] = useState(!emHome)
@@ -135,8 +142,12 @@ export default function Header() {
           {/* direita, como no institucional: idioma + Cotar no atacado */}
           <div className="hdr__acoes">
             {seletorIdioma}
-            <a className="hdr__link" href={orc('Header')} aria-label={t('Pedir cotação no atacado')}>
-              <span className="hdr__cotar"><span className="hdr__txt">{t('Cotar no atacado')}</span><Seta /></span>
+            <a className="hdr__link" href={orc('Header')} aria-label={noPedido ? t('Meu pedido: {n} produtos').replace('{n}', String(noPedido)) : t('Montar pedido de revenda')}>
+              <span className="hdr__cotar">
+                <span className="hdr__txt">{noPedido ? t('Meu pedido') : t('Montar pedido')}</span>
+                {noPedido > 0 && <span className="hdr__qtd" aria-hidden="true">{noPedido}</span>}
+                <Seta />
+              </span>
             </a>
           </div>
 
@@ -197,7 +208,7 @@ export default function Header() {
                 </li>
               </ul>
               <a className="btn menu__cta" href={orc('Menu')}>
-                {t('Pedir orçamento')}
+                {noPedido ? `${t('Meu pedido')} (${noPedido})` : t('Montar pedido de revenda')}
               </a>
             </div>
           </div>

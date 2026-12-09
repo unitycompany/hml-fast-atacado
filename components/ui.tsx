@@ -59,7 +59,7 @@ export function CardProduto({ produto, tagDeMarca }: { produto: Produto; tagDeMa
         <a
           className="dw-card__img"
           href={pedido}
-          aria-label={t('Pedir orçamento de {produto}').replace('{produto}', nome)}
+          aria-label={t('Adicionar {produto} ao pedido').replace('{produto}', nome)}
         >
           <img
             src={produto.img}
@@ -78,7 +78,7 @@ export function CardProduto({ produto, tagDeMarca }: { produto: Produto; tagDeMa
         <p>{t(produto.descricao)}</p>
         {produto.medidas ? <div className="dw-card__meta">{t(produto.medidas)}</div> : null}
         <a className="btn btn--sm" href={pedido}>
-          {t('Pedir orçamento')}
+          {t('Adicionar ao pedido')}
         </a>
       </div>
     </article>
