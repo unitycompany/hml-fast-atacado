@@ -32,9 +32,18 @@ export function fotoProduto(produto: string): string | undefined {
   return FOTOS.get(produto)
 }
 
-/** Fitas, espuma e acabamento Vertex saem em caixa; placas, perfis, massas e lãs, em pallet. */
-export function unidadePadrao(produto: string): Unidade {
-  return /fita|espuma|vertex|tabica|cantoneira|junta|pingadeira/i.test(produto) ? 'Caixa fechada' : 'Pallet fechado'
+/**
+ * Unidade de atacado de cada produto — fixa, o revendedor não escolhe.
+ * Regra do time de atacado (09/12/2026): só vêm em pallet os perfis, as placas
+ * e as massas (em saco ou em balde). Todo o resto sai em caixa.
+ */
+const EM_PALLET = new Set([
+  ...PLACO_GRUPOS.flatMap((g) => g.produtos.map((p) => p.nome)),
+  ...PERFIS_MAXSTEEL.produtos.map((p) => p.nome),
+  ...COMPLEMENTOS.flatMap((g) => g.produtos).filter((p) => /massa|basecoat/i.test(p.nome)).map((p) => p.nome),
+])
+export function unidadeDoProduto(produto: string): Unidade {
+  return EM_PALLET.has(produto) ? 'Pallet fechado' : 'Caixa fechada'
 }
 
 export function lerPedido(): Item[] {
@@ -42,8 +51,9 @@ export function lerPedido(): Item[] {
     const bruto = JSON.parse(localStorage.getItem(CHAVE) ?? '[]')
     if (!Array.isArray(bruto)) return []
     return bruto
-      .filter((i) => i && typeof i.produto === 'string' && UNIDADES.includes(i.unidade))
-      .map((i) => ({ produto: i.produto, unidade: i.unidade, quantidade: Math.max(1, Math.min(999, Number(i.quantidade) || 1)) }))
+      .filter((i) => i && typeof i.produto === 'string')
+      // a unidade vem sempre da regra, mesmo em carrinhos salvos antes dela
+      .map((i) => ({ produto: i.produto, unidade: unidadeDoProduto(i.produto), quantidade: Math.max(1, Math.min(999, Number(i.quantidade) || 1)) }))
   } catch {
     return []
   }

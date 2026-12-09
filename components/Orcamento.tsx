@@ -6,7 +6,7 @@ import { useIdioma } from '@/i18n/contexto'
 import { Certo, Fechar } from './icones'
 import FotoRecortada from './FotoRecortada'
 import { dadosOrcamento, idCta, localCta, slugRastreio, trackLead } from '@/lib/rastreamento'
-import { GRUPOS_PEDIDO, UNIDADES, fotoProduto, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadePadrao, type Item, type Unidade } from '@/lib/pedido'
+import { GRUPOS_PEDIDO, fotoProduto, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadeDoProduto, type Item } from '@/lib/pedido'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -81,12 +81,12 @@ export default function Orcamento() {
     return nome.trim()
   }, [])
 
-  const adicionar = useCallback((nome: string, unidade?: Unidade) => {
+  const adicionar = useCallback((nome: string) => {
     const produto = nomeBase(nome)
     if (!produto) return
     setItens((a) => (a.some((i) => i.produto === produto)
       ? a
-      : [...a, { produto, quantidade: 1, unidade: unidade ?? unidadePadrao(produto) }]))
+      : [...a, { produto, quantidade: 1, unidade: unidadeDoProduto(produto) }]))
     setErros((e) => (e.itens ? { ...e, itens: undefined } : e))
   }, [nomeBase, setItens])
   const mudar = (produto: string, dados: Partial<Item>) =>
@@ -295,14 +295,7 @@ export default function Orcamento() {
                                 />
                                 <button type="button" aria-label={t('Aumentar')} disabled={i.quantidade >= 999} onClick={() => mudar(i.produto, { quantidade: i.quantidade + 1 })}>+</button>
                               </div>
-                              <div className="orc__un" role="radiogroup" aria-label={t('Unidade de {p}').replace('{p}', nomeItem)}>
-                                {UNIDADES.map((u) => (
-                                  <label key={u} className="orc__opcao">
-                                    <input type="radio" name={`un-${i.produto}`} value={u} checked={i.unidade === u} onChange={() => mudar(i.produto, { unidade: u })} />
-                                    <span>{t(u)}</span>
-                                  </label>
-                                ))}
-                              </div>
+                              <span className="orc__un">{t(i.unidade === 'Pallet fechado' ? (i.quantidade > 1 ? 'pallets fechados' : 'pallet fechado') : (i.quantidade > 1 ? 'caixas fechadas' : 'caixa fechada'))}</span>
                             </div>
                           </li>
                         )
