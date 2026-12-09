@@ -5,7 +5,7 @@ import { ANCORA_ORCAMENTO } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Certo, Fechar } from './icones'
 import { dadosOrcamento, idCta, localCta, slugRastreio, trackLead } from '@/lib/rastreamento'
-import { GRUPOS_PEDIDO, UNIDADES, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadePadrao, type Item, type Unidade } from '@/lib/pedido'
+import { GRUPOS_PEDIDO, UNIDADES, fotoProduto, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadePadrao, type Item, type Unidade } from '@/lib/pedido'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -273,8 +273,12 @@ export default function Orcamento() {
                     <ul className="orc__itens">
                       {itens.map((i) => {
                         const nomeItem = t(i.produto)
+                        const foto = fotoProduto(i.produto)
                         return (
                           <li key={i.produto} className="orc__item">
+                            <span className="orc__item-foto" aria-hidden="true">
+                              {foto ? <img src={foto} alt="" width={64} height={64} loading="lazy" /> : <span>{nomeItem.charAt(0)}</span>}
+                            </span>
                             <div className="orc__item-topo">
                               <span className="orc__item-nome">{nomeItem}</span>
                               <button type="button" className="orc__rm" aria-label={t('Remover {p}').replace('{p}', nomeItem)} onClick={() => remover(i.produto)}>

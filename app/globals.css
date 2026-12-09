@@ -681,10 +681,12 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
 .orc__pedido legend { margin-bottom: 8px; padding: 0; font: 500 14px/1 var(--font-body); color: var(--ink); }
 .orc__pedido.is-erro legend { color: var(--brand); }
 .orc__itens { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.orc__item { display: grid; gap: 10px; padding: 12px 12px 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
-.orc__item-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.orc__item { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "foto topo" "foto ctrl"; column-gap: 14px; row-gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+.orc__item-foto { grid-area: foto; align-self: start; display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--r-md); background: var(--tile); overflow: hidden; color: var(--muted); font: 600 20px/1 var(--font-display); }
+.orc__item-foto img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.orc__item-topo { grid-area: topo; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .orc__item-nome { font: 500 15px/1.3 var(--font-body); color: var(--ink); }
-.orc__item-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.orc__item-ctrl { grid-area: ctrl; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .orc__qtd { display: inline-flex; align-items: center; height: 40px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .orc__qtd button { width: 38px; height: 100%; border: 0; background: transparent; color: var(--ink); font: 500 18px/1 var(--font-body); cursor: pointer; transition: background .2s; }
 .orc__qtd button:hover:not(:disabled) { background: var(--tile); }
@@ -698,6 +700,7 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
 .orc__vazio { padding: 14px; border: 1px dashed var(--line); border-radius: var(--r-md); font: 400 14px/1.45 var(--font-body); color: var(--muted); }
 .orc__add { width: 100%; min-height: 46px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--tile); font: 500 15px/1 var(--font-body); color: var(--ink); cursor: pointer; outline: none; }
 .orc__add:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(5,5,5,.08); }
+@media (max-width: 419px) { .orc__item { grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "foto topo" "ctrl ctrl"; } .orc__item-foto { width: 48px; height: 48px; } }
 .orc__pedido.is-erro .orc__add, .orc__pedido.is-erro .orc__vazio { border-color: var(--brand); }
 .orc__dica { font: 400 13px/1.4 var(--font-body); color: var(--muted); }
 .orc__nota { font: 400 13px/1.45 var(--font-body); color: var(--muted); text-align: center; }

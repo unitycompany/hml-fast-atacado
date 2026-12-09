@@ -22,6 +22,16 @@ export const GRUPOS_PEDIDO: { titulo: string; produtos: string[] }[] = [
   { titulo: VERTEX_ACESSORIOS.titulo, produtos: VERTEX_ACESSORIOS.produtos.map((p) => p.nome) },
 ]
 
+/** Foto do produto no catálogo, para a miniatura do item no carrinho. */
+const FOTOS = new Map(
+  [...PLACO_GRUPOS.flatMap((g) => g.produtos), ...PERFIS_MAXSTEEL.produtos, ...COMPLEMENTOS.flatMap((g) => g.produtos), ...VERTEX_ACESSORIOS.produtos]
+    .filter((p) => p.img)
+    .map((p) => [p.nome, p.img as string]),
+)
+export function fotoProduto(produto: string): string | undefined {
+  return FOTOS.get(produto)
+}
+
 /** Fitas, espuma e acabamento Vertex saem em caixa; placas, perfis, massas e lãs, em pallet. */
 export function unidadePadrao(produto: string): Unidade {
   return /fita|espuma|vertex|tabica|cantoneira|junta|pingadeira/i.test(produto) ? 'Caixa fechada' : 'Pallet fechado'
