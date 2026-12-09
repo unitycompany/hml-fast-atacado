@@ -1,10 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ANCORA_ORCAMENTO, MOTIVOS } from '@/content/orcamento'
+import { ANCORA_ORCAMENTO } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Certo, Fechar } from './icones'
 import { dadosOrcamento, idCta, localCta, slugRastreio, trackLead } from '@/lib/rastreamento'
+import { GRUPOS_PEDIDO, UNIDADES, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadePadrao, type Item, type Unidade } from '@/lib/pedido'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -26,14 +27,17 @@ function campanha(): Record<string, string> {
   return dados
 }
 
-type Erros = { nome?: string; telefone?: string; motivo?: string; materiais?: string }
+type Erros = { nome?: string; telefone?: string; itens?: string }
 type Etapa = 'form' | 'enviando' | 'ok' | 'falha'
 
 /**
- * Formulário de pedido de cotação do atacado.
+ * Pedido de revenda: carrinho com quantidades em pallet fechado ou caixa fechada.
+ * O site do atacado atende só revendedores, por isso não há a pergunta
+ * "Para que é a compra?": todo lead chega ao CRM com motivo = "Revenda".
  * Não abre WhatsApp: o pedido vai para /api/lead → n8n → card no CRM, e o
  * time de atacado entra em contato. Qualquer <a href="#orcamento..."> da
- * página abre este formulário (ver content/orcamento.ts).
+ * página abre este formulário (ver content/orcamento.ts); com `p` no link,
+ * o produto entra no carrinho.
  */
 export default function Orcamento() {
   const { idioma, t } = useIdioma()
@@ -41,8 +45,9 @@ export default function Orcamento() {
   const [etapa, setEtapa] = useState<Etapa>('form')
   const [nome, setNome] = useState('')
   const [telefone, setTelefone] = useState('')
-  const [motivo, setMotivo] = useState('')
-  const [materiais, setMateriais] = useState('')
+  const [itens, setItensEstado] = useState<Item[]>([])
+  const [escolha, setEscolha] = useState('')
+  const [observacoes, setObservacoes] = useState('')
   const [isca, setIsca] = useState('')
   const [erros, setErros] = useState<Erros>({})
 
@@ -53,8 +58,40 @@ export default function Orcamento() {
   const voltarPara = useRef<HTMLElement | null>(null)
   const campoNome = useRef<HTMLInputElement>(null)
   const campoTelefone = useRef<HTMLInputElement>(null)
-  const campoMotivo = useRef<HTMLInputElement>(null)
-  const campoMateriais = useRef<HTMLTextAreaElement>(null)
+  const campoEscolha = useRef<HTMLSelectElement>(null)
+  const tRef = useRef(t)
+  tRef.current = t
+
+  // carrinho guardado no navegador (lib/pedido.ts), em sincronia com o header
+  useEffect(() => {
+    setItensEstado(lerPedido())
+    return aoMudarPedido(setItensEstado)
+  }, [])
+  const setItens = useCallback((fn: (a: Item[]) => Item[]) => {
+    salvarPedido(fn(lerPedido()))
+  }, [])
+
+  /** Nome do produto em português (no /es o link do cartão chega traduzido). */
+  const nomeBase = useCallback((nome: string) => {
+    const alvo = nome.trim().toLowerCase()
+    for (const g of GRUPOS_PEDIDO) {
+      for (const p of g.produtos) if (p.toLowerCase() === alvo || tRef.current(p).toLowerCase() === alvo) return p
+    }
+    return nome.trim()
+  }, [])
+
+  const adicionar = useCallback((nome: string, unidade?: Unidade) => {
+    const produto = nomeBase(nome)
+    if (!produto) return
+    setItens((a) => (a.some((i) => i.produto === produto)
+      ? a
+      : [...a, { produto, quantidade: 1, unidade: unidade ?? unidadePadrao(produto) }]))
+    setErros((e) => (e.itens ? { ...e, itens: undefined } : e))
+  }, [nomeBase, setItens])
+  const mudar = (produto: string, dados: Partial<Item>) =>
+    setItens((a) => a.map((i) => (i.produto === produto ? { ...i, ...dados } : i)))
+  const remover = (produto: string) => setItens((a) => a.filter((i) => i.produto !== produto))
+
   const fechar = useCallback(() => {
     setAberto(false)
     setErros({})
@@ -68,10 +105,8 @@ export default function Orcamento() {
       const q = new URLSearchParams(href.split('?')[1] ?? '')
       contexto.current = q.get('c') ?? ''
       const produto = q.get('p')
-      if (produto) {
-        // acrescenta o produto à lista, sem repetir nem apagar o que já foi escrito
-        setMateriais((m) => (m.toLowerCase().includes(produto.toLowerCase()) ? m : (m.trim() ? `${m.trim()}\n` : '') + `${produto}: `))
-      }
+      // cartão de produto: o item entra no carrinho (sem repetir)
+      if (produto) adicionar(produto)
       origem.current = alvo?.getAttribute('aria-label') || alvo?.textContent?.trim() || 'Link direto'
       cta.current = alvo
         ? { id: idCta(href, alvo), local: localCta(alvo), produto: slugRastreio(dadosOrcamento(href).produto) }
@@ -103,7 +138,7 @@ export default function Orcamento() {
       document.removeEventListener('click', aoClicar)
       window.removeEventListener('hashchange', pelaAncora)
     }
-  }, [])
+  }, [adicionar])
 
   useEffect(() => {
     document.body.classList.toggle('modal-open', aberto)
@@ -125,16 +160,15 @@ export default function Orcamento() {
     if (etapa === 'enviando') return
     const limpo = nome.trim()
     const digitos = telefone.replace(/\D/g, '')
-    const lista = materiais.trim()
+    const obs = observacoes.trim()
     const achados: Erros = {}
     if (limpo.length < 2) achados.nome = t('Preencha o seu nome.')
     if (!digitos) achados.telefone = t('Preencha o seu telefone.')
     else if (digitos.length < 10) achados.telefone = t('Telefone incompleto: escreva com o DDD.')
-    if (!motivo) achados.motivo = t('Escolha o motivo da compra.')
-    if (lista.length < 3) achados.materiais = t('Conte quais materiais e quantidades você precisa.')
+    if (!itens.length && obs.length < 3) achados.itens = t('Adicione pelo menos um produto ao pedido.')
     if (Object.keys(achados).length) {
       setErros(achados)
-      const primeiro = achados.nome ? campoNome : achados.telefone ? campoTelefone : achados.motivo ? campoMotivo : campoMateriais
+      const primeiro = achados.nome ? campoNome : achados.telefone ? campoTelefone : campoEscolha
       primeiro.current?.focus()
       return
     }
@@ -148,8 +182,10 @@ export default function Orcamento() {
         body: JSON.stringify({
           nome: limpo,
           telefone,
-          motivo, // sempre em português, para o CRM receber o mesmo valor nos dois idiomas
-          materiais: lista,
+          motivo: 'Revenda', // o site atende só revendedores; mantém o campo que o CRM já usa
+          materiais: textoPedido(itens, obs), // nomes e unidades sempre em português
+          itens,
+          observacoes: obs,
           contexto: contexto.current,
           origem: origem.current,
           idioma,
@@ -160,19 +196,20 @@ export default function Orcamento() {
         }),
       })
       if (!r.ok) throw new Error(String(r.status))
+      const qtd = itens.length
       setEtapa('ok')
       setNome('')
       setTelefone('')
-      setMotivo('')
-      setMateriais('')
-      // conversão para o GTM (lib/rastreamento.ts) — sem nome, telefone nem lista de materiais
+      setItens(() => [])
+      setObservacoes('')
+      // conversão para o GTM (lib/rastreamento.ts) — sem nome, telefone nem itens do pedido
       trackLead({
         form_name: 'atacado',
         form_id: 'contactForm',
         button_id: cta.current.id,
         button_section: cta.current.local,
         product_id: cta.current.produto,
-        extra: { motivo: slugRastreio(motivo) },
+        extra: { motivo: 'revenda', itens: String(qtd) },
       })
     } catch {
       setEtapa('falha')
@@ -195,14 +232,14 @@ export default function Orcamento() {
                 <Certo />
               </span>
               <h2 id="orc-titulo">{t('Pedido recebido!')}</h2>
-              <p>{t('O nosso time de atacado vai analisar a sua lista e entrar em contato pelo telefone informado. Não é preciso enviar de novo: é só aguardar o nosso retorno.')}</p>
+              <p>{t('O nosso time de atacado vai analisar o seu pedido e entrar em contato pelo telefone informado. Não é preciso enviar de novo: é só aguardar o nosso retorno.')}</p>
               <button type="button" className="btn orc__enviar" onClick={fechar}>{t('Fechar')}</button>
             </div>
           ) : (
             <>
-              <span className="orc__selo">{t('Somente compras em grande volume')}</span>
-              <h2 id="orc-titulo">{t('Pedir cotação no atacado')}</h2>
-              <p className="orc__sub">{t('Envie a sua lista de materiais. O nosso time de atacado analisa o pedido e entra em contato com você pelo telefone informado.')}</p>
+              <span className="orc__selo">{t('Exclusivo para revendedores')}</span>
+              <h2 id="orc-titulo">{t('Monte o seu pedido de revenda')}</h2>
+              <p className="orc__sub">{t('Escolha os produtos e as quantidades em pallet fechado ou caixa fechada. O nosso time de atacado monta a cotação para revenda e retorna pelo telefone informado.')}</p>
 
               {/* id fixo: é por ele que o GTM identifica este formulário */}
               <form id="contactForm" name="contactForm" onSubmit={enviar} noValidate>
@@ -229,33 +266,70 @@ export default function Orcamento() {
                   </div>
                 </div>
 
-                <fieldset className={`orc__campo orc__motivos${erros.motivo ? ' is-erro' : ''}`} aria-describedby={erros.motivo ? 'orc-motivo-erro' : undefined}>
-                  <legend>{t('Para que é a compra?')} <span className="orc__req" aria-hidden="true">*</span></legend>
-                  <div className="orc__opcoes">
-                    {MOTIVOS.map((m, i) => (
-                      <label key={m} className="orc__opcao">
-                        <input
-                          type="radio" name="motivo" value={m} checked={motivo === m} ref={i === 0 ? campoMotivo : undefined}
-                          onChange={() => { setMotivo(m); limpaErro('motivo') }}
-                        />
-                        <span>{t(m)}</span>
-                      </label>
+                <fieldset className={`orc__campo orc__pedido${erros.itens ? ' is-erro' : ''}`} aria-describedby={erros.itens ? 'orc-itens-erro' : undefined}>
+                  <legend>{t('Produtos do pedido')} <span className="orc__req" aria-hidden="true">*</span></legend>
+
+                  {itens.length ? (
+                    <ul className="orc__itens">
+                      {itens.map((i) => {
+                        const nomeItem = t(i.produto)
+                        return (
+                          <li key={i.produto} className="orc__item">
+                            <div className="orc__item-topo">
+                              <span className="orc__item-nome">{nomeItem}</span>
+                              <button type="button" className="orc__rm" aria-label={t('Remover {p}').replace('{p}', nomeItem)} onClick={() => remover(i.produto)}>
+                                <Fechar />
+                              </button>
+                            </div>
+                            <div className="orc__item-ctrl">
+                              <div className="orc__qtd" role="group" aria-label={t('Quantidade de {p}').replace('{p}', nomeItem)}>
+                                <button type="button" aria-label={t('Diminuir')} disabled={i.quantidade <= 1} onClick={() => mudar(i.produto, { quantidade: i.quantidade - 1 })}>−</button>
+                                <input
+                                  type="text" inputMode="numeric" value={i.quantidade} aria-label={t('Quantidade')}
+                                  onChange={(e) => mudar(i.produto, { quantidade: Math.max(1, Math.min(999, Number(e.target.value.replace(/\D/g, '')) || 1)) })}
+                                />
+                                <button type="button" aria-label={t('Aumentar')} disabled={i.quantidade >= 999} onClick={() => mudar(i.produto, { quantidade: i.quantidade + 1 })}>+</button>
+                              </div>
+                              <div className="orc__un" role="radiogroup" aria-label={t('Unidade de {p}').replace('{p}', nomeItem)}>
+                                {UNIDADES.map((u) => (
+                                  <label key={u} className="orc__opcao">
+                                    <input type="radio" name={`un-${i.produto}`} value={u} checked={i.unidade === u} onChange={() => mudar(i.produto, { unidade: u })} />
+                                    <span>{t(u)}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  ) : (
+                    <p className="orc__vazio">{t('Nenhum produto ainda. Escolha abaixo ou use “Adicionar ao pedido” nos cartões do catálogo.')}</p>
+                  )}
+
+                  <select
+                    id="orc-produto" className="orc__add" ref={campoEscolha} value={escolha} aria-label={t('Escolha um produto')}
+                    onChange={(e) => { if (e.target.value) adicionar(e.target.value); setEscolha('') }}
+                  >
+                    <option value="">{itens.length ? t('+ Adicionar outro produto') : t('+ Escolha um produto')}</option>
+                    {GRUPOS_PEDIDO.map((g) => (
+                      <optgroup key={g.titulo} label={t(g.titulo)}>
+                        {g.produtos.map((p) => (
+                          <option key={p} value={p} disabled={itens.some((i) => i.produto === p)}>{t(p)}</option>
+                        ))}
+                      </optgroup>
                     ))}
-                  </div>
-                  <p className="orc__erro" id="orc-motivo-erro" role="alert" hidden={!erros.motivo}>{erros.motivo}</p>
+                  </select>
+                  <p className="orc__erro" id="orc-itens-erro" role="alert" hidden={!erros.itens}>{erros.itens}</p>
                 </fieldset>
 
-                <div className={`orc__campo${erros.materiais ? ' is-erro' : ''}`}>
-                  <label htmlFor="orc-materiais">{t('Materiais e quantidades')} <span className="orc__req" aria-hidden="true">*</span></label>
+                <div className="orc__campo">
+                  <label htmlFor="orc-obs">{t('Observações')} <span className="orc__opc">{t('(opcional)')}</span></label>
                   <textarea
-                    id="orc-materiais" name="materiais" ref={campoMateriais} value={materiais} rows={4}
-                    onChange={(e) => { setMateriais(e.target.value); limpaErro('materiais') }}
-                    placeholder={t('Ex.: 300 placas ST 12,5 mm, 200 montantes 70 mm, 100 guias 70 mm. Pode colar a lista da obra.')}
-                    required aria-invalid={erros.materiais ? true : undefined}
-                    aria-describedby={erros.materiais ? 'orc-materiais-erro' : 'orc-materiais-dica'}
+                    id="orc-obs" name="observacoes" value={observacoes} rows={3}
+                    onChange={(e) => { setObservacoes(e.target.value); limpaErro('itens') }}
+                    placeholder={t('Ex.: espessura das placas, medida dos perfis, outros produtos ou CD de retirada.')}
                   />
-                  <p className="orc__dica" id="orc-materiais-dica" hidden={!!erros.materiais}>{t('Quanto mais completa a lista, mais rápida e precisa a cotação.')}</p>
-                  <p className="orc__erro" id="orc-materiais-erro" role="alert" hidden={!erros.materiais}>{erros.materiais}</p>
                 </div>
 
                 {/* campo-isca contra robôs: escondido de quem usa a página */}

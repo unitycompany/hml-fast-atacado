@@ -107,7 +107,7 @@ export function Cartao({ p, i, oculto }: { p: Produto; i: number; oculto?: boole
   const linhas = ficha(p.medidas)
   return (
     <article className="dw-card pl-card" id={slugProduto(p.nome)} hidden={oculto} style={{ "--i": i } as CSSProperties}>
-      <a className="dw-card__img g3d" href={pedido} aria-label={t('Pedir orçamento de {p}').replace('{p}', nome)}>
+      <a className="dw-card__img g3d" href={pedido} aria-label={t('Adicionar {p} ao pedido').replace('{p}', nome)}>
         {SO_FOTO && p.img ? <Foto3D src={p.img} /> : p.perfil ? <Perfil3D tipo={p.perfil} /> : p.modelo ? <Modelo3D modelo={p.modelo} /> : p.objeto ? <Objeto3D o={p.objeto} /> : p.img ? <Foto3D src={p.img} /> : null}
       </a>
       <div className="pl-card__corpo">
@@ -123,7 +123,7 @@ export function Cartao({ p, i, oculto }: { p: Produto; i: number; oculto?: boole
             ))}
           </dl>
         )}
-        <a className="pl-card__cta" href={pedido}>{t('Pedir orçamento')}</a>
+        <a className="pl-card__cta" href={pedido}>{t('Adicionar ao pedido')}</a>
       </div>
     </article>
   )

@@ -17,6 +17,3 @@ export function orcamento(contexto?: string, produto?: string): string {
   const s = q.toString()
   return s ? `${ANCORA_ORCAMENTO}?${s}` : ANCORA_ORCAMENTO
 }
-
-/** Motivos da compra, na ordem em que aparecem no formulário. */
-export const MOTIVOS = ['Obra própria', 'Obra de cliente (construtora ou instalador)', 'Revenda', 'Outro'] as const
