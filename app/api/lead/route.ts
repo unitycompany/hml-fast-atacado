@@ -33,9 +33,21 @@ export async function POST(req: Request) {
   const itens = (Array.isArray(corpo.itens) ? corpo.itens : []).slice(0, 60).flatMap((i) => {
     const o = (i ?? {}) as Record<string, unknown>
     const produto = texto(o.produto, 120)
+    // produto exato com as escolhas, ex.: "Guia drywall G48 · Normatizado"
+    const nomeItem = texto(o.nome, 200) || produto
     const unidade = texto(o.unidade, 40)
     const quantidade = Math.max(1, Math.min(999, Math.floor(Number(o.quantidade)) || 1))
-    return produto && (unidade === 'Pallet fechado' || unidade === 'Caixa fechada') ? [{ produto, quantidade, unidade }] : []
+    const especificacao: Record<string, string> = {}
+    if (o.especificacao && typeof o.especificacao === 'object') {
+      for (const [k, v] of Object.entries(o.especificacao as Record<string, unknown>).slice(0, 6)) {
+        const chave = texto(k, 40)
+        const valor = texto(v, 80)
+        if (chave && valor) especificacao[chave] = valor
+      }
+    }
+    return produto && (unidade === 'Pallet fechado' || unidade === 'Caixa fechada')
+      ? [{ produto, nome: nomeItem, especificacao, quantidade, unidade }]
+      : []
   })
   if (nome.length < 2 || digitos.length < 10 || materiais.length < 3) {
     return NextResponse.json({ ok: false, erro: 'campos' }, { status: 422 })

@@ -6,7 +6,7 @@ import { useIdioma } from '@/i18n/contexto'
 import { Certo, Fechar } from './icones'
 import FotoRecortada from './FotoRecortada'
 import { dadosOrcamento, idCta, localCta, slugRastreio, trackLead } from '@/lib/rastreamento'
-import { GRUPOS_PEDIDO, fotoProduto, aoMudarPedido, lerPedido, salvarPedido, textoPedido, unidadeDoProduto, type Item } from '@/lib/pedido'
+import { GRUPOS_PEDIDO, aoMudarPedido, eixosDoProduto, faltando, fotoProduto, juntar, lerPedido, nomeItem, novoItem, salvarPedido, textoPedido, type Item } from '@/lib/pedido'
 
 /** (21) 99288-2282 enquanto digita; guarda só os dígitos para validar. */
 function mascara(valor: string): string {
@@ -81,17 +81,28 @@ export default function Orcamento() {
     return nome.trim()
   }, [])
 
+  /**
+   * Produto sem variação: entra uma vez só. Com variação (medida, espessura…):
+   * cada clique abre uma linha nova para escolher, a não ser que já exista uma
+   * linha desse produto esperando a escolha.
+   */
   const adicionar = useCallback((nome: string) => {
     const produto = nomeBase(nome)
     if (!produto) return
-    setItens((a) => (a.some((i) => i.produto === produto)
-      ? a
-      : [...a, { produto, quantidade: 1, unidade: unidadeDoProduto(produto) }]))
+    const varia = eixosDoProduto(produto).length > 0
+    setItens((a) => {
+      const repete = a.some((i) => i.produto === produto && (!varia || faltando(i).length > 0))
+      return repete ? a : [...a, novoItem(produto)]
+    })
     setErros((e) => (e.itens ? { ...e, itens: undefined } : e))
   }, [nomeBase, setItens])
-  const mudar = (produto: string, dados: Partial<Item>) =>
-    setItens((a) => a.map((i) => (i.produto === produto ? { ...i, ...dados } : i)))
-  const remover = (produto: string) => setItens((a) => a.filter((i) => i.produto !== produto))
+  const mudar = (id: string, dados: Partial<Item>) =>
+    setItens((a) => juntar(a.map((i) => (i.id === id ? { ...i, ...dados } : i))))
+  const escolher = (item: Item, eixo: string, valor: string) => {
+    mudar(item.id, { opcoes: { ...item.opcoes, [eixo]: valor } })
+    setErros((e) => (e.itens ? { ...e, itens: undefined } : e))
+  }
+  const remover = (id: string) => setItens((a) => a.filter((i) => i.id !== id))
 
   const fechar = useCallback(() => {
     setAberto(false)
@@ -166,11 +177,21 @@ export default function Orcamento() {
     if (limpo.length < 2) achados.nome = t('Preencha o seu nome.')
     if (!digitos) achados.telefone = t('Preencha o seu telefone.')
     else if (digitos.length < 10) achados.telefone = t('Telefone incompleto: escreva com o DDD.')
+    const incompleto = itens.find((i) => faltando(i).length)
     if (!itens.length && obs.length < 3) achados.itens = t('Adicione pelo menos um produto ao pedido.')
+    else if (incompleto) {
+      achados.itens = t('Escolha {o} de {p}.')
+        .replace('{o}', faltando(incompleto).map((x) => t(x).toLowerCase()).join(t(' e ')))
+        .replace('{p}', t(incompleto.produto))
+    }
     if (Object.keys(achados).length) {
       setErros(achados)
-      const primeiro = achados.nome ? campoNome : achados.telefone ? campoTelefone : campoEscolha
-      primeiro.current?.focus()
+      if (!achados.nome && !achados.telefone && incompleto) {
+        document.querySelector<HTMLSelectElement>(`[data-item="${incompleto.id}"] select[data-falta]`)?.focus()
+      } else {
+        const primeiro = achados.nome ? campoNome : achados.telefone ? campoTelefone : campoEscolha
+        primeiro.current?.focus()
+      }
       return
     }
     setErros({})
@@ -185,7 +206,8 @@ export default function Orcamento() {
           telefone,
           motivo: 'Revenda', // o site atende só revendedores; mantém o campo que o CRM já usa
           materiais: textoPedido(itens, obs), // nomes e unidades sempre em português
-          itens,
+          // nome = produto exato com as escolhas (ex.: "Guia drywall G48 · Normatizado")
+          itens: itens.map((i) => ({ produto: i.produto, especificacao: i.opcoes, nome: nomeItem(i), quantidade: i.quantidade, unidade: i.unidade })),
           observacoes: obs,
           contexto: contexto.current,
           origem: origem.current,
@@ -273,27 +295,51 @@ export default function Orcamento() {
                   {itens.length ? (
                     <ul className="orc__itens">
                       {itens.map((i) => {
-                        const nomeItem = t(i.produto)
+                        const nomeTela = t(i.produto)
                         const foto = fotoProduto(i.produto)
+                        const eixos = eixosDoProduto(i.produto)
+                        const falta = erros.itens ? faltando(i) : []
                         return (
-                          <li key={i.produto} className="orc__item">
+                          <li key={i.id} className={`orc__item${falta.length ? ' is-erro' : ''}`} data-item={i.id}>
                             <span className="orc__item-foto" aria-hidden="true">
-                              {foto ? <FotoRecortada src={foto} /> : <span>{nomeItem.charAt(0)}</span>}
+                              {foto ? <FotoRecortada src={foto} /> : <span>{nomeTela.charAt(0)}</span>}
                             </span>
                             <div className="orc__item-topo">
-                              <span className="orc__item-nome">{nomeItem}</span>
-                              <button type="button" className="orc__rm" aria-label={t('Remover {p}').replace('{p}', nomeItem)} onClick={() => remover(i.produto)}>
+                              <span className="orc__item-nome">{nomeTela}</span>
+                              <button type="button" className="orc__rm" aria-label={t('Remover {p}').replace('{p}', nomeTela)} onClick={() => remover(i.id)}>
                                 <Fechar />
                               </button>
                             </div>
+                            {eixos.length > 0 && (
+                              <div className="orc__spec">
+                                {eixos.map((e) => (
+                                  e.valores.length === 1 ? (
+                                    <span key={e.rotulo} className="orc__spec-fixo"><small>{t(e.rotulo)}</small>{e.valores[0].rotulo}</span>
+                                  ) : (
+                                    <label key={e.rotulo} className={`orc__spec-campo${falta.includes(e.rotulo) ? ' is-erro' : ''}`}>
+                                      <small>{t(e.rotulo)}</small>
+                                      <select
+                                        value={i.opcoes[e.rotulo] ?? ''}
+                                        data-falta={!i.opcoes[e.rotulo] ? '' : undefined}
+                                        aria-label={`${t(e.rotulo)}: ${nomeTela}`}
+                                        onChange={(ev) => escolher(i, e.rotulo, ev.target.value)}
+                                      >
+                                        <option value="" disabled>{t('Escolha')}</option>
+                                        {e.valores.map((v) => <option key={v.valor} value={v.valor}>{t(v.rotulo)}</option>)}
+                                      </select>
+                                    </label>
+                                  )
+                                ))}
+                              </div>
+                            )}
                             <div className="orc__item-ctrl">
-                              <div className="orc__qtd" role="group" aria-label={t('Quantidade de {p}').replace('{p}', nomeItem)}>
-                                <button type="button" aria-label={t('Diminuir')} disabled={i.quantidade <= 1} onClick={() => mudar(i.produto, { quantidade: i.quantidade - 1 })}>−</button>
+                              <div className="orc__qtd" role="group" aria-label={t('Quantidade de {p}').replace('{p}', nomeTela)}>
+                                <button type="button" aria-label={t('Diminuir')} disabled={i.quantidade <= 1} onClick={() => mudar(i.id, { quantidade: i.quantidade - 1 })}>−</button>
                                 <input
                                   type="text" inputMode="numeric" value={i.quantidade} aria-label={t('Quantidade')}
-                                  onChange={(e) => mudar(i.produto, { quantidade: Math.max(1, Math.min(999, Number(e.target.value.replace(/\D/g, '')) || 1)) })}
+                                  onChange={(e) => mudar(i.id, { quantidade: Math.max(1, Math.min(999, Number(e.target.value.replace(/\D/g, '')) || 1)) })}
                                 />
-                                <button type="button" aria-label={t('Aumentar')} disabled={i.quantidade >= 999} onClick={() => mudar(i.produto, { quantidade: i.quantidade + 1 })}>+</button>
+                                <button type="button" aria-label={t('Aumentar')} disabled={i.quantidade >= 999} onClick={() => mudar(i.id, { quantidade: i.quantidade + 1 })}>+</button>
                               </div>
                               <span className="orc__un">{t(i.unidade === 'Pallet fechado' ? (i.quantidade > 1 ? 'pallets fechados' : 'pallet fechado') : (i.quantidade > 1 ? 'caixas fechadas' : 'caixa fechada'))}</span>
                             </div>
@@ -313,7 +359,7 @@ export default function Orcamento() {
                     {GRUPOS_PEDIDO.map((g) => (
                       <optgroup key={g.titulo} label={t(g.titulo)}>
                         {g.produtos.map((p) => (
-                          <option key={p} value={p} disabled={itens.some((i) => i.produto === p)}>{t(p)}</option>
+                          <option key={p} value={p} disabled={!eixosDoProduto(p).length && itens.some((i) => i.produto === p)}>{t(p)}</option>
                         ))}
                       </optgroup>
                     ))}
