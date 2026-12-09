@@ -304,7 +304,7 @@ export default function Orcamento() {
                     <input
                       id="orc-nome" name="nome" ref={campoNome} value={nome}
                       onChange={(e) => { setNome(e.target.value); limpaErro('nome') }}
-                      type="text" autoComplete="name" placeholder={t('Como podemos te chamar?')} required
+                      type="text" autoComplete="name" placeholder={t('Seu nome')} required
                       aria-invalid={erros.nome ? true : undefined} aria-describedby={erros.nome ? 'orc-nome-erro' : undefined}
                     />
                     <p className="orc__erro" id="orc-nome-erro" role="alert" hidden={!erros.nome}>{erros.nome}</p>
@@ -387,7 +387,7 @@ export default function Orcamento() {
                     id="orc-produto" className="orc__add" ref={campoEscolha} value={escolha} aria-label={t('Escolha um produto')}
                     onChange={(e) => { if (e.target.value) adicionar(e.target.value); setEscolha('') }}
                   >
-                    <option value="">{itens.length ? t('+ Adicionar outro produto') : t('+ Escolha um produto')}</option>
+                    <option value="">{itens.length ? t('Adicionar outro produto') : t('Escolha um produto')}</option>
                     {GRUPOS_PEDIDO.map((g) => (
                       <optgroup key={g.titulo} label={t(g.titulo)}>
                         {g.produtos.map((p) => (

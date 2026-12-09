@@ -59,8 +59,7 @@ const es: Record<string, string> = {
   'Nenhum produto ainda. Escolha abaixo ou use “Adicionar ao pedido” nos cartões do catálogo.':
     'Todavía no hay productos. Elige abajo o usa “Agregar al pedido” en las tarjetas del catálogo.',
   'Escolha um produto': 'Elige un producto',
-  '+ Escolha um produto': '+ Elige un producto',
-  '+ Adicionar outro produto': '+ Agregar otro producto',
+  'Adicionar outro produto': 'Agregar otro producto',
   'Placas Placo': 'Placas Placo',
   'Perfis Max Steel': 'Perfiles Max Steel',
   'Observações': 'Observaciones',
@@ -88,7 +87,7 @@ const es: Record<string, string> = {
   'O nosso time de atacado vai analisar a sua lista e entrar em contato pelo telefone informado. Não é preciso enviar de novo: é só aguardar o nosso retorno.':
     'Nuestro equipo de venta mayorista analizará tu lista y se pondrá en contacto por el teléfono indicado. No hace falta enviarlo de nuevo: solo espera nuestra respuesta.',
   'Nome': 'Nombre',
-  'Como podemos te chamar?': '¿Cómo te llamamos?',
+  'Seu nome': 'Tu nombre',
   'Telefone com DDD': 'Teléfono con código de área',
   'Preencha o seu nome.': 'Completa tu nombre.',
   'Preencha o seu telefone.': 'Completa tu teléfono.',
