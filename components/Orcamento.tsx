@@ -208,7 +208,8 @@ export default function Orcamento() {
     if (!digitos) achados.telefone = t('Preencha o seu telefone.')
     else if (digitos.length < 10) achados.telefone = t('Telefone incompleto: escreva com o DDD.')
     const incompleto = itens.find((i) => faltando(i).length)
-    if (!itens.length && obs.length < 3) achados.itens = t('Adicione pelo menos um produto ao pedido.')
+    // a lista é obrigatória: observação sozinha não basta
+    if (!itens.length) achados.itens = t('Adicione pelo menos um produto ao pedido.')
     else if (incompleto) {
       achados.itens = t('Escolha {o} de {p}.')
         .replace('{o}', faltando(incompleto).map((x) => t(x).toLowerCase()).join(t(' e ')))
@@ -403,7 +404,7 @@ export default function Orcamento() {
                   <label htmlFor="orc-obs">{t('Observações')} <span className="orc__opc">{t('(opcional)')}</span></label>
                   <textarea
                     id="orc-obs" name="observacoes" value={observacoes} rows={3}
-                    onChange={(e) => { setObservacoes(e.target.value); limpaErro('itens') }}
+                    onChange={(e) => setObservacoes(e.target.value)}
                     placeholder={t('Ex.: espessura das placas, medida dos perfis, outros produtos ou CD de retirada.')}
                   />
                 </div>

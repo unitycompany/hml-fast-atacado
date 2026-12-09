@@ -49,7 +49,8 @@ export async function POST(req: Request) {
       ? [{ produto, nome: nomeItem, especificacao, quantidade, unidade }]
       : []
   })
-  if (nome.length < 2 || digitos.length < 10 || materiais.length < 3) {
+  // sem ao menos um produto na lista o pedido não entra (observação sozinha não basta)
+  if (nome.length < 2 || digitos.length < 10 || materiais.length < 3 || !itens.length) {
     return NextResponse.json({ ok: false, erro: 'campos' }, { status: 422 })
   }
 
