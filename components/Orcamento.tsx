@@ -167,8 +167,38 @@ export default function Orcamento() {
     return () => document.removeEventListener('keydown', aoTeclar)
   }, [aberto, fechar])
 
-  async function enviar(e: React.FormEvent<HTMLFormElement>) {
+  /*
+   * Envio e rastreamento.
+   * O GTM tem tags de conversão (Meta, GA4, Google Ads) no acionador nativo
+   * "Envio de formulário" (gtm.formSubmit), que dispara a cada evento `submit`
+   * do <form>, válido ou não. Para não gerar conversão falsa, o botão não é
+   * type="submit": o clique (ou Enter) só valida e envia para /api/lead. O
+   * `submit` nativo é disparado uma única vez, depois que o pedido foi aceito,
+   * com os campos ainda preenchidos (os cookies de lead do GTM leem dali).
+   */
+  const formulario = useRef<HTMLFormElement>(null)
+
+  function aoSubmeter(e: React.FormEvent<HTMLFormElement>) {
+    // só o submit disparado por confirmarSubmit chega aqui; nada é enviado por este caminho
     e.preventDefault()
+  }
+
+  function confirmarSubmit() {
+    const f = formulario.current
+    if (!f) return
+    if (typeof f.requestSubmit === 'function') f.requestSubmit()
+    else f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+  }
+
+  function aoTeclarNoForm(e: React.KeyboardEvent<HTMLFormElement>) {
+    // Enter num campo de texto envia, como num formulário comum
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') {
+      e.preventDefault()
+      void enviar()
+    }
+  }
+
+  async function enviar() {
     if (etapa === 'enviando') return
     const limpo = nome.trim()
     const digitos = telefone.replace(/\D/g, '')
@@ -220,6 +250,8 @@ export default function Orcamento() {
       })
       if (!r.ok) throw new Error(String(r.status))
       const qtd = itens.length
+      // pedido aceito: agora sim o "Envio de formulário" do GTM (antes de limpar os campos)
+      confirmarSubmit()
       setEtapa('ok')
       setNome('')
       setTelefone('')
@@ -265,7 +297,7 @@ export default function Orcamento() {
               <p className="orc__sub">{t('Escolha os produtos e as quantidades em pallet fechado ou caixa fechada. O nosso time de atacado monta a cotação para revenda e retorna pelo telefone informado.')}</p>
 
               {/* id fixo: é por ele que o GTM identifica este formulário */}
-              <form id="contactForm" name="contactForm" onSubmit={enviar} noValidate>
+              <form id="contactForm" name="contactForm" ref={formulario} onSubmit={aoSubmeter} onKeyDown={aoTeclarNoForm} noValidate>
                 <div className="orc__duplo">
                   <div className={`orc__campo${erros.nome ? ' is-erro' : ''}`}>
                     <label htmlFor="orc-nome">{t('Nome')} <span className="orc__req" aria-hidden="true">*</span></label>
@@ -382,7 +414,7 @@ export default function Orcamento() {
                   <input id="orc-site" name="site" type="text" tabIndex={-1} autoComplete="off" value={isca} onChange={(e) => setIsca(e.target.value)} />
                 </div>
 
-                <button type="submit" className="btn orc__enviar" id="orc-enviar" disabled={etapa === 'enviando'}>
+                <button type="button" className="btn orc__enviar" id="orc-enviar" disabled={etapa === 'enviando'} onClick={() => void enviar()}>
                   {etapa === 'enviando' ? t('Enviando…') : t('Enviar pedido de cotação')}
                 </button>
 

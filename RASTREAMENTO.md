@@ -52,7 +52,19 @@ Para separar atacado de institucional nos relatórios: filtrar por hostname / `p
 | `phone_click` | clique em link `tel:` | `click_url`, `click_label`, `click_type`, `page_url` |
 | `consent_default` / `consent_update` | estado do consentimento | `consent` |
 
-`motivo`: `obra_propria`, `obra_de_cliente_construtora_ou_instalador`, `revenda`, `outro`.
+`motivo`: sempre `revenda` (o site atende só revendedores; a pergunta saiu do formulário em 09/12/2026).
+`itens`: quantos produtos o pedido tinha.
+
+### "Envio de formulário" do GTM (`gtm.formSubmit`)
+
+O container tem tags de conversão no acionador nativo **Envio de formulário**, que escuta o evento `submit` do `<form>`.
+Para ele não disparar em tentativa inválida (conversão falsa), o botão do formulário **não é `type="submit"`**:
+o clique (ou Enter) só valida e envia para `/api/lead`. O `submit` nativo do `#contactForm` acontece **uma única vez,
+depois que o pedido foi aceito**, ainda com nome e telefone preenchidos (as variáveis `lead_name`/`lead_telephone` leem dali).
+Ver `confirmarSubmit` em `components/Orcamento.tsx`. Não voltar o botão para `type="submit"`.
+
+Recomendado no container: trocar o acionador dessas tags por "Evento personalizado = `generate_lead`" com `form_name = atacado`,
+que é o evento oficial de lead confirmado.
 Nenhum dado pessoal (nome, telefone, lista de materiais) vai para o dataLayer.
 
 ## De-para (dezembro/2026)
