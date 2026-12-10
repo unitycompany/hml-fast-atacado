@@ -2,8 +2,6 @@
 
 import {
   ATALHOS,
-  PLACO_GRUPOS,
-  CDS,
 } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
 import { useConteudo } from './ConteudoCms'
@@ -16,6 +14,7 @@ import type { CmsBanner } from '@/lib/cms'
 
 export function Hero({ bannerCms }: { bannerCms?: CmsBanner | null }) {
   const { t } = useIdioma()
+  const { cds: CDS, itens } = useConteudo()
   return (
     <section className="hero">
       <BannerAtacado cms={bannerCms} />
@@ -25,7 +24,7 @@ export function Hero({ bannerCms }: { bannerCms?: CmsBanner | null }) {
           {ATALHOS.map((a) => {
             // contagens tiradas do próprio catálogo
             const apoio =
-              a.href === '#placo' ? t('{n} placas Placo').replace('{n}', String(PLACO_GRUPOS.reduce((n, g) => n + g.produtos.length, 0)))
+              a.href === '#placo' ? t('{n} placas Placo').replace('{n}', String(itens.filter((x) => x.cat === 'placas').length))
               : a.href === '#cds' ? t('{n} Centros de Distribuição no Brasil').replace('{n}', String(CDS.length))
               : t(a.apoio)
             return (

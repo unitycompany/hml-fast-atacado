@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { CDS, PROCESSO } from '@/content/catalogo'
+import { useConteudo } from './ConteudoCms'
 import { useIdioma } from '@/i18n/contexto'
 import { Seta } from './icones'
 
@@ -15,6 +15,9 @@ import { Seta } from './icones'
  */
 export default function ComoComprar() {
   const { t, orc } = useIdioma()
+  const c = useConteudo().comprar
+  // quatro passos fixos: cada um tem a sua ilustração
+  const PROCESSO = [1, 2, 3, 4].map((n) => ({ titulo: c[`passo${n}_titulo`], texto: c[`passo${n}_texto`] }))
   const raiz = useRef<HTMLOListElement>(null)
   const [atual, setAtual] = useState(0)
   const total = PROCESSO.length
@@ -71,16 +74,16 @@ export default function ComoComprar() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <span className="eyebrow">{t('Como comprar no atacado')}</span>
-            <h2 className="h2">{t('Do orçamento à obra em quatro passos')}</h2>
+            <span className="eyebrow">{t(c.eyebrow)}</span>
+            <h2 className="h2">{t(c.titulo)}</h2>
           </div>
-          <p className="lead">{t('Um time dedicado ao atacado acompanha o seu pedido do primeiro contato até o material sair do CD.')}</p>
+          <p className="lead">{t(c.lead)}</p>
         </div>
 
         {/* indicador de passos (só no celular) */}
         <div className="tl-passos" style={{ '--a': atual / (total - 1) } as CSSProperties} aria-hidden="true">
           {PROCESSO.map((p, i) => (
-            <button type="button" tabIndex={-1} key={p.titulo} className={i <= atual ? 'is-on' : ''} onClick={() => irPara(i)}>
+            <button type="button" tabIndex={-1} key={i} className={i <= atual ? 'is-on' : ''} onClick={() => irPara(i)}>
               {String(i + 1).padStart(2, '0')}
             </button>
           ))}
@@ -89,7 +92,7 @@ export default function ComoComprar() {
         <ol className="tl" ref={raiz} onScroll={aoRolar}>
           <li className="tl__prog" role="presentation" aria-hidden="true" />
           {PROCESSO.map((p, i) => (
-            <li className={`tl__item ${i % 2 ? 'is-dir' : 'is-esq'}`} key={p.titulo}>
+            <li className={`tl__item ${i % 2 ? 'is-dir' : 'is-esq'}`} key={i}>
               <span className="tl__ponto" aria-hidden="true" />
               <article className="tl__card">
                 <figure className="tl__ilustra" aria-hidden="true">{ilustras[i]}</figure>
@@ -114,9 +117,9 @@ export default function ComoComprar() {
         </div>
 
         <div className="cc__fim">
-          <p>{t('Comece agora: envie sua lista e receba a cotação do atacado.')}</p>
+          <p>{t(c.fim_texto)}</p>
           <a className="btn btn--light" href={orc('Como comprar: enviar lista')}>
-            {t('Enviar minha lista')}
+            {t(c.fim_botao)}
           </a>
         </div>
       </div>
@@ -171,6 +174,7 @@ function Pedido() {
 
 function Retirada() {
   const { t } = useIdioma()
+  const CDS = useConteudo().cds
   return (
     <div className="il il--cds">
       <div className="il__cab"><b>{t('Centros de Distribuição')}</b></div>

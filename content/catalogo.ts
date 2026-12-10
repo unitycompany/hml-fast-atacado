@@ -361,7 +361,7 @@ export const VERTEX_TECNICO: { titulo: string; linhas: [string, string, string][
 ]
 
 /** Busca no Google Maps por CD. Trocar por endereço exato quando o cliente mandar. */
-function mapa(busca: string): string {
+export function mapa(busca: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busca)}`
 }
 

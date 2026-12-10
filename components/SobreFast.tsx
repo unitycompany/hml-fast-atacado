@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { CDS } from '@/content/catalogo'
 import { useConteudo } from './ConteudoCms'
 import { useIdioma } from '@/i18n/contexto'
 import { Deposito, Pessoas, Seta } from './icones'
@@ -22,7 +21,7 @@ const UF: Record<string, string> = { 'São Paulo': 'SP', Bahia: 'BA', 'Santa Cat
 
 export default function SobreFast() {
   const { t, orc } = useIdioma()
-  const c = useConteudo().sobre
+  const { sobre: c, cds: CDS } = useConteudo()
   const raiz = useRef<HTMLElement>(null)
   const trilho = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(0)
@@ -132,7 +131,7 @@ export default function SobreFast() {
               <p className="sb-num__rot">{t(c.cds_texto)}</p>
               <ul className="sb-cds">
                 {CDS.map((c) => (
-                  <li key={c.cidade}><span>{c.cidade}</span><b>{UF[c.uf] ?? c.uf}</b></li>
+                  <li key={c.cidade}><span>{c.cidade}</span><b>{c.sigla || UF[c.uf] || c.uf}</b></li>
                 ))}
               </ul>
             </article>

@@ -3,7 +3,8 @@
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import type * as Leaflet from 'leaflet'
-import { CDS } from '@/content/catalogo'
+import type { CdPronto } from '@/content/editavel'
+import { useConteudo } from './ConteudoCms'
 import { orcamento } from '@/content/orcamento'
 import { useIdioma } from '@/i18n/contexto'
 import { Chevron, Local, Seta } from './icones'
@@ -22,7 +23,7 @@ import { Chevron, Local, Seta } from './icones'
  * trocar por um provedor com chave, ex.: MapTiler).
  */
 
-type Cd = (typeof CDS)[number]
+type Cd = CdPronto
 type Origem = { cidade: string; uf: string; lat: number; lng: number; exata: boolean; cep: string }
 
 // capitais (lat, lng): referência quando o CEP não traz coordenadas
@@ -75,6 +76,7 @@ const pinHtml = (cd: Cd) =>
   `<em><b>${cd.sigla}</b>${cd.cidade}</em></span>`
 
 export default function CentrosDistribuicao() {
+  const { cds: CDS, cdsTextos: textos } = useConteudo()
   const { t } = useIdioma()
   // o mapa é montado uma vez só; os efeitos do mapa leem o `t` atual por ref
   const tRef = useRef(t)
@@ -222,10 +224,10 @@ export default function CentrosDistribuicao() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <span className="eyebrow">{t('Logística nacional')}</span>
-            <h2 className="h2">{t('Encontre o Centro de Distribuição mais perto da sua obra')}</h2>
+            <span className="eyebrow">{t(textos.eyebrow)}</span>
+            <h2 className="h2">{t(textos.titulo)}</h2>
           </div>
-          <p className="lead">{t('Distribuidora de drywall e steel frame com {n} Centros de Distribuição no Sudeste, Sul e Nordeste. Digite o CEP e veja onde comprar drywall mais perto da sua obra.').replace('{n}', String(CDS.length))}</p>
+          <p className="lead">{t(textos.lead).replace('{n}', String(CDS.length))}</p>
         </div>
 
         <div className="cdx__palco">
