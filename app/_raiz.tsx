@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { DM_Sans, Manrope, Urbanist } from 'next/font/google'
 import './globals.css'
 import type { Idioma } from '@/i18n'
-import { GTM_HEAD_SCRIPT } from '@/lib/gtm'
+import { gtmHeadScript, idDoGtm } from '@/lib/gtm'
+import { siteDoCms } from '@/lib/cms'
 import Rastreamento from '@/components/Rastreamento'
 import AvisoCookies from '@/components/AvisoCookies'
 
@@ -64,13 +65,15 @@ export const metadataEs: Metadata = {
 }
 metadataPt.alternates = { canonical: '/', languages: { 'pt-BR': '/', es: '/es' } }
 
-/** <html> das duas rotas (cada idioma tem o próprio layout raiz, para o lang sair certo no HTML) */
-export function Raiz({ idioma, children }: { idioma: Idioma; children: React.ReactNode }) {
+/** <html> das duas rotas (cada idioma tem o próprio layout raiz, para o lang sair certo no HTML).
+    O ID do GTM vem do CMS FAST (Integrações); sem ele, vale o GTM_ID de lib/gtm.ts. */
+export async function Raiz({ idioma, children }: { idioma: Idioma; children: React.ReactNode }) {
+  const gtm = idDoGtm((await siteDoCms())?.tracking.google_tag)
   return (
     <html lang={idioma === 'es' ? 'es' : 'pt-BR'} className={`${urbanist.variable} ${dmSans.variable} ${manrope.variable}`}>
       <head>
         {/* Google Tag Manager — instalado só aqui, vale para todas as páginas (ver lib/gtm.ts) */}
-        <script id="gtm-head" dangerouslySetInnerHTML={{ __html: GTM_HEAD_SCRIPT }} />
+        <script id="gtm-head" dangerouslySetInnerHTML={{ __html: gtmHeadScript(gtm) }} />
       </head>
       <body>
         {children}

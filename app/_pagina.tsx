@@ -13,15 +13,18 @@ import {
   SobreFast,
 } from '@/components/Secoes'
 
-/** a página inteira; as rotas / e /es só escolhem o idioma */
-export default function Pagina({ idioma }: { idioma: Idioma }) {
+import { siteDoCms } from '@/lib/cms'
+
+/** a página inteira; as rotas / e /es só escolhem o idioma. O banner em português vem do CMS FAST. */
+export default async function Pagina({ idioma }: { idioma: Idioma }) {
+  const cms = idioma === 'pt' ? await siteDoCms() : null
   return (
     <IdiomaProvider idioma={idioma}>
       <a className="skip" href="#conteudo">{traduzir(idioma, 'Pular para o conteúdo')}</a>
       <Header />
       <main id="conteudo">
         <div id="top" />
-        <Hero />
+        <Hero bannerCms={cms?.banner} />
         <Produtos />
         <ComoComprar />
         <SobreFast />

@@ -11,12 +11,13 @@ import ProdutosSecao from './ProdutosSecao'
 import FichaPerfis from './FichaPerfis'
 import Marcas from './Marcas'
 import { IconeSeta } from './ui'
+import type { CmsBanner } from '@/lib/cms'
 
-export function Hero() {
+export function Hero({ bannerCms }: { bannerCms?: CmsBanner | null }) {
   const { t } = useIdioma()
   return (
     <section className="hero">
-      <BannerAtacado />
+      <BannerAtacado cms={bannerCms} />
 
       <div className="wrap">
         <nav className="cats" data-cta-local="indice_catalogo" aria-label={t('Índice do catálogo')}>

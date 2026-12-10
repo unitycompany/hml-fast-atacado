@@ -1745,6 +1745,11 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
 .bn__cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* celular: botão da arte vertical (900×1600) */
 @media (max-width: 759px) { .bn__cta { left: 5.8%; top: 64%; width: 88.4%; height: 5.6%; border-radius: 3vw; } }
+/* arte vinda do CMS (computador): o desenho pode mudar, então o banner inteiro é o link */
+@media (min-width: 760px) {
+  .bn__cta--inteiro { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  .bn__cta--inteiro:hover { box-shadow: none; }
+}
 
 /* ============ Clique: "aperto" curto em botões, links e cartões (components/Toque.tsx) ============ */
 @media (prefers-reduced-motion: no-preference) {
