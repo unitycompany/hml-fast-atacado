@@ -1,14 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import {
-  COMPLEMENTOS,
-  PERFIS_MAXSTEEL,
-  PLACO_GRUPOS,
-  VERTEX_ACESSORIOS,
-  slugProduto,
-  type Produto,
-} from '@/content/catalogo'
+import { slugProduto } from '@/content/catalogo'
+import { CATEGORIAS } from '@/content/editavel'
+import { useConteudo } from './ConteudoCms'
 import { CardPlaca } from './PlacoSecao'
 import { Cartao } from './Grade3D'
 import { useIdioma } from '@/i18n/contexto'
@@ -25,26 +20,15 @@ import { Seta } from './icones'
  * - A vitrine do topo ("fast:mostrar-produto") troca para a categoria do
  *   produto e, no celular, já deixa o cartão à vista antes do voo.
  */
-type Categoria = { id: string; ancora: string; rotulo: string; apoio: string; produtos: Produto[] }
-
-const CATEGORIAS: Categoria[] = [
-  {
-    id: 'placas', ancora: '#placo', rotulo: 'Placas Placo',
-    apoio: 'Placa de drywall para parede, forro e fachada: todas as linhas Placo (ST, RU, RF, Performa e Glasroc X) nos nossos Centros de Distribuição.',
-    produtos: PLACO_GRUPOS.flatMap((g) => g.produtos),
-  },
-  { id: 'perfis', ancora: '#perfis', rotulo: 'Perfis Max Steel', apoio: PERFIS_MAXSTEEL.apoio, produtos: PERFIS_MAXSTEEL.produtos },
-  { id: 'vertex', ancora: '#vertex', rotulo: 'Acabamento Vertex', apoio: VERTEX_ACESSORIOS.apoio, produtos: VERTEX_ACESSORIOS.produtos },
-  { id: 'massas', ancora: '#complementos', rotulo: 'Massas e fitas', apoio: COMPLEMENTOS[0].apoio, produtos: COMPLEMENTOS[0].produtos },
-  { id: 'isolamento', ancora: '#isolamento', rotulo: 'Isolamento', apoio: COMPLEMENTOS[1].apoio, produtos: COMPLEMENTOS[1].produtos },
-]
-
-const TODOS = CATEGORIAS.flatMap((c) => c.produtos.map((p) => ({ p, cat: c.id, placa: c.id === 'placas' })))
-const CAT_DO_ID = new Map(TODOS.map((x) => [slugProduto(x.p.nome), x.cat]))
+/* Produtos e textos das categorias vêm do CMS FAST (content/editavel.ts), com o código como padrão. */
 const CAT_DA_ANCORA = new Map(CATEGORIAS.map((c) => [c.ancora, c.id]))
 
 export default function ProdutosSecao() {
   const { t } = useIdioma()
+  const { produtos: conteudo, itens: TODOS } = useConteudo()
+  const catDoId = useRef(new Map<string, string>())
+  catDoId.current = new Map(TODOS.map((x) => [slugProduto(x.p.nome), x.cat]))
+  const porCategoria = (id: string) => TODOS.filter((x) => x.cat === id).length
   const [filtro, setFiltro] = useState<string>('placas')
   const [atual, setAtual] = useState(0)
   const trilho = useRef<HTMLDivElement>(null)
@@ -54,7 +38,7 @@ export default function ProdutosSecao() {
     let t = 0
     const mostrar = (ev: Event) => {
       const id = (ev as CustomEvent<string>).detail
-      const cat = id ? CAT_DO_ID.get(id) : undefined
+      const cat = id ? catDoId.current.get(id) : undefined
       if (cat) setFiltro((f) => (f === 'todos' ? f : cat))
       window.clearTimeout(t)
       t = window.setTimeout(() => {
@@ -102,7 +86,7 @@ export default function ProdutosSecao() {
   const visiveis = TODOS.filter((x) => filtro === 'todos' || x.cat === filtro)
   const apoio = t(filtro === 'todos'
     ? 'Placas, perfis, acabamento, massas, fitas e isolamento: tudo o que a obra a seco precisa, em volume.'
-    : CATEGORIAS.find((c) => c.id === filtro)?.apoio ?? '')
+    : conteudo[`apoio_${filtro}`] ?? '')
 
   function cartoes() {
     return Array.from(trilho.current?.querySelectorAll<HTMLElement>('.pl-card:not([hidden])') ?? [])
@@ -125,7 +109,7 @@ export default function ProdutosSecao() {
       <div className="pl-filtros pr-filtros" role="group" aria-label={t('Filtrar produtos por categoria')}>
         {CATEGORIAS.map((c) => (
           <button key={c.id} type="button" aria-pressed={filtro === c.id} onClick={() => setFiltro(c.id)}>
-            {t(c.rotulo)} <span>{c.produtos.length}</span>
+            {t(c.rotulo)} <span>{porCategoria(c.id)}</span>
           </button>
         ))}
         <button type="button" aria-pressed={filtro === 'todos'} onClick={() => setFiltro('todos')}>
@@ -137,9 +121,10 @@ export default function ProdutosSecao() {
       <div className="pl-grade" ref={trilho} onScroll={aoRolar} aria-label={t('Produtos do atacado')}>
         {TODOS.map((x, i) => {
           const oculto = filtro !== 'todos' && x.cat !== filtro
-          return x.placa
-            ? <CardPlaca key={x.p.nome} p={x.p} oculto={oculto} i={i} />
-            : <Cartao key={x.p.nome} p={x.p} oculto={oculto} i={i} />
+          // placa com desenho 3D usa o cartão de placa; produto com foto nova ou novo usa o cartão comum
+          return x.p.placa
+            ? <CardPlaca key={x.p.nome + i} p={x.p} oculto={oculto} i={i} />
+            : <Cartao key={x.p.nome + i} p={x.p} oculto={oculto} i={i} />
         })}
       </div>
 

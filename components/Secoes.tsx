@@ -6,6 +6,7 @@ import {
   CDS,
 } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
+import { useConteudo } from './ConteudoCms'
 import BannerAtacado from './BannerAtacado'
 import ProdutosSecao from './ProdutosSecao'
 import FichaPerfis from './FichaPerfis'
@@ -52,16 +53,17 @@ export function Hero({ bannerCms }: { bannerCms?: CmsBanner | null }) {
 
 export function Produtos() {
   const { t, orc } = useIdioma()
+  const c = useConteudo().produtos
   return (
     <>
       <section className="section section--tint" id="produtos">
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="eyebrow">{t('Produtos do atacado')}</span>
-              <h2 className="h2">{t('Placas de drywall, perfis e complementos no atacado')}</h2>
+              <span className="eyebrow">{t(c.eyebrow)}</span>
+              <h2 className="h2">{t(c.titulo)}</h2>
             </div>
-            <p className="lead">{t('Placas de gesso acartonado, guia e montante para drywall, perfis para steel frame, massa, fita telada, lã de vidro e lã de rocha. Escolha a categoria e peça a sua cotação.')}</p>
+            <p className="lead">{t(c.lead)}</p>
           </div>
 
           <ProdutosSecao />
@@ -71,15 +73,15 @@ export function Produtos() {
         <div className="dw-cta">
           <div className="dw-cta__in wrap">
             <div>
-              <span className="dw-cta__selo">{t('Atacado Fast')}</span>
-              <h3>{t('Precisa de volume para a obra inteira?')}</h3>
-              <p>{t('Fale com o time do atacado e receba condições comerciais para o seu projeto.')}</p>
+              <span className="dw-cta__selo">{t(c.faixa_selo)}</span>
+              <h3>{t(c.faixa_titulo)}</h3>
+              <p>{t(c.faixa_texto)}</p>
             </div>
             <a
               className="btn btn--light"
               href={orc('Faixa: volume para a obra inteira')}
             >
-              {t('Falar com o atacado')}
+              {t(c.faixa_botao)}
             </a>
           </div>
         </div>

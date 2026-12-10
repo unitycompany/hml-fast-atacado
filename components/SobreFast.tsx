@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ALCANCE, CDS } from '@/content/catalogo'
+import { CDS } from '@/content/catalogo'
+import { useConteudo } from './ConteudoCms'
 import { useIdioma } from '@/i18n/contexto'
 import { Deposito, Pessoas, Seta } from './icones'
 
@@ -21,6 +22,7 @@ const UF: Record<string, string> = { 'São Paulo': 'SP', Bahia: 'BA', 'Santa Cat
 
 export default function SobreFast() {
   const { t, orc } = useIdioma()
+  const c = useConteudo().sobre
   const raiz = useRef<HTMLElement>(null)
   const trilho = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(0)
@@ -72,8 +74,11 @@ export default function SobreFast() {
     if (el && ss[i]) el.scrollTo({ left: ss[i].offsetLeft - ss[0].offsetLeft, behavior: 'smooth' })
   }
 
-  const clientes = Number(ALCANCE.numero.replace(/\D/g, ''))
-  const pre = ALCANCE.numero.replace(/\d.*/, '')
+  // números que contam ao aparecer: "+820" vira prefixo "+" e fim 820; sem número, só mostra o texto
+  const contagem = (texto: string) => {
+    const m = texto.match(/^(\D*)(\d+)$/)
+    return m ? { 'data-fim': Number(m[2]), 'data-pre': m[1] } : {}
+  }
   const st = (i: number) => ({ '--d': `${i * 90}ms` }) as CSSProperties
 
   return (
@@ -81,23 +86,23 @@ export default function SobreFast() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <span className="eyebrow">{t('Sobre a Fast')}</span>
-            <h2 className="h2">{t('Quem está por trás do seu fornecimento')}</h2>
+            <span className="eyebrow">{t(c.eyebrow)}</span>
+            <h2 className="h2">{t(c.titulo)}</h2>
           </div>
-          <p className="lead">{t('No atacado, sua empresa compra de quem vive a obra seca todos os dias: marca forte, fábrica própria, estoque no país todo e suporte técnico.')}</p>
+          <p className="lead">{t(c.lead)}</p>
         </div>
 
         <div className="sb-bento" ref={trilho} onScroll={aoRolar}>
           {/* fachada: apresentação + volume vendido por mês */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--hero" style={st(0)}>
-            <img src="/img/sobre-fachada.webp" alt={t('Fachada de uma loja Fast Sistemas Construtivos')} width={1080} height={979} loading="lazy" />
+            <img src={c.fachada_foto.url} alt={t(c.fachada_foto.alt)} width={1080} height={979} loading="lazy" />
             <div className="sb-foto__txt">
-              <h3>{t('Pioneira em sistemas construtivos a seco no Brasil.')}</h3>
+              <h3>{t(c.fachada_titulo)}</h3>
               {/* volume médio mensal de 2026 (varejo + atacado, dez/2026 parcial):
                   13,8 mi m² de placas e 4,54 mi perfis no ano ÷ 12 meses */}
               <ul className="sb-vol">
-                <li><b>{t('+1,1 mi m²')}</b><span>{t('de placas vendidas por mês')}</span></li>
-                <li><b>{t('+370 mil')}</b><span>{t('perfis vendidos por mês')}</span></li>
+                <li><b>{t(c.volume1_numero)}</b><span>{t(c.volume1_texto)}</span></li>
+                <li><b>{t(c.volume2_numero)}</b><span>{t(c.volume2_texto)}</span></li>
               </ul>
             </div>
           </article>
@@ -109,11 +114,11 @@ export default function SobreFast() {
                 <span className="sb-num__ic" aria-hidden="true">
                   <Pessoas />
                 </span>
-                <span className="sb-rot">{t('Alcance')}</span>
+                <span className="sb-rot">{t(c.clientes_rotulo)}</span>
               </div>
-              <strong className="sb-num" data-fim={clientes} data-pre={pre}>{ALCANCE.numero}</strong>
-              <p className="sb-num__rot">{t('Clientes atendidos no Brasil')}</p>
-              <p className="sb-num__pe"><i aria-hidden="true" />{t('Cotação feita pelo nosso time de atacado')}</p>
+              <strong className="sb-num" {...contagem(c.clientes_numero)}>{c.clientes_numero}</strong>
+              <p className="sb-num__rot">{t(c.clientes_texto)}</p>
+              <p className="sb-num__pe"><i aria-hidden="true" />{t(c.clientes_rodape)}</p>
             </article>
 
             <article className="sb-bloco sb-bloco--num sb-bloco--escuro" style={st(2)}>
@@ -121,10 +126,10 @@ export default function SobreFast() {
                 <span className="sb-num__ic" aria-hidden="true">
                   <Deposito />
                 </span>
-                <span className="sb-rot">{t('Logística nacional')}</span>
+                <span className="sb-rot">{t(c.cds_rotulo)}</span>
               </div>
               <strong className="sb-num" data-fim={CDS.length}>{CDS.length}</strong>
-              <p className="sb-num__rot">{t('Centros de Distribuição')}</p>
+              <p className="sb-num__rot">{t(c.cds_texto)}</p>
               <ul className="sb-cds">
                 {CDS.map((c) => (
                   <li key={c.cidade}><span>{c.cidade}</span><b>{UF[c.uf] ?? c.uf}</b></li>
@@ -135,28 +140,28 @@ export default function SobreFast() {
 
           {/* rede */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--loja" style={st(3)}>
-            <img src="/img/sobre-loja.webp" alt={t('Loja Fast com fachada de drywall, steel frame e ferramentas')} width={1360} height={752} loading="lazy" />
+            <img src={c.loja_foto.url} alt={t(c.loja_foto.alt)} width={1360} height={752} loading="lazy" />
             <div className="sb-foto__txt">
-              <h3><strong className="sb-num sb-num--claro" data-fim={45} data-pre="+">+45</strong> {t('unidades em 16 estados')}</h3>
+              <h3><strong className="sb-num sb-num--claro" {...contagem(c.loja_numero)}>{c.loja_numero}</strong> {t(c.loja_texto)}</h3>
             </div>
           </article>
 
           {/* fábrica */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--fabrica" style={st(4)}>
-            <img src="/img/sobre-fabrica.webp" alt={t('Linha de perfiladeiras da fábrica de perfis Max Steel')} width={1400} height={1050} loading="lazy" />
+            <img src={c.fabrica_foto.url} alt={t(c.fabrica_foto.alt)} width={1400} height={1050} loading="lazy" />
             <div className="sb-foto__txt">
               <span className="sb-logo"><img src="/marcas/max-steel.png" alt="Max Steel" width={896} height={293} loading="lazy" /></span>
-              <h3>{t('Perfis de fábrica própria')}</h3>
-              <p>{t('A Max Steel produz os perfis de drywall e steel frame com aço nacional, 100% normatizados.')}</p>
+              <h3>{t(c.fabrica_titulo)}</h3>
+              <p>{t(c.fabrica_texto)}</p>
             </div>
           </article>
 
           {/* time */}
           <article className="sb-slide sb-bloco sb-foto sb-bloco--rede" style={st(5)}>
-            <img src="/img/sobre-rede.webp" alt={t('Convenção da rede Fast com franqueados e equipe')} width={1400} height={1053} loading="lazy" />
+            <img src={c.time_foto.url} alt={t(c.time_foto.alt)} width={1400} height={1053} loading="lazy" />
             <div className="sb-foto__txt">
-              <h3>{t('Um time que entende de obra seca')}</h3>
-              <p>{t('Orientação para especificar o material certo para cada projeto.')}</p>
+              <h3>{t(c.time_titulo)}</h3>
+              <p>{t(c.time_texto)}</p>
             </div>
           </article>
         </div>
@@ -174,11 +179,11 @@ export default function SobreFast() {
 
         <div className="sb-cta">
           <div>
-            <h3>{t('Compre direto de quem é referência em construção a seco.')}</h3>
-            <p>{t('Mande a lista da obra e o nosso time de atacado entra em contato com a cotação.')}</p>
+            <h3>{t(c.cta_titulo)}</h3>
+            <p>{t(c.cta_texto)}</p>
           </div>
           <div className="sb-cta__bts">
-            <a className="btn" href={orc('Sobre a Fast')}>{t('Cotar no atacado')}</a>
+            <a className="btn" href={orc('Sobre a Fast')}>{t(c.cta_botao)}</a>
             <a className="btn btn--ghost" href="#produtos">{t('Ver produtos')}</a>
           </div>
         </div>

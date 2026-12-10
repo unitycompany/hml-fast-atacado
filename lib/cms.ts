@@ -24,6 +24,7 @@ export type CmsSite = {
 }
 export type CmsArtigoResumo = { title: string; slug: string; summary: string; published_at: string; updated_at: string }
 export type CmsArtigo = CmsArtigoResumo & { body: string }
+export type CmsPagina = import('@/content/editavel').CmsPagina
 
 async function buscar<T>(caminho: string): Promise<T | null> {
   if (!API || !DOMINIO) return null
@@ -46,6 +47,11 @@ async function buscar<T>(caminho: string): Promise<T | null> {
 /** Nome, banner e IDs de rastreamento cadastrados no CMS. */
 export function siteDoCms() {
   return buscar<CmsSite>('')
+}
+
+/** Conteúdo da página alterado no CMS ({ pt, es }); campos ausentes ficam com o valor do código. */
+export function paginaDoCms() {
+  return buscar<CmsPagina>('/page')
 }
 
 /** Artigos publicados, do mais novo para o mais antigo. */
