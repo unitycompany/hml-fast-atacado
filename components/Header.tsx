@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { NAV } from '@/content/catalogo'
 import { useIdioma } from '@/i18n/contexto'
 import { IconePin } from './ui'
-import { Fabrica, Fechar, Menu, Placas, Seta } from './icones'
+import { Acabamento, Fabrica, Fechar, Isolamento, Menu, Pacote, Placas, Seta } from './icones'
 import { useNavegacao } from './navegacao'
 import { aoMudarPedido, lerPedido } from '@/lib/pedido'
 
@@ -191,8 +191,26 @@ export default function Header() {
                 </li>
                 <li>
                   <a className="menu__item" href={ancora('#perfis')}>
-                    <span className="menu__ic"><Fabrica cor="#353535" /></span>
-                    <span><b>{t('Perfis e acabamento')}</b><small>{t('Perfis Max Steel e acabamento Vertex')}</small></span>
+                    <span className="menu__ic"><Fabrica cor="#2e3337" /></span>
+                    <span><b>{t('Perfis Max Steel')}</b><small>{t('Guias e montantes para drywall e steel frame')}</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a className="menu__item" href={ancora('#vertex')}>
+                    <span className="menu__ic"><Acabamento cor="#2e3337" /></span>
+                    <span><b>{t('Acabamento Vertex')}</b><small>{t('Cantoneiras, juntas, pingadeiras, fitas e tabicas')}</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a className="menu__item" href={ancora('#complementos')}>
+                    <span className="menu__ic"><Pacote cor="#2e3337" /></span>
+                    <span><b>{t('Massas e fitas')}</b><small>{t('Massa Placomix, basecoat, fitas e espuma expansiva')}</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a className="menu__item" href={ancora('#isolamento')}>
+                    <span className="menu__ic"><Isolamento cor="#2e3337" /></span>
+                    <span><b>{t('Isolamento')}</b><small>{t('Lã de vidro, lã de PET e lã de rocha')}</small></span>
                   </a>
                 </li>
               </ul>

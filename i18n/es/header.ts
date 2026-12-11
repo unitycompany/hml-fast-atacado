@@ -18,8 +18,14 @@ const es: Record<string, string> = {
   // painel
   'Materiais': 'Materiales',
   'Placas de gesso: Flex, Antiumidade, Antifogo, Performance e Clima': 'Placas de yeso: Flex, Antihumedad, Antifuego, Performance y Clima',
-  'Perfis e acabamento': 'Perfiles y terminaciones',
-  'Perfis Max Steel e acabamento Vertex': 'Perfiles Max Steel y terminaciones Vertex',
+  'Perfis Max Steel': 'Perfiles Max Steel',
+  'Guias e montantes para drywall e steel frame': 'Guías y montantes para drywall y steel frame',
+  'Acabamento Vertex': 'Terminación Vertex',
+  'Cantoneiras, juntas, pingadeiras, fitas e tabicas': 'Esquineros, juntas, goterones, cintas y tabicas',
+  'Massas e fitas': 'Masillas y cintas',
+  'Massa Placomix, basecoat, fitas e espuma expansiva': 'Masilla Placomix, basecoat, cintas y espuma expansiva',
+  'Isolamento': 'Aislamiento',
+  'Lã de vidro, lã de PET e lã de rocha': 'Lana de vidrio, lana de PET y lana de roca',
   '4 CDs diretos de fábrica': '4 CD directos de fábrica',
   'Pedir orçamento': 'Pedir presupuesto',
 }

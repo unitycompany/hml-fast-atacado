@@ -59,9 +59,9 @@ export const Fabrica = ({ cor }: { cor?: string }) => <Icone i={Factory01Icon} c
 export const Deposito = () => <Icone i={WarehouseIcon} />
 export const Predio = () => <Icone i={Building03Icon} />
 export const Pessoas = () => <Icone i={UserGroupIcon} />
-export const Acabamento = () => <Icone i={CropIcon} />
-export const Pacote = () => <Icone i={PackageIcon} />
-export const Isolamento = () => <Icone i={WavesIcon} />
+export const Acabamento = ({ cor }: { cor?: string }) => <Icone i={CropIcon} cor={cor} />
+export const Pacote = ({ cor }: { cor?: string }) => <Icone i={PackageIcon} cor={cor} />
+export const Isolamento = ({ cor }: { cor?: string }) => <Icone i={WavesIcon} cor={cor} />
 export const Ficha = () => <Icone i={Note01Icon} />
 export const Carrinho = () => <Icone i={ShoppingCart01Icon} />
 export const Caminhao = () => <Icone i={DeliveryTruck01Icon} />
