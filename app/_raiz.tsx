@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { DM_Sans, Manrope, Urbanist } from 'next/font/google'
 import './globals.css'
 import type { Idioma } from '@/i18n'
 import { gtmHeadScript, idDoGtm } from '@/lib/gtm'
-import { siteDoCms } from '@/lib/cms'
+import { siteDoCms, urlDoContadorCms } from '@/lib/cms'
+import ContadorCms from '@/components/ContadorCms'
 import Rastreamento from '@/components/Rastreamento'
 import AvisoCookies from '@/components/AvisoCookies'
 
@@ -76,6 +78,7 @@ export async function Raiz({ idioma, children }: { idioma: Idioma; children: Rea
         <script id="gtm-head" dangerouslySetInnerHTML={{ __html: gtmHeadScript(gtm) }} />
       </head>
       <body>
+        <Suspense fallback={null}><ContadorCms endpoint={urlDoContadorCms()} /></Suspense>
         {children}
         <Rastreamento />
         <AvisoCookies idioma={idioma} />

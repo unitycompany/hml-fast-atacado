@@ -14,6 +14,10 @@ const DOMINIO = process.env.CMS_SITE_DOMAIN ?? ''
 export const CMS_TAG = 'cms'
 const TEMPO_LIMITE_MS = 5000
 
+export function urlDoContadorCms() {
+  return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/visit` : ''
+}
+
 export type CmsBanner = { title: string; description: string; alt_text: string; image_url: string | null }
 export type CmsSite = {
   name: string
