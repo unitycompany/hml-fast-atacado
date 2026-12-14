@@ -1766,3 +1766,43 @@ a.dw-card__img:focus-visible { outline: 2px solid var(--acento); outline-offset:
 .ck p { margin-top: 8px; font: 400 14px/1.5 var(--font-body); color: var(--muted); }
 .ck p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .ck__acoes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ============ Textos do CMS: troca de tamanho não quebra o layout ============ */
+/* Os textos abaixo vêm do CMS FAST (content/editavel.ts) e podem ser trocados por
+   palavras bem mais longas. Regra comum: palavra longa quebra em vez de vazar
+   (overflow-wrap: anywhere) e só palavras muito longas (16+ letras) ganham hífen,
+   para a quebra atual dos textos aprovados continuar igual. O <html> tem lang
+   pt-BR/es, que o hífen automático usa. */
+:is(
+  .eyebrow, .h2, .lead,
+  .pl-apoio, .g3d-tag, .pl-card__titulo h4, .pl-card__desc, .pl-ficha dd,
+  .dw-card__tag, .dw-card h4, .dw-card p, .dw-card__meta,
+  .dw-cta__selo, .dw-cta h3, .dw-cta p,
+  .sb-rot, .sb-num, .sb-num__rot, .sb-num__pe, .sb-cds li, .sb-foto h3, .sb-foto p, .sb-vol b, .sb-vol span,
+  .sb-cta h3, .sb-cta p,
+  .tl__card h3, .tl__card p, .cc__fim p, .il__cd span,
+  .cdx__nome, .cdx__end,
+  .ct__txt small, .ct__txt strong, .fq__item button span, .fq__resp p,
+  .ftr__empresa p, .ftr__fim p,
+  .sb-cta__bts .btn, .cc__fim .btn, .dw-cta .btn
+) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 16 6 6;
+}
+/* filhos de grade/flex com texto podem encolher (o padrão min-width: auto empurra a coluna) */
+.sec-head > *, .pl-card, .pl-card__titulo h4, .pl-ficha dd,
+.dw-cta__in > div, .sb-cta > div, .cc__fim p, .sb-vol li, .sb-num__topo .sb-rot,
+.cdx__cd, .cdx__nome, .il__cd span, .ct__txt, .fq__item button span, .ftr__fim p { min-width: 0; }
+.eyebrow, .dw-cta__selo { max-width: 100%; }
+/* botões com texto do CMS: quebram em linhas em vez de vazar (com um texto curto ficam iguais) */
+.sb-cta__bts .btn, .cc__fim .btn, .dw-cta .btn {
+  max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; padding-block: 10px;
+}
+/* nome do CD no pino do mapa: largura do texto, até 200px */
+.cdx-pin em { width: max-content; max-width: 200px; white-space: normal; overflow-wrap: anywhere; }
+/* celular: os destaques do Sobre crescem com o texto (todos os slides ficam com a altura do maior) */
+@media (max-width: 699px) {
+  .sb-slide { height: auto; min-height: 460px; }
+}

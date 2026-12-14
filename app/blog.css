@@ -36,3 +36,8 @@ body:has(.blog) .hdr::before {
 .artigo__voltar:hover { color: var(--ink); }
 .artigo__texto { color: var(--fg); font-size: 18px; line-height: 1.75; margin-top: clamp(24px, 3vw, 36px); }
 .artigo__texto p { margin: 0 0 1.2em; }
+
+/* título, resumo e corpo vêm do CMS: palavra ou link longo quebra em vez de vazar */
+.blog__titulo, .blog-item h2, .blog-item p, .artigo__texto p {
+  overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 16 6 6;
+}
