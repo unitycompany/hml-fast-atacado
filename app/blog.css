@@ -36,6 +36,15 @@ body:has(.blog) .hdr::before {
 .artigo__voltar:hover { color: var(--ink); }
 .artigo__texto { color: var(--fg); font-size: 18px; line-height: 1.75; margin-top: clamp(24px, 3vw, 36px); }
 .artigo__texto p { margin: 0 0 1.2em; }
+/* texto formatado no editor do CMS */
+.artigo__texto h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.25; margin: 1.6em 0 0.6em; color: var(--ink); }
+.artigo__texto h3 { font-size: clamp(20px, 2vw, 23px); line-height: 1.3; margin: 1.4em 0 0.5em; color: var(--ink); }
+.artigo__texto :is(ul, ol) { margin: 0 0 1.2em; padding-left: 1.4em; }
+.artigo__texto li { margin: 0 0 0.4em; }
+.artigo__texto li > p { margin: 0; }
+.artigo__texto blockquote { margin: 0 0 1.2em; padding: 4px 0 4px 20px; border-left: 3px solid var(--line); color: var(--muted); font-style: italic; }
+.artigo__texto a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+.artigo__texto :is(h2, h3, li, blockquote) { overflow-wrap: anywhere; }
 
 /* título, resumo e corpo vêm do CMS: palavra ou link longo quebra em vez de vazar */
 .blog__titulo, .blog-item h2, .blog-item p, .artigo__texto p {

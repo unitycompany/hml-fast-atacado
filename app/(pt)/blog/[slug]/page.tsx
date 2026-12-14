@@ -30,11 +30,14 @@ export default async function ArtigoPage({ params }: Props) {
       <Link className="artigo__voltar" href="/blog">← Todos os artigos</Link>
       <time className="blog-data" dateTime={artigo.published_at}>{dataDoArtigo(artigo.published_at)}</time>
       <h1 className="blog__titulo">{artigo.title}</h1>
-      <div className="artigo__texto">
-        {artigo.body.split(/\n\s*\n/).map((paragrafo, i) => (
-          <p key={i}>{paragrafo.trim()}</p>
-        ))}
-      </div>
+      {artigo.body_html
+        // HTML limpo pela API do CMS: só as marcações do editor de artigos.
+        ? <div className="artigo__texto" dangerouslySetInnerHTML={{ __html: artigo.body_html }} />
+        : <div className="artigo__texto">
+          {artigo.body.split(/\n\s*\n/).map((paragrafo, i) => (
+            <p key={i}>{paragrafo.trim()}</p>
+          ))}
+        </div>}
     </article>
   )
 }

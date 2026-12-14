@@ -27,7 +27,8 @@ export type CmsSite = {
   tracking: { google_tag: string; meta_pixel: string }
 }
 export type CmsArtigoResumo = { title: string; slug: string; summary: string; published_at: string; updated_at: string }
-export type CmsArtigo = CmsArtigoResumo & { body: string }
+// body_html: texto formatado, já limpo pela API do CMS (só p, h2, h3, listas, citação, link, negrito...).
+export type CmsArtigo = CmsArtigoResumo & { body: string; body_html?: string }
 export type CmsPagina = import('@/content/editavel').CmsPagina
 
 async function buscar<T>(caminho: string): Promise<T | null> {
