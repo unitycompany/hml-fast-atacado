@@ -13,6 +13,7 @@ export default function ContadorCms({ endpoint }: { endpoint: string }) {
     if (window.location.hostname.replace(/^www\./, "") !== dominio?.replace(/^www\./, "")) return;
 
     ultimoCaminho.current = caminho;
+    carregarMetricas(endpoint);
     const visita = JSON.stringify({ path: caminho });
     if (!navigator.sendBeacon?.(endpoint, visita)) {
       void fetch(endpoint, { method: "POST", body: visita, mode: "no-cors", keepalive: true }).catch(() => {});
@@ -20,4 +21,14 @@ export default function ContadorCms({ endpoint }: { endpoint: string }) {
   }, [caminho, endpoint]);
 
   return null;
+}
+
+/** Script do CMS que mede o tempo na página e os cliques nos botões (sem cookie). Carrega uma vez. */
+function carregarMetricas(visita: string) {
+  if (!visita || document.getElementById("cms-metricas")) return;
+  const script = document.createElement("script");
+  script.id = "cms-metricas";
+  script.defer = true;
+  script.src = visita.replace(/\/visit$/, "/metricas.js");
+  document.head.appendChild(script);
 }
