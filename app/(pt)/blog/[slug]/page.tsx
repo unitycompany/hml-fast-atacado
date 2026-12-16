@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { artigoDoCms } from '@/lib/cms'
 import { dataDoArtigo } from '@/components/blog/LayoutBlog'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
 /* Um artigo do CMS FAST. O texto vem simples: parágrafos separados por linha em branco. */
 export const revalidate = 60
@@ -11,6 +12,10 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  return comSeoDoCms(`/blog/${slug}`, metadataDoArtigo(slug))
+}
+
+async function metadataDoArtigo(slug: string): Promise<Metadata> {
   const artigo = await artigoDoCms(slug)
   if (!artigo) return {}
   return {

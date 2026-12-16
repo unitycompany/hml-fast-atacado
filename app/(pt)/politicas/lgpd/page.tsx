@@ -1,7 +1,8 @@
 import { metadataPolitica } from '@/content/politicas'
 import FormLgpd from '@/components/politicas/FormLgpd'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
-export const metadata = metadataPolitica('pt', 'lgpd')
+const metadata = metadataPolitica('pt', 'lgpd')
 
 /* o formulário (estado, envio ao webhook e feedback) fica em components/politicas/FormLgpd.tsx */
 export default function LgpdPage() {
@@ -67,4 +68,8 @@ export default function LgpdPage() {
 			</section>
 		</article>
 	);
+}
+
+export function generateMetadata() {
+  return comSeoDoCms('/politicas/lgpd', metadata)
 }

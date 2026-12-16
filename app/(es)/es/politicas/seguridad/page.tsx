@@ -1,6 +1,7 @@
 import { metadataPolitica } from '@/content/politicas'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
-export const metadata = metadataPolitica('es', 'seguranca')
+const metadata = metadataPolitica('es', 'seguranca')
 
 export default function SeguridadPage() {
 	return (
@@ -133,4 +134,8 @@ export default function SeguridadPage() {
 			</section>
 		</article>
 	);
+}
+
+export function generateMetadata() {
+  return comSeoDoCms('/es/politicas/seguridad', metadata)
 }

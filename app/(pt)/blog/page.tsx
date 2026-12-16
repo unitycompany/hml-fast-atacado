@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { artigosDoCms } from '@/lib/cms'
 import { dataDoArtigo } from '@/components/blog/LayoutBlog'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
 /* Lista do blog: artigos publicados no CMS FAST, do mais novo para o mais antigo. */
 export const revalidate = 60
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: 'Blog | Fast Atacado',
   description: 'Artigos da Fast Atacado sobre drywall, steel frame e construção a seco.',
   alternates: { canonical: '/blog' },
@@ -35,4 +36,8 @@ export default async function BlogPage() {
       )}
     </>
   )
+}
+
+export function generateMetadata() {
+  return comSeoDoCms('/blog', metadata)
 }

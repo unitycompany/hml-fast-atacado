@@ -1,6 +1,7 @@
 import { metadataPolitica } from '@/content/politicas'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
-export const metadata = metadataPolitica('pt', 'termos')
+const metadata = metadataPolitica('pt', 'termos')
 
 export default function TermosDeUsoPage() {
 	return (
@@ -103,3 +104,6 @@ export default function TermosDeUsoPage() {
 	);
 }
 
+export function generateMetadata() {
+  return comSeoDoCms('/politicas/termos', metadata)
+}

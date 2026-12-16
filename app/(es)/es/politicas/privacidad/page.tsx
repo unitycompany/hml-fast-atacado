@@ -1,6 +1,7 @@
 import { metadataPolitica } from '@/content/politicas'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
-export const metadata = metadataPolitica('es', 'privacidade')
+const metadata = metadataPolitica('es', 'privacidade')
 
 export default function PoliticaPrivacidadPage() {
 	return (
@@ -203,4 +204,8 @@ export default function PoliticaPrivacidadPage() {
 			</section>
 		</article>
 	);
+}
+
+export function generateMetadata() {
+  return comSeoDoCms('/es/politicas/privacidad', metadata)
 }

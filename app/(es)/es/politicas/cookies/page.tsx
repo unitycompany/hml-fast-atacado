@@ -1,6 +1,7 @@
 import { metadataPolitica } from '@/content/politicas'
+import { comSeoDoCms } from '@/lib/seo-cms'
 
-export const metadata = metadataPolitica('es', 'cookies')
+const metadata = metadataPolitica('es', 'cookies')
 
 export default function PoliticaDeCookiesPage() {
 	return (
@@ -103,4 +104,8 @@ export default function PoliticaDeCookiesPage() {
 			</section>
 		</article>
 	);
+}
+
+export function generateMetadata() {
+  return comSeoDoCms('/es/politicas/cookies', metadata)
 }

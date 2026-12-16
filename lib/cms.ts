@@ -50,6 +50,11 @@ async function buscar<T>(caminho: string): Promise<T | null> {
 }
 
 /** Nome, banner e IDs de rastreamento cadastrados no CMS. */
+/** Título e descrição por página definidos no CMS (Marketing → SEO): {"/blog": {title, description}}. */
+export function seoDoCms() {
+  return buscar<Record<string, { title: string; description: string }>>('/seo')
+}
+
 export function siteDoCms() {
   return buscar<CmsSite>('')
 }
