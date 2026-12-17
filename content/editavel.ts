@@ -149,11 +149,28 @@ export const REDES_PADRAO = {
 const link = (key: string, label: string, valor: string, help = 'Endereço completo, começando com https://. Vazio esconde o link.'): Campo =>
   ({ key, label, type: 'text', default: valor, max: 300, help })
 
+/* ---------- banner do topo ---------- */
+export const BANNER_PADRAO = {
+  arte: '/img/banner-atacado.webp',
+  arte_celular: '/img/banner-atacado-mobile.webp',
+  titulo: 'Fast Atacado: atacado de construção a seco',
+  alt: 'Fast Sistemas Construtivos: atacado de construção a seco. Drywall, steel frame e acústica para compras em volume. Marcas Ruffino, Ecoframe, Placo, Brasilit, Adfors, Ecophon, Quartzolit e Isover.',
+}
+
 /* ---------- lista de campos que o CMS mostra ---------- */
 
 export const CAMPOS: { version: 1; sections: Secao[] } = {
   version: 1,
   sections: [
+    {
+      key: 'banner', label: 'Banner principal',
+      help: 'Arte do topo da página, em português. A arte inteira leva ao pedido de cotação. A versão em espanhol continua com a arte do código.',
+      fields: [
+        foto('arte', 'Arte do computador (2000 × 668)', BANNER_PADRAO.arte, BANNER_PADRAO.alt),
+        foto('arte_celular', 'Arte do celular (900 × 1600)', BANNER_PADRAO.arte_celular, BANNER_PADRAO.alt),
+        texto('titulo', 'Título para o Google (não aparece na arte)', BANNER_PADRAO.titulo, { max: 120 }),
+      ],
+    },
     {
       key: 'produtos', label: 'Produtos',
       help: 'Catálogo do atacado: textos da seção e cada produto. Trocar a foto de um produto mostra a foto no lugar do desenho 3D.',
@@ -311,6 +328,7 @@ export type Conteudo = {
   /** produtos do catálogo, na ordem do site */
   itens: ProdutoPronto[]
   sobre: Record<string, string> & Record<`${string}_foto`, FotoPronta>
+  banner: { arte: FotoPronta; arte_celular: FotoPronta; titulo: string }
 }
 
 const ehTexto = (v: unknown): v is string => typeof v === 'string'
@@ -394,6 +412,7 @@ export function montarConteudo(cms: CmsPagina | null, idioma: 'pt' | 'es'): Cont
   const cds = secao(sec('cds'), cms, idioma)
   const contato = secao(sec('contato'), cms, idioma)
   const rodape = secao(sec('rodape'), cms, idioma)
+  const banner = secao(sec('banner'), cms, idioma)
 
   // CD sem nome ou com coordenada inválida fica de fora (o mapa não teria onde pôr o pino)
   let listaCds: CdPronto[] = lista(cds, 'lista', 'cds')
@@ -415,5 +434,6 @@ export function montarConteudo(cms: CmsPagina | null, idioma: 'pt' | 'es'): Cont
     produtos: produtos.saida as Record<string, string>,
     itens: produtosProntos(produtos.pt.itens, produtos.es.itens, idioma),
     sobre: sobre.saida as Conteudo['sobre'],
+    banner: banner.saida as Conteudo['banner'],
   }
 }

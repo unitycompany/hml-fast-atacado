@@ -13,14 +13,14 @@ import {
   SobreFast,
 } from '@/components/Secoes'
 
-import { paginaDoCms, siteDoCms } from '@/lib/cms'
+import { paginaDoCms } from '@/lib/cms'
 import { montarConteudo } from '@/content/editavel'
 import { ConteudoProvider } from '@/components/ConteudoCms'
 
 /** a página inteira; as rotas / e /es só escolhem o idioma. O banner em português e as seções
     editáveis (content/editavel.ts) vêm do CMS FAST; sem CMS, vale o conteúdo do código. */
 export default async function Pagina({ idioma }: { idioma: Idioma }) {
-  const [cms, pagina] = await Promise.all([idioma === 'pt' ? siteDoCms() : null, paginaDoCms()])
+  const pagina = await paginaDoCms()
   const conteudo = montarConteudo(pagina, idioma)
   return (
     <IdiomaProvider idioma={idioma}>
@@ -29,7 +29,7 @@ export default async function Pagina({ idioma }: { idioma: Idioma }) {
       <Header />
       <main id="conteudo">
         <div id="top" />
-        <Hero bannerCms={cms?.banner} />
+        <Hero />
         <Produtos />
         <ComoComprar />
         <SobreFast />
